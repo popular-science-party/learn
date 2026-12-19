@@ -1,0 +1,29 @@
+# learn：互動教學網頁
+
+popular-science-party 的互動式教學網頁，給上課教學與學生自學使用。
+和主網站（popular-science-party.github.io，放教具與課堂碼系統）分開管理。
+
+網址：https://popular-science-party.github.io/learn/
+
+## 分類方式：年級 / 學科 / 網頁
+
+```
+learn/
+├─ elementary/          國小
+│  ├─ physics/          物理
+│  ├─ chemistry/        化學
+│  │  └─ combustion-lab.html   燃燒與氧氣：防災實驗手冊
+│  ├─ biology/          生物
+│  └─ earth/            地球科學
+└─ junior/              國中（學科分法同上）
+```
+
+- 每個網頁用「說明內容的英文檔名.html」，例如 `combustion-lab.html`。
+- `index.html` 保留給之後的目錄介面（根目錄與各分類資料夾都一樣），網頁本身不要取名 index。
+- 需要的學科資料夾等放第一個網頁時再建立。
+
+## 網頁清單
+
+| 年級 | 學科 | 網頁 | 網址 |
+|---|---|---|---|
+| 國小 | 化學 | 燃燒與氧氣：防災實驗手冊 | https://popular-science-party.github.io/learn/elementary/chemistry/combustion-lab.html |

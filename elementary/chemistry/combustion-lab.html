@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>燃燒與氧氣：防災實驗手冊｜國小自然科互動教學</title>
+  <!-- 穩定載入繁體中文無襯線字型 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       設計系統：日本防災設計風（Tokyo Bosai）
+       ========================================= */
+    :root {
+      --bosai-yellow: #FACC15;
+      --bosai-white: #FFFFFF;
+      --bosai-bg: #F7F7F4;
+      --bosai-muted: #EBEBE6;
+      --bosai-black: #1A1A1A;
+      --bosai-blue: #0284C7;
+      --bosai-red: #DC2626;
+      --font-main: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    /* =========================================
+       實驗模組單欄寬版互動舞台（無側邊欄）
+       ========================================= */
+    .stage-single {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .stage-single {
+        padding: 22px;
+      }
+    }
+
+    .svg-stage-wide {
+      width: 100%;
+      background-color: var(--bosai-bg);
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svg-stage-wide svg {
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      display: block;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .interactive-obj {
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.2s ease;
+    }
+
+    .interactive-obj:hover {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+    }
+
+    .inline-hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background-color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .note-strip {
+      padding: 14px 16px;
+      background-color: var(--bosai-bg);
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+    }
+
+    /* 03 預測鎖定與四選一版型 */
+    .pred-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 640px) {
+      .pred-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stage-lock-banner {
+      padding: 18px;
+      background-color: var(--bosai-muted);
+      border: 2px dashed var(--bosai-black);
+      border-radius: 3px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      margin-top: 14px;
+    }
+
+    .rec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      background-color: var(--bosai-white);
+    }
+
+    .rec-table th, .rec-table td {
+      border: 2px solid var(--bosai-black);
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .rec-table th {
+      background-color: var(--bosai-yellow);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bosai-white);
+      color: var(--bosai-black);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      /* 極淡工程方格紙底紋 */
+      background-image:
+        linear-gradient(to right, rgba(26, 26, 26, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 26, 26, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    button, input, select, textarea, svg text {
+      font-family: var(--font-main);
+    }
+
+    /* 鍵盤焦點可見 */
+    :focus-visible {
+      outline: 3px solid var(--bosai-blue);
+      outline-offset: 2px;
+    }
+
+    /* 共用容器：2px 炭黑實線 + 4px 硬邊陰影 + 微圓角 */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .bosai-box {
+      background-color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 var(--bosai-black);
+    }
+
+    .bosai-box-sm {
+      background-color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      border-radius: 2px;
+      box-shadow: 2px 2px 0 var(--bosai-black);
+    }
+
+    /* 防災按鈕 */
+    .bosai-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+      background-color: var(--bosai-white);
+      color: var(--bosai-black);
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--bosai-black);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 44px;
+    }
+
+    .bosai-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--bosai-black);
+    }
+
+    .bosai-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--bosai-black);
+    }
+
+    .bosai-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-yellow { background-color: var(--bosai-yellow); color: var(--bosai-black); }
+    .btn-blue { background-color: var(--bosai-blue); color: var(--bosai-white); }
+    .btn-red { background-color: var(--bosai-red); color: var(--bosai-white); }
+    .btn-black { background-color: var(--bosai-black); color: var(--bosai-yellow); }
+    .btn-muted { background-color: var(--bosai-bg); color: var(--bosai-black); }
+
+    /* =========================================
+       頂部防災黃橫幅
+       ========================================= */
+    .top-header {
+      background-color: var(--bosai-yellow);
+      border-bottom: 2px solid var(--bosai-black);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background-color: var(--bosai-black);
+      color: var(--bosai-yellow);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 6px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-actions .bosai-btn {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      min-height: 38px;
+    }
+
+    .font-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      padding: 4px 8px;
+      border-radius: 2px;
+      display: none;
+    }
+
+    .font-status.visible {
+      display: inline-block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       主內容與分頁導覽（5 個分頁：00 總圖 + 01~04 實驗）
+       ========================================= */
+    main {
+      flex: 1;
+      padding: 20px 0 40px;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .tab-bar {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+    }
+
+    /* 科學史：燃素之爭切換卡 */
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .history-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .history-card {
+      background-color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+      padding: 12px 14px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--bosai-black);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      text-align: left;
+    }
+
+    .history-card.active {
+      background-color: var(--bosai-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--bosai-black);
+    }
+
+    .history-detail-box {
+      background-color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      border-left: 6px solid var(--bosai-blue);
+      border-radius: 3px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+    }
+
+    .bosai-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+      background-color: var(--bosai-muted);
+      color: var(--bosai-black);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      box-shadow: 2px 2px 0 var(--bosai-black);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bosai-tab:hover:not(.active) {
+      background-color: var(--bosai-white);
+    }
+
+    .bosai-tab.active {
+      background-color: var(--bosai-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--bosai-black);
+    }
+
+    .tab-num {
+      background-color: var(--bosai-black);
+      color: var(--bosai-white);
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .bosai-tab.active .tab-num {
+      color: var(--bosai-yellow);
+    }
+
+    /* =========================================
+       00 課程總圖：互動推導流程圖
+       ========================================= */
+    .overview-wrap {
+      padding: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .overview-wrap {
+        padding: 28px;
+      }
+    }
+
+    .overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--bosai-black);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+
+    .overview-title {
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .flow-stage {
+      border: 2px solid var(--bosai-black);
+      border-radius: 4px;
+      background-color: var(--bosai-bg);
+      padding: 16px;
+      box-shadow: 3px 3px 0 var(--bosai-black);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (min-width: 780px) {
+      .flow-stage {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 20px;
+      }
+    }
+
+    .flow-stage-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .flow-triangle-mark {
+      background-color: var(--bosai-black);
+      color: var(--bosai-yellow);
+      font-size: 0.9rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .flow-statement {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 900;
+      line-height: 1.75;
+    }
+
+    .flow-right-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-mini-card {
+      background-color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flow-mini-svg {
+      width: 96px;
+      height: 68px;
+      flex-shrink: 0;
+      background-color: var(--bosai-bg);
+      border: 1.5px solid var(--bosai-black);
+      border-radius: 2px;
+    }
+
+    /* 分支子問題列表 */
+    .branch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .branch-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .branch-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .branch-arrow {
+      color: var(--bosai-red);
+      font-weight: 900;
+    }
+
+    .branch-jump-btn {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      min-height: 32px;
+      box-shadow: 2px 2px 0 var(--bosai-black);
+    }
+
+    /* 推導往下箭頭 */
+    .flow-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+    }
+
+    .flow-connector-line {
+      width: 4px;
+      height: 22px;
+      background-color: var(--bosai-black);
+    }
+
+    .flow-connector-head {
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 12px solid var(--bosai-black);
+    }
+
+    .flow-connector-tag {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      background-color: var(--bosai-yellow);
+      border: 1.5px solid var(--bosai-black);
+      padding: 1px 8px;
+      border-radius: 2px;
+    }
+
+    /* =========================================
+       實驗模組兩欄版型
+       ========================================= */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .lab-grid {
+        grid-template-columns: 1.25fr 0.85fr;
+        align-items: stretch;
+      }
+    }
+
+    .lab-panel {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .lab-panel {
+        padding: 22px;
+      }
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--bosai-black);
+      padding-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-chip {
+      background-color: var(--bosai-yellow);
+      border: 2px solid var(--bosai-black);
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .status-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border: 2px solid var(--bosai-black);
+      border-radius: 2px;
+      background-color: var(--bosai-white);
+    }
+
+    .chip-yellow { background-color: var(--bosai-yellow); color: var(--bosai-black); }
+    .chip-blue { background-color: var(--bosai-blue); color: var(--bosai-white); }
+    .chip-red { background-color: var(--bosai-red); color: var(--bosai-white); }
+    .chip-black { background-color: var(--bosai-black); color: var(--bosai-yellow); }
+
+    .svg-stage {
+      width: 100%;
+      background-color: var(--bosai-bg);
+      border: 2px solid var(--bosai-black);
+      border-radius: 2px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    /* 數值條 */
+    .meter-box {
+      padding: 10px 12px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 18px;
+      border: 2px solid var(--bosai-black);
+      background-color: var(--bosai-bg);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background-color: var(--bosai-blue);
+      transition: width 0.15s linear, background-color 0.25s ease;
+    }
+
+    /* 操作區與說明文字 */
+    .section-heading {
+      font-size: 1rem;
+      font-weight: 900;
+      border-left: 4px solid var(--bosai-black);
+      padding-left: 8px;
+      margin-bottom: 8px;
+    }
+
+    .desc-text {
+      font-size: 0.92rem;
+      color: #2A2A2A;
+      margin-bottom: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-row .bosai-btn {
+      flex: 1 1 130px;
+    }
+
+    .btn-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-col .bosai-btn {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .log-box {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background-color: var(--bosai-bg);
+      border: 2px solid var(--bosai-black);
+      padding: 9px 11px;
+      border-radius: 2px;
+    }
+
+    /* 滑桿 */
+    .range-wrap {
+      margin-bottom: 12px;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"].bosai-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background-color: var(--bosai-muted);
+      border: 2px solid var(--bosai-black);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    input[type="range"].bosai-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      background-color: var(--bosai-yellow);
+      border: 2px solid var(--bosai-black);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    /* 板書填空遮蔽 */
+    .note-badge {
+      display: inline-block;
+      background-color: var(--bosai-black);
+      color: var(--bosai-yellow);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+      border-radius: 2px;
+    }
+
+    .note-text {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 2;
+    }
+
+    .note-sub {
+      font-size: 0.86rem;
+      color: #333333;
+      margin-top: 8px;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 82px;
+      padding: 0 10px;
+      margin: 0 2px;
+      border-bottom: 3px solid var(--bosai-black);
+      background-color: var(--bosai-yellow);
+      color: transparent;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      text-align: center;
+      border-radius: 2px;
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .blank-slot::after {
+      content: "點擊看答案";
+      font-size: 0.72rem;
+      color: var(--bosai-black);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      font-weight: 800;
+    }
+
+    .blank-slot.revealed {
+      background-color: transparent;
+      color: var(--bosai-red);
+      border-bottom-color: var(--bosai-red);
+    }
+
+    .blank-slot.revealed::after {
+      display: none;
+    }
+
+    /* 比較小方格 */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .compare-card {
+      border: 2px solid var(--bosai-black);
+      padding: 8px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border-radius: 2px;
+    }
+
+    /* 成功提示 */
+    .success-banner {
+      background-color: var(--bosai-yellow);
+      border: 2px solid var(--bosai-black);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      text-align: center;
+      border-radius: 2px;
+    }
+
+    /* =========================================
+       03 氧氣檢測：預測、紀錄圖表與比對區塊
+       ========================================= */
+    .record-card {
+      margin-top: 18px;
+      padding: 18px;
+    }
+
+    .pred-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    @media (min-width: 640px) {
+      .pred-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pred-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border: 2px solid var(--bosai-black);
+      border-radius: 3px;
+      background-color: var(--bosai-white);
+      color: var(--bosai-black);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--bosai-black);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .pred-option.selected {
+      background-color: var(--bosai-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--bosai-black);
+    }
+
+    .bosai-input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 2px solid var(--bosai-black);
+      border-radius: 2px;
+      background-color: var(--bosai-white);
+      color: var(--bosai-black);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .bosai-input:focus {
+      outline: 3px solid var(--bosai-blue);
+      outline-offset: 1px;
+    }
+
+    .chart-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .chart-wrap {
+        grid-template-columns: 1fr 1.1fr;
+        align-items: start;
+      }
+    }
+
+    .rating-group {
+      border: 2px solid var(--bosai-black);
+      background-color: var(--bosai-bg);
+      padding: 12px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    .rating-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .rating-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      min-width: 110px;
+    }
+
+    .rating-scale {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .rate-btn {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--bosai-black);
+      border-radius: 2px;
+      background-color: var(--bosai-white);
+      color: var(--bosai-black);
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .rate-btn.active-before {
+      background-color: var(--bosai-black);
+      color: var(--bosai-yellow);
+    }
+
+    .rate-btn.active-after {
+      background-color: var(--bosai-red);
+      color: var(--bosai-white);
+    }
+
+    .bar-chart-box {
+      border: 2px solid var(--bosai-black);
+      background-color: var(--bosai-white);
+      padding: 14px;
+      border-radius: 2px;
+    }
+
+    .bar-metric {
+      margin-bottom: 14px;
+    }
+
+    .bar-metric:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-metric-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bar-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-track-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .bar-track {
+      height: 20px;
+      border: 2px solid var(--bosai-black);
+      background-color: var(--bosai-bg);
+      overflow: hidden;
+    }
+
+    .bar-fill-before {
+      height: 100%;
+      background-color: var(--bosai-black);
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill-after {
+      height: 100%;
+      background-color: var(--bosai-red);
+      transition: width 0.25s ease;
+    }
+
+    .pred-result-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 2px solid var(--bosai-black);
+      border-radius: 2px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      background-color: var(--bosai-bg);
+    }
+
+    .pred-result-box.match {
+      background-color: var(--bosai-yellow);
+      color: var(--bosai-black);
+    }
+
+    .pred-result-box.mismatch {
+      background-color: var(--bosai-red);
+      color: var(--bosai-white);
+    }
+
+    /* 火災種類 */
+    .fire-section {
+      margin-top: 18px;
+      padding: 18px;
+    }
+
+    .fire-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    @media (min-width: 600px) {
+      .fire-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .fire-type-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 12px;
+    }
+
+    .fire-type-title {
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .fire-type-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .fire-detail {
+      border: 2px solid var(--bosai-black);
+      background-color: var(--bosai-bg);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      border-radius: 2px;
+    }
+
+    @media (min-width: 720px) {
+      .fire-detail {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .fire-warn {
+      background-color: var(--bosai-red);
+      color: var(--bosai-white);
+      border: 2px solid var(--bosai-black);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+
+    /* 分頁底部推導導覽列 */
+    .step-nav-footer {
+      margin-top: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bosai-bg);
+      border: 2px solid var(--bosai-black);
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 var(--bosai-black);
+    }
+
+    .step-nav-footer .bosai-btn {
+      flex: 1 1 140px;
+    }
+
+    /* SVG 動畫 */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(0.94, 1.07); }
+    }
+
+    @keyframes smokeUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.85; }
+      100% { transform: translateY(-44px) scale(1.6); opacity: 0; }
+    }
+
+    .flame-anim {
+      animation: flameFlicker 0.45s ease-in-out infinite;
+    }
+
+    .smoke-a {
+      animation: smokeUp 1.8s ease-out infinite;
+    }
+
+    .smoke-b {
+      animation: smokeUp 1.8s ease-out 0.7s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* 頁尾 */
+    footer {
+      border-top: 2px solid var(--bosai-black);
+      background-color: var(--bosai-white);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================
+       頂部防災黃橫幅
+       ======================================== -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="brand-wrap" id="brandHomeBtn" title="回到課程總圖">
+        <span class="brand-badge">自然科實驗</span>
+        <h1 class="brand-title">燃燒與氧氣：防災實驗手冊</h1>
+      </div>
+
+      <div class="header-actions">
+        <!-- 隱藏的本機字型檔選取器（安全 FileReader + FontFace，無未保護的本地 @font-face） -->
+        <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff2,.woff" class="hidden" aria-label="選擇松刃體字型檔案" />
+        <button type="button" id="loadFontBtn" class="bosai-btn">
+          Aa 載入松刃體預覽 (.ttf/.otf/.woff2)
+        </button>
+        <button type="button" id="resetFontBtn" class="bosai-btn btn-muted hidden">
+          還原字體
+        </button>
+        <span id="fontStatusBadge" class="font-status" role="status" aria-live="polite"></span>
+
+        <button type="button" id="globalAnswerBtn" class="bosai-btn" aria-pressed="false">
+          顯示／隱藏板書答案
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 六階段分頁導覽列 -->
+    <nav class="tab-bar" role="tablist" aria-label="課程流程分頁">
+      <button type="button" class="bosai-tab active" data-tab="tab0" role="tab" aria-selected="true">
+        <span class="tab-num">00</span><span>課程總圖</span>
+      </button>
+      <button type="button" class="bosai-tab" data-tab="tab1" role="tab" aria-selected="false">
+        <span class="tab-num">01</span><span>空氣需求</span>
+      </button>
+      <button type="button" class="bosai-tab" data-tab="tab1b" role="tab" aria-selected="false">
+        <span class="tab-num">02</span><span>如何知道</span>
+      </button>
+      <button type="button" class="bosai-tab" data-tab="tab2" role="tab" aria-selected="false">
+        <span class="tab-num">03</span><span>製造氧氣</span>
+      </button>
+      <button type="button" class="bosai-tab" data-tab="tab3" role="tab" aria-selected="false">
+        <span class="tab-num">04</span><span>氧氣檢測</span>
+      </button>
+      <button type="button" class="bosai-tab" data-tab="tab4" role="tab" aria-selected="false">
+        <span class="tab-num">05</span><span>火三角與滅火</span>
+      </button>
+    </nav>
+
+    <!-- ========================================
+         模組 00：課程總圖（首頁預設顯示，還原黑板推導脈絡）
+         ======================================== -->
+    <section id="tab0" class="tab-panel" role="tabpanel">
+      <div class="bosai-box overview-wrap">
+        <div class="overview-head">
+          <h2 class="overview-title">
+            <span class="step-chip">總圖</span>
+            課程推導流程地圖
+          </h2>
+          <span class="status-chip chip-yellow">依黑板板書順序探究</span>
+        </div>
+
+        <div class="flow-diagram">
+          <!-- 第一階 -->
+          <div class="flow-stage">
+            <div class="flow-stage-head">
+              <span class="flow-triangle-mark">△</span>
+              <div class="flow-statement">
+                燃燒需要（<span class="blank-slot" data-answer="空氣">空氣</span>）
+              </div>
+            </div>
+            <div class="flow-right-visual">
+              <div class="flow-mini-card">
+                <div>
+                  <div style="font-size: 0.92rem; font-weight: 900;">實驗：蠟燭罩杯</div>
+                  <div style="font-size: 0.8rem; color: #444;">隔絕空氣後火焰會如何變化？</div>
+                </div>
+                <button type="button" class="bosai-btn btn-yellow branch-jump-btn jump-tab" data-target="tab1">前往 01 →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-connector" aria-hidden="true">
+            <div class="flow-connector-line"></div>
+            <div class="flow-connector-head"></div>
+            <span class="flow-connector-tag">進一步追問</span>
+          </div>
+
+          <!-- 第二階 -->
+          <div class="flow-stage">
+            <div class="flow-stage-head">
+              <span class="flow-triangle-mark">△</span>
+              <div class="flow-statement">
+                燃燒需要空氣中的（<span class="blank-slot" data-answer="某個物質：O₂ 氧氣">某個物質：O₂ 氧氣</span>）
+              </div>
+            </div>
+            <div class="branch-list">
+              <div class="branch-item">
+                <span class="branch-label"><span class="branch-arrow">→</span> 如何知道？（再罩一次／燃素之爭）</span>
+                <button type="button" class="bosai-btn btn-yellow branch-jump-btn jump-tab" data-target="tab1b">前往 02 →</button>
+              </div>
+              <div class="branch-item">
+                <span class="branch-label"><span class="branch-arrow">→</span> 如何製造？（＊金針菇＋雙氧水）</span>
+                <button type="button" class="bosai-btn btn-blue branch-jump-btn jump-tab" data-target="tab2">前往 03 →</button>
+              </div>
+              <div class="branch-item">
+                <span class="branch-label"><span class="branch-arrow">→</span> 如何檢測？（線香放入前後比較）</span>
+                <button type="button" class="bosai-btn btn-red branch-jump-btn jump-tab" data-target="tab3">前往 04 →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-connector" aria-hidden="true">
+            <div class="flow-connector-line"></div>
+            <div class="flow-connector-head"></div>
+            <span class="flow-connector-tag">歸納收斂</span>
+          </div>
+
+          <!-- 第三階 -->
+          <div class="flow-stage">
+            <div class="flow-stage-head">
+              <span class="flow-triangle-mark">△</span>
+              <div class="flow-statement">
+                燃燒的條件（<span class="blank-slot" data-answer="可燃物、助燃物 O₂、達到燃點">可燃物、助燃物 O₂、達到燃點</span>）
+              </div>
+            </div>
+            <div class="branch-list">
+              <div class="branch-item">
+                <span class="branch-label"><span class="branch-arrow">→</span> 燃燒需要？如何滅火？火災的種類？</span>
+                <button type="button" class="bosai-btn btn-black branch-jump-btn jump-tab" data-target="tab4">前往 04 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         模組 01：空氣需求（全寬直接互動舞台，無側邊欄）
+         ======================================== -->
+    <section id="tab1" class="tab-panel hidden" role="tabpanel">
+      <div class="bosai-box stage-single">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="step-chip">模擬 01</span>
+            燃燒需要空氣嗎？（直接點擊或拖曳舞台上的玻璃罩杯）
+          </h2>
+          <span id="s1Badge" class="status-chip chip-yellow">燃燒中</span>
+        </div>
+
+        <div class="svg-stage-wide">
+          <svg id="s1Svg" viewBox="0 0 720 320" role="img" aria-label="蠟燭與可拖曳玻璃罩杯互動舞台">
+            <defs>
+              <!-- 裁切路徑：確保熄滅白煙嚴格留在玻璃罩杯內部 -->
+              <clipPath id="s1BeakerClip">
+                <path d="M280 270 L280 124 Q280 110 294 110 L426 110 Q440 110 440 124 L440 270 Z" />
+              </clipPath>
+            </defs>
+            <!-- 實驗桌面 -->
+            <rect x="40" y="272" width="640" height="18" fill="#1A1A1A" />
+            <text x="60" y="264" fill="#555" font-size="13" font-weight="800">實驗桌面</text>
+
+            <!-- 虛線目標區 -->
+            <path d="M276 272 L276 122 Q276 106 292 106 L428 106 Q444 106 444 122 L444 272"
+                  fill="none" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="7 6" />
+            <text x="360" y="256" text-anchor="middle" fill="#0284C7" font-size="12" font-weight="800">罩杯放置目標區</text>
+
+            <!-- 蠟燭底座與燭身 -->
+            <rect x="320" y="260" width="80" height="12" fill="#1A1A1A" />
+            <rect x="336" y="174" width="48" height="86" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" />
+            <!-- 燭芯 -->
+            <line x1="360" y1="174" x2="360" y2="152" stroke="#1A1A1A" stroke-width="3.5" />
+
+            <!-- 火焰群組 -->
+            <g id="s1Flame" class="flame-anim" style="transform-box: fill-box; transform-origin: center bottom;">
+              <path d="M360 96 C338 128 338 150 360 155 C382 150 382 128 360 96 Z" fill="#DC2626" stroke="#1A1A1A" stroke-width="2" />
+              <path d="M360 116 C348 133 349 147 360 150 C371 147 372 133 360 116 Z" fill="#FACC15" />
+            </g>
+
+            <!-- 熄滅白煙（限制在罩杯內並以自身中心縮放） -->
+            <g id="s1Smoke" clip-path="url(#s1BeakerClip)" style="opacity: 0; transition: opacity 0.3s ease;">
+              <circle class="smoke-a" cx="358" cy="146" r="7" fill="#9CA3AF" stroke="#1A1A1A" stroke-width="1.5" style="transform-box: fill-box; transform-origin: center;" />
+              <circle class="smoke-b" cx="366" cy="140" r="6" fill="#D1D5DB" stroke="#1A1A1A" stroke-width="1.5" style="transform-box: fill-box; transform-origin: center;" />
+            </g>
+
+            <!-- 舞台上即時讀數看板（左上） -->
+            <g transform="translate(44, 24)">
+              <rect x="0" y="0" width="186" height="82" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5" />
+              <text x="12" y="24" fill="#1A1A1A" font-size="13" font-weight="900">杯內可用空氣：<tspan id="s1O2Text" fill="#0284C7">100%</tspan></text>
+              <text x="12" y="46" fill="#1A1A1A" font-size="13" font-weight="900">經過時間：<tspan id="s1TimeText" fill="#DC2626">0.0 秒</tspan></text>
+              <rect x="12" y="56" width="162" height="14" fill="#F7F7F4" stroke="#1A1A1A" stroke-width="2" />
+              <rect id="s1O2BarSvg" x="14" y="58" width="158" height="10" fill="#0284C7" />
+            </g>
+
+            <!-- 舞台上可點擊／拖曳的玻璃罩杯 -->
+            <g id="s1Beaker" class="interactive-obj" style="transform: translate(0px, -84px); transition: transform 0.3s ease;">
+              <path d="M276 272 L276 122 Q276 106 292 106 L428 106 Q444 106 444 122 L444 272 Z"
+                    fill="rgba(2, 132, 199, 0.16)" stroke="#0284C7" stroke-width="4" />
+              <line x1="292" y1="126" x2="292" y2="254" stroke="#FFFFFF" stroke-width="5" opacity="0.85" />
+              <!-- 頂部手把標籤 -->
+              <rect x="294" y="84" width="132" height="28" rx="2" fill="#FACC15" stroke="#1A1A1A" stroke-width="2.5" />
+              <text id="s1JarLabel" x="360" y="103" text-anchor="middle" fill="#1A1A1A" font-size="13" font-weight="900">點我蓋上玻璃杯</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inline-hint-bar">
+          <span id="s1Log">狀態：空氣流通中，火焰穩定燃燒。直接點擊或拖曳玻璃罩杯往下蓋住蠟燭！</span>
+          <button type="button" id="s1QuickReset" class="bosai-btn btn-blue" style="min-height: 36px; padding: 6px 12px; font-size: 0.82rem;">重新點燃</button>
+        </div>
+
+        <div class="note-strip">
+          <span class="note-badge">板書重點紀錄</span>
+          <p class="note-text">
+            △ 燃燒需要 <span class="blank-slot" data-answer="空氣">空氣</span>。
+          </p>
+        </div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="bosai-btn btn-muted jump-tab" data-target="tab0">← 返回 00 課程總圖</button>
+        <button type="button" class="bosai-btn btn-yellow jump-tab" data-target="tab1b">下一步：02 如何知道 →</button>
+      </div>
+    </section>
+
+    <!-- ========================================
+         模組 02：如何知道燃燒需要空氣中的「某個物質」？
+         ======================================== -->
+    <section id="tab1b" class="tab-panel hidden" role="tabpanel">
+      <!-- 1. 將燃燒過的空氣再罩入點燃的蠟燭 -->
+      <div class="bosai-box stage-single">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="step-chip">推導 02-1</span>
+            如果用「已經燃燒過的空氣」再罩住新蠟燭？
+          </h2>
+          <span id="s1bBadge" class="status-chip chip-yellow">等待測試</span>
+        </div>
+
+        <div class="svg-stage-wide">
+          <svg viewBox="0 0 720 300" role="img" aria-label="已燃燒過的空氣罩杯再次罩住新蠟燭">
+            <rect x="40" y="258" width="640" height="16" fill="#1A1A1A" />
+
+            <!-- 左邊：新點燃的蠟燭 -->
+            <g transform="translate(150, 0)">
+              <rect x="48" y="246" width="64" height="12" fill="#1A1A1A" />
+              <rect x="62" y="174" width="36" height="72" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" />
+              <line x1="80" y1="174" x2="80" y2="154" stroke="#1A1A1A" stroke-width="3" />
+              <g id="s1bFlameFresh" class="flame-anim" style="transform-origin: 80px 154px;">
+                <path d="M80 100 C58 130 58 152 80 156 C102 152 102 130 80 100 Z" fill="#DC2626" stroke="#1A1A1A" stroke-width="2" />
+                <path d="M80 120 C68 136 69 149 80 152 C91 149 92 136 80 120 Z" fill="#FACC15" />
+              </g>
+              <g id="s1bSmoke" style="opacity: 0; transition: opacity 0.25s ease;">
+                <circle class="smoke-a" cx="80" cy="148" r="8" fill="#9CA3AF" stroke="#1A1A1A" stroke-width="1.5" />
+                <circle class="smoke-b" cx="88" cy="140" r="6" fill="#D1D5DB" stroke="#1A1A1A" stroke-width="1.5" />
+              </g>
+              <text x="80" y="288" text-anchor="middle" fill="#1A1A1A" font-size="13" font-weight="900">新點燃的蠟燭</text>
+            </g>
+
+            <!-- 可點擊移動的「舊空氣罩杯」 -->
+            <g id="s1bUsedJar" class="interactive-obj" style="transform: translate(310px, -10px); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);">
+              <path d="M168 258 L168 112 Q168 96 184 96 L276 96 Q292 96 292 112 L292 258 Z"
+                    fill="rgba(100, 116, 139, 0.24)" stroke="#1A1A1A" stroke-width="3.5" />
+              <rect x="160" y="62" width="140" height="30" rx="2" fill="#FACC15" stroke="#1A1A1A" stroke-width="2.5" />
+              <text id="s1bJarText" x="230" y="82" text-anchor="middle" fill="#1A1A1A" font-size="12.5" font-weight="900">點我移去罩新蠟燭</text>
+              <text x="230" y="182" text-anchor="middle" fill="#334155" font-size="13" font-weight="900">已燃燒過的</text>
+              <text x="230" y="200" text-anchor="middle" fill="#334155" font-size="13" font-weight="900">舊空氣</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inline-hint-bar">
+          <span id="s1bLog">觀察思考：杯子裡明明還有「空氣」，再拿去罩一支新的蠟燭會怎樣？點擊右側罩杯試試看！</span>
+          <button type="button" id="s1bResetBtn" class="bosai-btn btn-muted" style="min-height: 36px; padding: 6px 12px; font-size: 0.82rem;">重置</button>
+        </div>
+      </div>
+
+      <!-- 2. 科學家的燃素之爭（拉瓦節發現氧的過程） -->
+      <div class="bosai-box stage-single" style="margin-top: 18px;">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="step-chip">推導 02-2</span>
+            科學家的燃素之爭：拉瓦節如何發現氧氣？
+          </h2>
+          <span class="status-chip chip-blue">點選卡片看轉折</span>
+        </div>
+
+        <div class="history-grid" role="tablist" aria-label="燃素之爭與氧的發現">
+          <button type="button" class="history-card active" data-hist="0" role="tab" aria-selected="true">
+            <div style="font-size: 0.78rem; font-weight: 900; color: var(--bosai-red);">早期觀點</div>
+            <div style="font-size: 1rem; font-weight: 900; margin-top: 2px;">1. 燃素說（Phlogiston）</div>
+          </button>
+          <button type="button" class="history-card" data-hist="1" role="tab" aria-selected="false">
+            <div style="font-size: 0.78rem; font-weight: 900; color: var(--bosai-blue);">關鍵矛盾</div>
+            <div style="font-size: 1rem; font-weight: 900; margin-top: 2px;">2. 為什麼金屬燒完變重了？</div>
+          </button>
+          <button type="button" class="history-card" data-hist="2" role="tab" aria-selected="false">
+            <div style="font-size: 0.78rem; font-weight: 900; color: var(--bosai-black);">推翻舊說</div>
+            <div style="font-size: 1rem; font-weight: 900; margin-top: 2px;">3. 拉瓦節命名「氧氣 O₂」</div>
+          </button>
+        </div>
+
+        <div id="histDetailBox" class="history-detail-box"></div>
+
+        <!-- 科學史補充影片：LIS 情境科學教材《燃燒東西軍 I - 燃素的奧義》 -->
+        <div style="border: 2px solid var(--bosai-black); border-radius: 3px; background-color: var(--bosai-white); padding: 12px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+            <span style="font-size: 0.92rem; font-weight: 900;">
+              補充影片：【LIS 化學】燃燒東西軍 I - 燃素的奧義【上】
+            </span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <a href="https://www.youtube.com/watch?v=FSBZn6e5GqI" target="_blank" rel="noopener noreferrer" class="bosai-btn btn-yellow" style="min-height: 32px; padding: 4px 10px; font-size: 0.78rem; text-decoration: none;">
+                看【上】↗
+              </a>
+              <a href="https://www.youtube.com/watch?v=Dh-51zPyFRc" target="_blank" rel="noopener noreferrer" class="bosai-btn btn-muted" style="min-height: 32px; padding: 4px 10px; font-size: 0.78rem; text-decoration: none;">
+                看【下】↗
+              </a>
+            </div>
+          </div>
+          <a href="https://www.youtube.com/watch?v=FSBZn6e5GqI" target="_blank" rel="noopener noreferrer" style="display: block; position: relative; width: 100%; padding-top: 56.25%; border: 2px solid var(--bosai-black); background-color: #1A1A1A; overflow: hidden; text-decoration: none;">
+            <img
+              src="https://img.youtube.com/vi/FSBZn6e5GqI/hqdefault.jpg"
+              alt="燃燒東西軍 I - 燃素的奧義【上】影片縮圖"
+              onerror="this.style.display='none';"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.88;"
+            />
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(26, 26, 26, 0.28);">
+              <div style="width: 68px; height: 48px; border-radius: 6px; background-color: var(--bosai-red); border: 2px solid var(--bosai-white); display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 var(--bosai-black);">
+                <div style="width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 18px solid #FFFFFF; margin-left: 4px;"></div>
+              </div>
+              <span style="background-color: var(--bosai-yellow); color: var(--bosai-black); border: 2px solid var(--bosai-black); padding: 4px 12px; font-size: 0.82rem; font-weight: 900; border-radius: 2px;">
+                點擊前往 YouTube 觀看（約 5 分鐘）
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 3. 引出如何製造氧氣 -->
+        <div class="note-strip" style="background-color: var(--bosai-yellow);">
+          <div style="font-size: 0.98rem; font-weight: 900; margin-bottom: 6px;">
+            思考銜接：既然燃燒需要空氣中的「氧氣（O₂）」——
+          </div>
+          <p style="font-size: 0.92rem; font-weight: 700;">
+            氧氣看不見、摸不著，要怎麼<strong>自己動手製造出氧氣</strong>，並驗證它真的能幫助燃燒呢？
+          </p>
+        </div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="bosai-btn btn-muted jump-tab" data-target="tab1">← 上一步：01 空氣需求</button>
+        <button type="button" class="bosai-btn btn-muted jump-tab" data-target="tab0">返回總圖</button>
+        <button type="button" class="bosai-btn btn-blue jump-tab" data-target="tab2">下一步：03 製造氧氣 →</button>
+      </div>
+    </section>
+
+    <!-- ========================================
+         模組 03：製造氧氣（全寬直接點擊舞台，無側邊欄）
+         ======================================== -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <div class="bosai-box stage-single">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="step-chip">模擬 03</span>
+            製造氧氣（O₂）：直接點擊金針菇與玻璃蓋操作
+          </h2>
+          <span id="s2Badge" class="status-chip">等待投入金針菇</span>
+        </div>
+
+        <div class="svg-stage-wide">
+          <svg id="s2Svg" viewBox="0 0 720 330" role="img" aria-label="雙氧水與金針菇製氧互動舞台">
+            <defs>
+              <!-- 裁切路徑：確保氧氣氣泡與液體絕不超出廣口瓶身與瓶頸 -->
+              <clipPath id="s2BottleClip">
+                <path d="M316 98 L316 128 L280 154 Q274 160 274 172 L274 272 Q274 282 286 282 L434 282 Q446 282 446 272 L446 172 Q446 160 440 154 L404 128 L404 98 Z" />
+              </clipPath>
+            </defs>
+            <!-- 桌面 -->
+            <rect x="40" y="286" width="640" height="16" fill="#1A1A1A" />
+
+            <!-- 舞台左上：收集量儀表 -->
+            <g transform="translate(44, 24)">
+              <rect x="0" y="0" width="210" height="82" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5" />
+              <text x="12" y="24" fill="#1A1A1A" font-size="13" font-weight="900">氧氣收集量：<tspan id="s2ProgressText" fill="#0284C7">0%</tspan></text>
+              <text x="12" y="46" fill="#1A1A1A" font-size="13" font-weight="900">反應狀態：<tspan id="s2RateText" fill="#DC2626">緩慢</tspan></text>
+              <rect x="12" y="56" width="186" height="14" fill="#F7F7F4" stroke="#1A1A1A" stroke-width="2" />
+              <rect id="s2ProgressBarSvg" x="14" y="58" width="0" height="10" fill="#0284C7" />
+            </g>
+
+            <!-- 廣口瓶內的雙氧水液體（預設已倒入） -->
+            <rect x="278" y="210" width="164" height="72" fill="#0284C7" fill-opacity="0.28" stroke="#0284C7" stroke-width="2" />
+            <text x="360" y="266" text-anchor="middle" fill="#0284C7" font-size="13" font-weight="900">雙氧水（H₂O₂）</text>
+
+            <!-- 動態氣泡層（套用廣口瓶裁切路徑，避免氣泡跑到瓶外破圖） -->
+            <g id="s2Bubbles" clip-path="url(#s2BottleClip)"></g>
+
+            <!-- 瓶內的金針菇（投入後顯示） -->
+            <g id="s2EnokiInside" style="opacity: 0; transform: translateY(-28px); transition: all 0.45s ease;">
+              <path d="M312 276 Q310 248 326 232" stroke="#1A1A1A" stroke-width="8" fill="none" stroke-linecap="round" />
+              <path d="M312 276 Q310 248 326 232" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" />
+              <circle cx="326" cy="230" r="6" fill="#FACC15" stroke="#1A1A1A" stroke-width="2" />
+              <path d="M348 276 Q352 242 364 224" stroke="#1A1A1A" stroke-width="8" fill="none" stroke-linecap="round" />
+              <path d="M348 276 Q352 242 364 224" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" />
+              <circle cx="364" cy="222" r="6.5" fill="#FACC15" stroke="#1A1A1A" stroke-width="2" />
+              <path d="M388 276 Q394 248 408 234" stroke="#1A1A1A" stroke-width="8" fill="none" stroke-linecap="round" />
+              <path d="M388 276 Q394 248 408 234" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" />
+              <circle cx="408" cy="232" r="6" fill="#FACC15" stroke="#1A1A1A" stroke-width="2" />
+            </g>
+
+            <!-- 廣口瓶外框 -->
+            <path d="M314 96 L314 128 L278 154 Q270 160 270 172 L270 272 Q270 286 284 286 L436 286 Q450 286 450 272 L450 172 Q450 160 442 154 L406 128 L406 96"
+                  fill="none" stroke="#1A1A1A" stroke-width="4" />
+            <rect x="308" y="88" width="104" height="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" />
+            <text id="s2O2Tag" x="360" y="182" text-anchor="middle" fill="#0284C7" font-size="30" font-weight="900" opacity="0.2">O₂</text>
+
+            <!-- 舞台左側：可點擊投入的金針菇束 -->
+            <g id="s2EnokiSource" class="interactive-obj" transform="translate(88, 174)">
+              <rect x="0" y="0" width="136" height="96" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5" stroke-dasharray="6 4" />
+              <path d="M40 70 Q38 42 52 28" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-linecap="round" />
+              <path d="M40 70 Q38 42 52 28" stroke="#FACC15" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <circle cx="52" cy="26" r="5" fill="#FACC15" stroke="#1A1A1A" stroke-width="2" />
+              <path d="M68 70 Q72 38 82 22" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-linecap="round" />
+              <path d="M68 70 Q72 38 82 22" stroke="#FACC15" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <circle cx="82" cy="20" r="5.5" fill="#FACC15" stroke="#1A1A1A" stroke-width="2" />
+              <path d="M94 70 Q98 44 108 32" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-linecap="round" />
+              <path d="M94 70 Q98 44 108 32" stroke="#FACC15" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <circle cx="108" cy="30" r="5" fill="#FACC15" stroke="#1A1A1A" stroke-width="2" />
+              <text x="68" y="88" text-anchor="middle" fill="#1A1A1A" font-size="12" font-weight="900">點我投入金針菇</text>
+            </g>
+
+            <!-- 舞台上方：可點擊滑動的玻璃蓋 -->
+            <g id="s2Lid" class="interactive-obj" style="transform: translate(168px, 0px); transition: transform 0.4s ease;">
+              <rect x="292" y="76" width="136" height="12" rx="2" fill="#0284C7" stroke="#1A1A1A" stroke-width="2.5" />
+              <rect x="292" y="44" width="136" height="28" rx="2" fill="#FACC15" stroke="#1A1A1A" stroke-width="2.5" />
+              <text id="s2LidLabel" x="360" y="63" text-anchor="middle" fill="#1A1A1A" font-size="12.5" font-weight="900">點我蓋上玻璃蓋</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inline-hint-bar">
+          <span id="s2Log">提示：1. 點擊左側「金針菇」投入雙氧水瓶中　2. 點擊上方「玻璃蓋」蓋住瓶口留住氧氣。</span>
+          <button type="button" id="s2ResetBtn" class="bosai-btn btn-muted" style="min-height: 36px; padding: 6px 12px; font-size: 0.82rem;">重置實驗</button>
+        </div>
+
+        <div class="note-strip">
+          <span class="note-badge">板書重點紀錄</span>
+          <p class="note-text">
+            ＊ 製造（<span class="blank-slot" data-answer="O₂">O₂</span>）：
+            雙氧水 ＋ <span class="blank-slot" data-answer="金針菇（催化劑）">金針菇（催化劑）</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="bosai-btn btn-muted jump-tab" data-target="tab1b">← 上一步：02 如何知道</button>
+        <button type="button" class="bosai-btn btn-muted jump-tab" data-target="tab0">返回總圖</button>
+        <button type="button" class="bosai-btn btn-yellow jump-tab" data-target="tab3">下一步：04 氧氣檢測 →</button>
+      </div>
+    </section>
+
+    <!-- ========================================
+         模組 03：氧氣檢測（無劇透預測 → 解鎖直接點擊舞台 → 0分起紀錄圖表）
+         ======================================== -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- 步驟 A：實驗前預測（鎖定前不出現任何結果與提示） -->
+      <div class="bosai-box stage-single">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="step-chip">步驟 A</span>
+            實驗前預測：線香放入收集到的氣體瓶後，會發生什麼事？
+          </h2>
+          <span id="s3PredBadge" class="status-chip">尚未鎖定預測</span>
+        </div>
+
+        <p class="desc-text" style="margin-bottom: 4px;">
+          請先根據你的想法選擇一個預測，再按「確認預測並解鎖實驗」才能開始操作喔！
+        </p>
+
+        <div class="pred-grid-4" role="group" aria-label="線香實驗預測選項">
+          <button type="button" class="pred-option" data-pred="flare">變亮並劇烈燃燒</button>
+          <button type="button" class="pred-option" data-pred="glow">維持微弱火星不變</button>
+          <button type="button" class="pred-option" data-pred="extinguish">立刻熄滅</button>
+          <button type="button" class="pred-option" data-pred="smoke">出現大量黑煙</button>
+        </div>
+
+        <label for="s3PredReason" style="font-size: 0.86rem; font-weight: 900;">我為什麼這樣預測？（選填）</label>
+        <input type="text" id="s3PredReason" class="bosai-input" placeholder="寫下你的想法…" />
+
+        <div>
+          <button type="button" id="s3ConfirmPredBtn" class="bosai-btn btn-yellow" disabled>
+            確認預測並解鎖實驗
+          </button>
+        </div>
+      </div>
+
+      <!-- 鎖定提示（確認預測前顯示） -->
+      <div id="s3LockedNotice" class="stage-lock-banner">
+        實驗舞台與紀錄圖表已鎖定：請先在上方「步驟 A」選擇預測並點擊「確認預測並解鎖實驗」。
+      </div>
+
+      <!-- 步驟 B：解鎖後的互動操作舞台（直接點擊線香與兩只瓶子） -->
+      <div id="s3ExperimentWrap" class="hidden" style="margin-top: 18px; display: flex; flex-direction: column; gap: 18px;">
+        <div class="bosai-box stage-single">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="step-chip">步驟 B</span>
+              線香放入前後瓶中情況（直接點擊兩個瓶子放入線香）
+            </h2>
+            <span id="s3Badge" class="status-chip">等待測試</span>
+          </div>
+
+          <div class="svg-stage-wide">
+            <svg viewBox="0 0 680 300" role="img" aria-label="線香放入左瓶一般空氣與右瓶收集氣體的互動舞台">
+              <!-- 左瓶：一般空氣 -->
+              <g id="s3LeftBottle" class="interactive-obj" transform="translate(80, 10)">
+                <rect x="34" y="14" width="152" height="28" rx="2" fill="#1A1A1A" />
+                <text x="110" y="33" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">左瓶：一般空氣</text>
+                <path d="M80 56 L80 82 L54 102 L54 242 Q54 256 68 256 L152 256 Q166 256 166 242 L166 102 L140 82 L140 56"
+                      fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5" />
+                <text x="110" y="238" text-anchor="middle" fill="#555" font-size="12" font-weight="800">點此放入／取出</text>
+                <g id="s3IncenseLeft" style="transform: translateY(-76px); transition: transform 0.5s ease;">
+                  <line x1="110" y1="60" x2="110" y2="196" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" />
+                  <circle cx="110" cy="196" r="5.5" fill="#DC2626" />
+                  <circle class="smoke-a" cx="110" cy="184" r="4" fill="#9CA3AF" />
+                </g>
+              </g>
+
+              <!-- 右瓶：收集到的氣體（O₂） -->
+              <g id="s3RightBottle" class="interactive-obj" transform="translate(380, 10)">
+                <rect x="34" y="14" width="152" height="28" rx="2" fill="#0284C7" stroke="#1A1A1A" stroke-width="2" />
+                <text x="110" y="33" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">右瓶：收集到的氣體</text>
+                <path d="M80 56 L80 82 L54 102 L54 242 Q54 256 68 256 L152 256 Q166 256 166 242 L166 102 L140 82 L140 56"
+                      fill="rgba(2, 132, 199, 0.14)" stroke="#0284C7" stroke-width="3.5" />
+                <text x="110" y="238" text-anchor="middle" fill="#0284C7" font-size="12" font-weight="800">點此放入／取出</text>
+                <g id="s3IncenseRight" style="transform: translateY(-76px); transition: transform 0.5s ease;">
+                  <line x1="110" y1="60" x2="110" y2="196" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" />
+                  <!-- 劇烈復燃火焰（放入右瓶後才出現） -->
+                  <g id="s3Flare" class="flame-anim" style="opacity: 0; transform-origin: 110px 196px; transition: opacity 0.25s ease;">
+                    <path d="M110 124 C82 158 86 196 110 204 C134 196 138 158 110 124 Z" fill="#DC2626" stroke="#1A1A1A" stroke-width="2.5" />
+                    <path d="M110 150 C96 168 98 190 110 194 C122 190 124 168 110 150 Z" fill="#FACC15" />
+                  </g>
+                  <circle cx="110" cy="196" r="5.5" fill="#DC2626" />
+                </g>
+              </g>
+
+              <rect x="30" y="266" width="620" height="14" fill="#1A1A1A" />
+            </svg>
+          </div>
+
+          <div class="inline-hint-bar">
+            <span id="s3Log">狀態：請直接點擊「左瓶：一般空氣」與「右瓶：收集到的氣體」將線香放入觀察。</span>
+          </div>
+        </div>
+
+        <!-- 步驟 C：放入前／後紀錄圖表（初始皆為 0 分） -->
+        <div class="bosai-box stage-single">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="step-chip">步驟 C</span>
+              放入前／後觀察紀錄圖表（0–5 分）
+            </h2>
+            <span class="status-chip chip-blue">請親自點擊 0–5 分紀錄</span>
+          </div>
+
+          <div class="chart-wrap">
+            <div>
+              <table class="rec-table">
+                <thead>
+                  <tr>
+                    <th>觀察指標</th>
+                    <th>放入前（空氣）</th>
+                    <th>放入後（收集氣體）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>火光亮度（0–5）</td>
+                    <td>
+                      <div class="rating-scale" data-metric="brightBefore" role="group" aria-label="放入前火光亮度">
+                        <button type="button" class="rate-btn" data-val="0">0</button>
+                        <button type="button" class="rate-btn" data-val="1">1</button>
+                        <button type="button" class="rate-btn" data-val="2">2</button>
+                        <button type="button" class="rate-btn" data-val="3">3</button>
+                        <button type="button" class="rate-btn" data-val="4">4</button>
+                        <button type="button" class="rate-btn" data-val="5">5</button>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rating-scale" data-metric="brightAfter" role="group" aria-label="放入後火光亮度">
+                        <button type="button" class="rate-btn" data-val="0">0</button>
+                        <button type="button" class="rate-btn" data-val="1">1</button>
+                        <button type="button" class="rate-btn" data-val="2">2</button>
+                        <button type="button" class="rate-btn" data-val="3">3</button>
+                        <button type="button" class="rate-btn" data-val="4">4</button>
+                        <button type="button" class="rate-btn" data-val="5">5</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>燃燒劇烈度（0–5）</td>
+                    <td>
+                      <div class="rating-scale" data-metric="burnBefore" role="group" aria-label="放入前燃燒劇烈度">
+                        <button type="button" class="rate-btn" data-val="0">0</button>
+                        <button type="button" class="rate-btn" data-val="1">1</button>
+                        <button type="button" class="rate-btn" data-val="2">2</button>
+                        <button type="button" class="rate-btn" data-val="3">3</button>
+                        <button type="button" class="rate-btn" data-val="4">4</button>
+                        <button type="button" class="rate-btn" data-val="5">5</button>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rating-scale" data-metric="burnAfter" role="group" aria-label="放入後燃燒劇烈度">
+                        <button type="button" class="rate-btn" data-val="0">0</button>
+                        <button type="button" class="rate-btn" data-val="1">1</button>
+                        <button type="button" class="rate-btn" data-val="2">2</button>
+                        <button type="button" class="rate-btn" data-val="3">3</button>
+                        <button type="button" class="rate-btn" data-val="4">4</button>
+                        <button type="button" class="rate-btn" data-val="5">5</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <label for="s3ObsNote" style="display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 4px;">
+                觀察筆記：
+              </label>
+              <input type="text" id="s3ObsNote" class="bosai-input" placeholder="寫下你看到的火光、煙霧或變化…" />
+            </div>
+
+            <div>
+              <div class="bar-chart-box">
+                <div style="font-size: 0.92rem; font-weight: 900; border-bottom: 2px solid var(--bosai-black); padding-bottom: 6px; margin-bottom: 12px;">
+                  放入前 vs 放入後 比較長條圖
+                </div>
+
+                <div class="bar-metric">
+                  <div class="bar-metric-title">
+                    <span>火光亮度</span>
+                    <span style="font-size: 0.78rem; color: #444;">滿分 5</span>
+                  </div>
+                  <div class="bar-pair">
+                    <div class="bar-track-row">
+                      <span>放入前</span>
+                      <div class="bar-track"><div id="barBrightBefore" class="bar-fill-before" style="width: 0%;"></div></div>
+                      <span id="valBrightBefore" style="text-align: right;">0</span>
+                    </div>
+                    <div class="bar-track-row">
+                      <span style="color: var(--bosai-red);">放入後</span>
+                      <div class="bar-track"><div id="barBrightAfter" class="bar-fill-after" style="width: 0%;"></div></div>
+                      <span id="valBrightAfter" style="text-align: right; color: var(--bosai-red);">0</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bar-metric">
+                  <div class="bar-metric-title">
+                    <span>燃燒劇烈度</span>
+                    <span style="font-size: 0.78rem; color: #444;">滿分 5</span>
+                  </div>
+                  <div class="bar-pair">
+                    <div class="bar-track-row">
+                      <span>放入前</span>
+                      <div class="bar-track"><div id="barBurnBefore" class="bar-fill-before" style="width: 0%;"></div></div>
+                      <span id="valBurnBefore" style="text-align: right;">0</span>
+                    </div>
+                    <div class="bar-track-row">
+                      <span style="color: var(--bosai-red);">放入後</span>
+                      <div class="bar-track"><div id="barBurnAfter" class="bar-fill-after" style="width: 0%;"></div></div>
+                      <span id="valBurnAfter" style="text-align: right; color: var(--bosai-red);">0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top: 12px;">
+                <button type="button" id="s3RevealCompareBtn" class="bosai-btn btn-black hidden" style="width: 100%;">
+                  檢視預測與結果比對
+                </button>
+              </div>
+              <div id="s3PredCompare" class="pred-result-box hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="bosai-btn btn-muted jump-tab" data-target="tab2">← 上一步：02 製造氧氣</button>
+        <button type="button" class="bosai-btn btn-muted jump-tab" data-target="tab0">返回總圖</button>
+        <button type="button" class="bosai-btn btn-yellow jump-tab" data-target="tab4">下一步：04 火三角與滅火 →</button>
+      </div>
+    </section>
+
+    <!-- ========================================
+         模組 04：火三角與滅火（全寬直接點擊舞台，無側邊欄）
+         ======================================== -->
+    <section id="tab4" class="tab-panel hidden" role="tabpanel">
+      <div class="bosai-box stage-single">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="step-chip">模擬 04</span>
+            燃燒三要素：直接點擊火三角任一邊滅火或恢復
+          </h2>
+          <span id="s4Badge" class="status-chip chip-red">燃燒中</span>
+        </div>
+
+        <div class="svg-stage-wide">
+          <svg viewBox="0 0 640 310" role="img" aria-label="可點擊移除要素的燃燒三要素火三角">
+            <!-- 三角形邊框 -->
+            <polygon id="triPoly" points="320,52 160,256 480,256" fill="rgba(220, 38, 38, 0.12)" stroke="#1A1A1A" stroke-width="5" />
+
+            <!-- 中央火焰 -->
+            <g id="s4Flame" class="flame-anim" style="transform-origin: 320px 198px; transition: opacity 0.25s ease;">
+              <path d="M320 120 C292 158 292 192 320 202 C348 192 348 158 320 120 Z" fill="#DC2626" stroke="#1A1A1A" stroke-width="2.5" />
+              <path d="M320 146 C304 168 305 188 320 192 C335 188 336 168 320 146 Z" fill="#FACC15" />
+              <text x="320" y="228" text-anchor="middle" fill="#1A1A1A" font-size="15" font-weight="900">持續燃燒</text>
+            </g>
+
+            <!-- 頂點：達到燃點 -->
+            <g id="btnHeat" class="interactive-obj" tabindex="0" role="button" aria-label="移除或恢復達到燃點">
+              <rect x="256" y="22" width="128" height="48" rx="3" fill="#DC2626" stroke="#1A1A1A" stroke-width="3" />
+              <text x="320" y="51" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="900">達到燃點</text>
+            </g>
+
+            <!-- 左下：可燃物 -->
+            <g id="btnFuel" class="interactive-obj" tabindex="0" role="button" aria-label="移除或恢復可燃物">
+              <rect x="96" y="232" width="124" height="48" rx="3" fill="#FACC15" stroke="#1A1A1A" stroke-width="3" />
+              <text x="158" y="261" text-anchor="middle" fill="#1A1A1A" font-size="15" font-weight="900">可燃物</text>
+            </g>
+
+            <!-- 右下：助燃物 O₂ -->
+            <g id="btnO2" class="interactive-obj" tabindex="0" role="button" aria-label="移除或恢復助燃物氧氣">
+              <rect x="420" y="232" width="132" height="48" rx="3" fill="#0284C7" stroke="#1A1A1A" stroke-width="3" />
+              <text x="486" y="261" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="900">助燃物 O₂</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inline-hint-bar">
+          <span id="s4Result">目前狀態：三要素齊全，火焰持續燃燒。點擊上方火三角的任一要素即可滅火。</span>
+          <button type="button" id="s4ResetBtn" class="bosai-btn btn-yellow" style="min-height: 36px; padding: 6px 12px; font-size: 0.82rem;">恢復三要素</button>
+        </div>
+
+        <div class="note-strip">
+          <span class="note-badge">板書重點紀錄</span>
+          <p class="note-text">
+            燃燒三要素：
+            <span class="blank-slot" data-answer="可燃物、助燃物 O₂、達到燃點">可燃物、助燃物 O₂、達到燃點</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- A/B/C 火災種類指南 -->
+      <div class="bosai-box fire-section">
+        <div class="panel-header" style="border-bottom-width: 2px;">
+          <h3 class="panel-title">火災的種類與安全滅火方式</h3>
+          <span class="status-chip chip-black">防災必學</span>
+        </div>
+
+        <div class="fire-grid">
+          <button type="button" class="bosai-btn btn-yellow fire-type-btn" data-type="A">
+            <span class="fire-type-title">A 類：普通火災</span>
+            <span class="fire-type-sub">紙張、木材、布料</span>
+          </button>
+          <button type="button" class="bosai-btn fire-type-btn" data-type="B">
+            <span class="fire-type-title">B 類：油類火災</span>
+            <span class="fire-type-sub">汽油、烹飪食用油</span>
+          </button>
+          <button type="button" class="bosai-btn fire-type-btn" data-type="C">
+            <span class="fire-type-title">C 類：電氣火災</span>
+            <span class="fire-type-sub">電線、延長線、電器</span>
+          </button>
+        </div>
+
+        <div id="fireTypeInfo" class="fire-detail"></div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="bosai-btn btn-muted jump-tab" data-target="tab3">← 上一步：03 氧氣檢測</button>
+        <button type="button" class="bosai-btn btn-black jump-tab" data-target="tab0">完成課程：返回 00 課程總圖</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    燃燒與氧氣：防災實驗手冊｜依黑板板書推導設計
+  </footer>
+
+  <!-- ========================================
+       原生 JavaScript：安全包裹於 DOMContentLoaded
+       ======================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------- 1. 本機字型（松刃體）安全預覽載入器 ---------- */
+      const loadFontBtn = document.getElementById('loadFontBtn');
+      const resetFontBtn = document.getElementById('resetFontBtn');
+      const fontFileInput = document.getElementById('fontFileInput');
+      const fontStatusBadge = document.getElementById('fontStatusBadge');
+      let loadedFontFace = null;
+
+      function setFontStatus(text, styleClass) {
+        fontStatusBadge.textContent = text;
+        fontStatusBadge.className = 'font-status visible ' + (styleClass || '');
+      }
+
+      loadFontBtn.addEventListener('click', () => {
+        fontFileInput.click();
+      });
+
+      fontFileInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        setFontStatus('字體載入中…');
+
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            const buffer = e.target.result;
+            const fontFace = new FontFace('SongrenPreview', buffer);
+            await fontFace.load();
+
+            if (loadedFontFace && document.fonts) {
+              document.fonts.delete(loadedFontFace);
+            }
+            document.fonts.add(fontFace);
+            loadedFontFace = fontFace;
+
+            document.documentElement.style.setProperty(
+              '--font-main',
+              '"SongrenPreview", "Noto Sans TC", sans-serif'
+            );
+
+            setFontStatus('已套用：' + file.name, 'chip-blue');
+            resetFontBtn.classList.remove('hidden');
+          } catch (err) {
+            setFontStatus('載入失敗，請確認字型格式', 'chip-red');
+          } finally {
+            fontFileInput.value = '';
+          }
+        };
+
+        reader.onerror = () => {
+          setFontStatus('讀取檔案失敗', 'chip-red');
+          fontFileInput.value = '';
+        };
+
+        reader.readAsArrayBuffer(file);
+      });
+
+      resetFontBtn.addEventListener('click', () => {
+        try {
+          if (loadedFontFace && document.fonts) {
+            document.fonts.delete(loadedFontFace);
+            loadedFontFace = null;
+          }
+        } catch (err) {
+          // 忽略瀏覽器不支援刪除的狀況
+        }
+        document.documentElement.style.setProperty(
+          '--font-main',
+          '"Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+        );
+        fontStatusBadge.classList.remove('visible');
+        resetFontBtn.classList.add('hidden');
+      });
+
+      /* ---------- 2. 全域板書答案切換（連動總圖與四個實驗分頁） ---------- */
+      const globalAnswerBtn = document.getElementById('globalAnswerBtn');
+      const blankSlots = document.querySelectorAll('.blank-slot');
+      let answersVisible = false;
+
+      blankSlots.forEach((slot) => {
+        slot.addEventListener('click', () => {
+          slot.classList.toggle('revealed');
+        });
+      });
+
+      globalAnswerBtn.addEventListener('click', () => {
+        answersVisible = !answersVisible;
+        blankSlots.forEach((slot) => slot.classList.toggle('revealed', answersVisible));
+        globalAnswerBtn.setAttribute('aria-pressed', String(answersVisible));
+        globalAnswerBtn.classList.toggle('btn-black', answersVisible);
+      });
+
+      /* ---------- 3. 分頁切換與跨頁跳轉按鈕 ---------- */
+      const tabs = document.querySelectorAll('.bosai-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      function switchTab(targetId) {
+        tabs.forEach((t) => {
+          const active = t.dataset.tab === targetId;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('hidden', p.id !== targetId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+      });
+
+      document.querySelectorAll('.jump-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.target));
+      });
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('tab0'));
+
+      /* ---------- 4. 模組 01：空氣需求（直接點擊／拖曳舞台罩杯） ---------- */
+      const s1Beaker = document.getElementById('s1Beaker');
+      const s1JarLabel = document.getElementById('s1JarLabel');
+      const s1Flame = document.getElementById('s1Flame');
+      const s1Smoke = document.getElementById('s1Smoke');
+      const s1O2Text = document.getElementById('s1O2Text');
+      const s1TimeText = document.getElementById('s1TimeText');
+      const s1O2BarSvg = document.getElementById('s1O2BarSvg');
+      const s1Badge = document.getElementById('s1Badge');
+      const s1Log = document.getElementById('s1Log');
+      const s1QuickReset = document.getElementById('s1QuickReset');
+
+      let s1Covered = false;
+      let s1O2 = 21.0;
+      let s1Elapsed = 0.0;
+      let s1Timer = null;
+
+      function startS1BurnDown() {
+        clearInterval(s1Timer);
+        s1Covered = true;
+        s1Beaker.style.transform = 'translate(0px, 0px)';
+        s1JarLabel.textContent = '點我移開玻璃杯';
+        s1Badge.textContent = '空氣減少中';
+        s1Badge.className = 'status-chip chip-red';
+        s1Log.textContent = '狀態：已蓋上玻璃杯，杯內空氣無法流通…';
+
+        s1Timer = setInterval(() => {
+          s1Elapsed += 0.2;
+          s1O2 = Math.max(15.6, s1O2 - 0.16);
+          const ratio = Math.max(0, (s1O2 - 15.6) / (21.0 - 15.6));
+          s1O2Text.textContent = Math.round(ratio * 100) + '%';
+          s1TimeText.textContent = s1Elapsed.toFixed(1) + ' 秒';
+          s1O2BarSvg.setAttribute('width', String(Math.max(4, ratio * 158)));
+          s1O2BarSvg.setAttribute('fill', ratio < 0.35 ? '#DC2626' : '#0284C7');
+          s1Flame.style.transform = `scale(${ratio.toFixed(2)})`;
+          s1Flame.style.opacity = ratio.toFixed(2);
+
+          if (s1O2 <= 15.7) {
+            clearInterval(s1Timer);
+            s1Flame.style.opacity = '0';
+            s1Smoke.style.opacity = '1';
+            s1Badge.textContent = '已熄滅';
+            s1Badge.className = 'status-chip chip-black';
+            s1Log.textContent = `狀態：約 ${s1Elapsed.toFixed(1)} 秒後，杯內無法維持燃燒，蠟燭熄滅並冒出白煙！`;
+          }
+        }, 140);
+      }
+
+      function resetS1() {
+        clearInterval(s1Timer);
+        s1Covered = false;
+        s1Beaker.style.transform = 'translate(0px, -84px)';
+        s1JarLabel.textContent = '點我蓋上玻璃杯';
+        s1O2 = 21.0;
+        s1Elapsed = 0.0;
+        s1O2Text.textContent = '100%';
+        s1TimeText.textContent = '0.0 秒';
+        s1O2BarSvg.setAttribute('width', '158');
+        s1O2BarSvg.setAttribute('fill', '#0284C7');
+        s1Flame.style.transform = 'scale(1)';
+        s1Flame.style.opacity = '1';
+        s1Smoke.style.opacity = '0';
+        s1Badge.textContent = '燃燒中';
+        s1Badge.className = 'status-chip chip-yellow';
+        s1Log.textContent = '狀態：空氣流通中，火焰穩定燃燒。直接點擊玻璃罩杯往下蓋住蠟燭！';
+      }
+
+      s1Beaker.addEventListener('click', () => {
+        if (s1Covered) resetS1();
+        else startS1BurnDown();
+      });
+
+      s1QuickReset.addEventListener('click', resetS1);
+
+      /* ---------- 4b. 模組 02：如何知道（舊空氣再罩一次＋燃素之爭） ---------- */
+      const s1bUsedJar = document.getElementById('s1bUsedJar');
+      const s1bJarText = document.getElementById('s1bJarText');
+      const s1bFlameFresh = document.getElementById('s1bFlameFresh');
+      const s1bSmoke = document.getElementById('s1bSmoke');
+      const s1bBadge = document.getElementById('s1bBadge');
+      const s1bLog = document.getElementById('s1bLog');
+      const s1bResetBtn = document.getElementById('s1bResetBtn');
+      let s1bCovered = false;
+
+      function resetS1b() {
+        s1bCovered = false;
+        s1bUsedJar.style.transform = 'translate(310px, -10px)';
+        s1bJarText.textContent = '點我移去罩新蠟燭';
+        s1bFlameFresh.style.opacity = '1';
+        s1bSmoke.style.opacity = '0';
+        s1bBadge.textContent = '等待測試';
+        s1bBadge.className = 'status-chip chip-yellow';
+        s1bLog.textContent = '觀察思考：杯子裡明明還有「空氣」，再拿去罩一支新的蠟燭會怎樣？點擊右側罩杯試試看！';
+      }
+
+      s1bUsedJar.addEventListener('click', () => {
+        if (s1bCovered) {
+          resetS1b();
+          return;
+        }
+        s1bCovered = true;
+        s1bUsedJar.style.transform = 'translate(0px, 0px)';
+        s1bJarText.textContent = '點我移開罩杯';
+        s1bBadge.textContent = '立刻熄滅！';
+        s1bBadge.className = 'status-chip chip-red';
+        setTimeout(() => {
+          if (!s1bCovered) return;
+          s1bFlameFresh.style.opacity = '0';
+          s1bSmoke.style.opacity = '1';
+          s1bLog.textContent = '發現關鍵：舊空氣裡「還有一堆氣體」，卻無法讓蠟燭燃燒！這證明燃燒消耗掉的是空氣中的「某個物質」。';
+        }, 480);
+      });
+
+      s1bResetBtn.addEventListener('click', resetS1b);
+
+      const historyData = [
+        '<strong>早期觀點（燃素說）：</strong>科學家以前以為，物體能燃燒是因為裡面含有「燃素」，燒完後燃素跑到空氣裡，東西應該會變輕。',
+        '<strong>關鍵矛盾：</strong>但精密秤重後發現，金屬（例如錫、汞）加熱燃燒後，不但沒有變輕，反而<strong>變重了</strong>！舊理論解釋不通。',
+        '<strong>拉瓦節的突破：</strong>拉瓦節透過密閉容器實驗證明，燃燒並不是「放出燃素」，而是物體和空氣中約占 1/5 的某種氣體結合。他把這種氣體命名為<strong>氧氣（Oxygen，O₂）</strong>。'
+      ];
+      const histCards = document.querySelectorAll('.history-card');
+      const histDetailBox = document.getElementById('histDetailBox');
+
+      function renderHist(idx) {
+        histCards.forEach((c, i) => {
+          const active = i === idx;
+          c.classList.toggle('active', active);
+          c.setAttribute('aria-selected', String(active));
+        });
+        histDetailBox.innerHTML = historyData[idx];
+      }
+
+      histCards.forEach((card) => {
+        card.addEventListener('click', () => renderHist(Number(card.dataset.hist)));
+      });
+      renderHist(0);
+
+      /* ---------- 5. 模組 03：製造氧氣（直接點擊金針菇與玻璃蓋） ---------- */
+      const s2EnokiSource = document.getElementById('s2EnokiSource');
+      const s2EnokiInside = document.getElementById('s2EnokiInside');
+      const s2Lid = document.getElementById('s2Lid');
+      const s2LidLabel = document.getElementById('s2LidLabel');
+      const s2Bubbles = document.getElementById('s2Bubbles');
+      const s2O2Tag = document.getElementById('s2O2Tag');
+      const s2ProgressText = document.getElementById('s2ProgressText');
+      const s2ProgressBarSvg = document.getElementById('s2ProgressBarSvg');
+      const s2RateText = document.getElementById('s2RateText');
+      const s2Badge = document.getElementById('s2Badge');
+      const s2Log = document.getElementById('s2Log');
+      const s2ResetBtn = document.getElementById('s2ResetBtn');
+
+      let s2 = { enoki: false, lid: false, progress: 0 };
+      let bubbles = [];
+
+      function renderS2() {
+        s2EnokiSource.style.opacity = s2.enoki ? '0.35' : '1';
+        s2EnokiInside.style.opacity = s2.enoki ? '1' : '0';
+        s2EnokiInside.style.transform = s2.enoki ? 'translateY(0)' : 'translateY(-28px)';
+        s2Lid.style.transform = s2.lid ? 'translate(0px, 0px)' : 'translate(168px, 0px)';
+        s2LidLabel.textContent = s2.lid ? '點我移開玻璃蓋' : '點我蓋上玻璃蓋';
+
+        const pct = Math.round(s2.progress);
+        s2ProgressText.textContent = pct + '%';
+        s2ProgressBarSvg.setAttribute('width', String((pct / 100) * 182));
+        s2O2Tag.setAttribute('opacity', (0.2 + (pct / 100) * 0.75).toFixed(2));
+
+        if (!s2.enoki) {
+          s2RateText.textContent = '緩慢';
+          s2RateText.setAttribute('fill', '#555555');
+          s2Badge.textContent = '等待投入金針菇';
+          s2Badge.className = 'status-chip';
+          s2Log.textContent = '提示：1. 點擊左側「金針菇」投入雙氧水瓶中　2. 點擊上方「玻璃蓋」蓋住瓶口留住氧氣。';
+        } else if (!s2.lid) {
+          s2RateText.textContent = '劇烈產生中';
+          s2RateText.setAttribute('fill', '#DC2626');
+          s2Badge.textContent = '未蓋玻璃蓋';
+          s2Badge.className = 'status-chip chip-yellow';
+          s2Log.textContent = '狀態：加入金針菇後反應變快！快點上方「玻璃蓋」蓋住瓶口留住氧氣。';
+        } else {
+          s2RateText.textContent = '高速集氣中';
+          s2RateText.setAttribute('fill', '#0284C7');
+          s2Badge.textContent = pct >= 100 ? '已集滿 O₂' : '集氣中';
+          s2Badge.className = 'status-chip chip-blue';
+          s2Log.textContent = pct >= 100
+            ? '狀態：廣口瓶已集滿氧氣（O₂）！可以進入下一步進行線香檢測。'
+            : '狀態：玻璃蓋已蓋上，大量 O₂ 氣泡正在瓶中快速累積！';
+        }
+      }
+
+      s2EnokiSource.addEventListener('click', () => {
+        s2.enoki = true;
+        renderS2();
+      });
+
+      s2Lid.addEventListener('click', () => {
+        s2.lid = !s2.lid;
+        renderS2();
+      });
+
+      s2ResetBtn.addEventListener('click', () => {
+        s2 = { enoki: false, lid: false, progress: 0 };
+        bubbles = [];
+        s2Bubbles.innerHTML = '';
+        renderS2();
+      });
+
+      setInterval(() => {
+        if (s2.enoki) {
+          const gain = s2.lid ? 1.8 : 0.6;
+          s2.progress = Math.min(100, s2.progress + gain);
+          for (let i = 0; i < 2; i++) {
+            bubbles.push({
+              x: 292 + Math.random() * 136,
+              y: 270,
+              r: 2.5 + Math.random() * 4.5,
+              v: 2.2 + Math.random() * 2.4
+            });
+          }
+        } else if (Math.random() < 0.14) {
+          bubbles.push({ x: 300 + Math.random() * 120, y: 270, r: 2, v: 1 });
+        }
+
+        if (!s2.lid && s2.progress > 0 && !s2.enoki) {
+          s2.progress = Math.max(0, s2.progress - 0.3);
+        }
+
+        bubbles = bubbles
+          .map((b) => ({ ...b, y: b.y - b.v }))
+          .filter((b) => b.y > (s2.lid ? 104 : 96));
+
+        s2Bubbles.innerHTML = bubbles
+          .map(
+            (b) =>
+              `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="rgba(2,132,199,0.55)" stroke="#0284C7" stroke-width="1" />`
+          )
+          .join('');
+
+        if (s2.enoki || s2.progress > 0) {
+          const pct = Math.round(s2.progress);
+          s2ProgressText.textContent = pct + '%';
+          s2ProgressBarSvg.setAttribute('width', String((pct / 100) * 182));
+          s2O2Tag.setAttribute('opacity', (0.2 + (pct / 100) * 0.75).toFixed(2));
+          if (pct >= 100 && s2.lid) {
+            s2Badge.textContent = '已集滿 O₂';
+            s2Log.textContent = '狀態：廣口瓶已集滿氧氣（O₂）！可以進入下一步進行線香檢測。';
+          }
+        }
+      }, 90);
+
+      renderS2();
+
+      /* ---------- 6. 模組 03：氧氣檢測（無劇透預測 → 解鎖 → 記錄） ---------- */
+      const predButtons = document.querySelectorAll('.pred-option');
+      const s3ConfirmPredBtn = document.getElementById('s3ConfirmPredBtn');
+      const s3PredBadge = document.getElementById('s3PredBadge');
+      const s3LockedNotice = document.getElementById('s3LockedNotice');
+      const s3ExperimentWrap = document.getElementById('s3ExperimentWrap');
+
+      const s3LeftBottle = document.getElementById('s3LeftBottle');
+      const s3RightBottle = document.getElementById('s3RightBottle');
+      const s3IncenseLeft = document.getElementById('s3IncenseLeft');
+      const s3IncenseRight = document.getElementById('s3IncenseRight');
+      const s3Flare = document.getElementById('s3Flare');
+      const s3Badge = document.getElementById('s3Badge');
+      const s3Log = document.getElementById('s3Log');
+      const s3RevealCompareBtn = document.getElementById('s3RevealCompareBtn');
+      const s3PredCompare = document.getElementById('s3PredCompare');
+
+      let selectedPred = null;
+      let predLocked = false;
+      let s3State = { left: false, right: false, leftTested: false, rightTested: false };
+      let chartState = { brightBefore: 0, brightAfter: 0, burnBefore: 0, burnAfter: 0 };
+      let scoredKeys = new Set();
+
+      const predLabels = {
+        flare: '變亮並劇烈燃燒',
+        glow: '維持微弱火星不變',
+        extinguish: '立刻熄滅',
+        smoke: '出現大量黑煙'
+      };
+
+      predButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (predLocked) return;
+          predButtons.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedPred = btn.dataset.pred;
+          s3ConfirmPredBtn.disabled = false;
+        });
+      });
+
+      s3ConfirmPredBtn.addEventListener('click', () => {
+        if (!selectedPred) return;
+        predLocked = true;
+        predButtons.forEach((b) => (b.disabled = true));
+        s3ConfirmPredBtn.disabled = true;
+        s3ConfirmPredBtn.textContent = '已鎖定預測';
+        s3PredBadge.textContent = '已鎖定：' + predLabels[selectedPred];
+        s3PredBadge.className = 'status-chip chip-yellow';
+        s3LockedNotice.classList.add('hidden');
+        s3ExperimentWrap.classList.remove('hidden');
+      });
+
+      function checkRevealCompareReady() {
+        const ready = s3State.leftTested && s3State.rightTested && scoredKeys.size === 4;
+        if (ready) {
+          s3RevealCompareBtn.classList.remove('hidden');
+        }
+      }
+
+      function renderS3() {
+        s3IncenseLeft.style.transform = s3State.left ? 'translateY(0)' : 'translateY(-76px)';
+        s3IncenseRight.style.transform = s3State.right ? 'translateY(0)' : 'translateY(-76px)';
+        s3Flare.style.opacity = s3State.right ? '1' : '0';
+
+        if (s3State.left && s3State.right) {
+          s3Badge.textContent = '兩瓶對比中';
+          s3Badge.className = 'status-chip chip-red';
+          s3Log.textContent = '狀態：請觀察左瓶（一般空氣）與右瓶（收集氣體）的差異，並在下方表格記錄 0–5 分。';
+        } else if (s3State.right) {
+          s3Badge.textContent = '右瓶觀察中';
+          s3Badge.className = 'status-chip chip-red';
+          s3Log.textContent = '狀態：線香放入右瓶（收集到的氣體）中了！別忘了也點「左瓶」比較。';
+        } else if (s3State.left) {
+          s3Badge.textContent = '左瓶觀察中';
+          s3Badge.className = 'status-chip chip-yellow';
+          s3Log.textContent = '狀態：線香放入左瓶（一般空氣）中了！再點「右瓶」觀察。';
+        } else {
+          s3Badge.textContent = '等待測試';
+          s3Badge.className = 'status-chip';
+        }
+        checkRevealCompareReady();
+      }
+
+      s3LeftBottle.addEventListener('click', () => {
+        s3State.left = !s3State.left;
+        if (s3State.left) s3State.leftTested = true;
+        renderS3();
+      });
+
+      s3RightBottle.addEventListener('click', () => {
+        s3State.right = !s3State.right;
+        if (s3State.right) s3State.rightTested = true;
+        renderS3();
+      });
+
+      function renderChart() {
+        const map = {
+          brightBefore: ['barBrightBefore', 'valBrightBefore'],
+          brightAfter: ['barBrightAfter', 'valBrightAfter'],
+          burnBefore: ['barBurnBefore', 'valBurnBefore'],
+          burnAfter: ['barBurnAfter', 'valBurnAfter']
+        };
+        Object.keys(map).forEach((key) => {
+          const val = chartState[key];
+          document.getElementById(map[key][0]).style.width = (val / 5) * 100 + '%';
+          document.getElementById(map[key][1]).textContent = String(val);
+        });
+      }
+
+      document.querySelectorAll('.rating-scale').forEach((group) => {
+        const metric = group.dataset.metric;
+        const isAfter = metric.endsWith('After');
+        const activeCls = isAfter ? 'active-after' : 'active-before';
+        const btns = group.querySelectorAll('.rate-btn');
+
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => b.classList.remove('active-before', 'active-after'));
+            btn.classList.add(activeCls);
+            chartState[metric] = Number(btn.dataset.val);
+            scoredKeys.add(metric);
+            renderChart();
+            checkRevealCompareReady();
+          });
+        });
+      });
+
+      s3RevealCompareBtn.addEventListener('click', () => {
+        s3PredCompare.classList.remove('hidden');
+        if (selectedPred === 'flare') {
+          s3PredCompare.className = 'pred-result-box match';
+          s3PredCompare.textContent = '✓ 預測相符！你原本預測「變亮並劇烈燃燒」，而實際放入收集到的氧氣（O₂）瓶中，線香確實劇烈復燃。';
+        } else {
+          s3PredCompare.className = 'pred-result-box mismatch';
+          s3PredCompare.textContent = `你的預測是「${predLabels[selectedPred]}」，但實際觀察到的是「變亮並劇烈燃燒」——這證明這個氣體是具有助燃性的氧氣（O₂）！`;
+        }
+      });
+
+      renderChart();
+
+      /* ---------- 7. 模組 04：火三角與滅火 ---------- */
+      const s4Flame = document.getElementById('s4Flame');
+      const s4Badge = document.getElementById('s4Badge');
+      const s4Result = document.getElementById('s4Result');
+      const s4ResetBtn = document.getElementById('s4ResetBtn');
+
+      const triState = {
+        heat: { el: document.getElementById('btnHeat'), active: true, label: '降低溫度（冷卻法）', desc: '降溫至燃點以下，例如灑水滅火。' },
+        fuel: { el: document.getElementById('btnFuel'), active: true, label: '移除可燃物（隔離法）', desc: '關閉瓦斯或移開周圍易燃物品。' },
+        o2: { el: document.getElementById('btnO2'), active: true, label: '隔絕氧氣（窒息法）', desc: '蓋上鍋蓋或使用滅火毯隔絕助燃物。' }
+      };
+
+      function updateS4() {
+        const allOn = triState.heat.active && triState.fuel.active && triState.o2.active;
+        Object.values(triState).forEach((item) => {
+          item.el.style.opacity = item.active ? '1' : '0.3';
+        });
+        s4Flame.style.opacity = allOn ? '1' : '0';
+
+        if (allOn) {
+          s4Badge.textContent = '燃燒中';
+          s4Badge.className = 'status-chip chip-red';
+          s4Result.innerHTML = '目前狀態：三要素齊全，火焰持續燃燒。<br />試著點選左圖的「達到燃點」、「可燃物」或「助燃物 O₂」。';
+        } else {
+          s4Badge.textContent = '已滅火';
+          s4Badge.className = 'status-chip chip-black';
+          const removed = Object.values(triState).filter((i) => !i.active);
+          s4Result.innerHTML =
+            '<span style="color: var(--bosai-red);">✓ 火焰已熄滅！</span><br />' +
+            removed.map((r) => `• <strong>${r.label}</strong>：${r.desc}`).join('<br />');
+        }
+      }
+
+      Object.values(triState).forEach((item) => {
+        item.el.addEventListener('click', () => {
+          item.active = !item.active;
+          updateS4();
+        });
+        item.el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            item.active = !item.active;
+            updateS4();
+          }
+        });
+      });
+
+      s4ResetBtn.addEventListener('click', () => {
+        Object.values(triState).forEach((item) => { item.active = true; });
+        updateS4();
+      });
+
+      /* ---------- 8. A / B / C 火災種類 ---------- */
+      const fireData = {
+        A: {
+          title: 'A 類：普通火災',
+          detail: '常見於紙張、木材、布料、塑膠等固體可燃物。',
+          action: '可使用清水降溫（降低溫度）或 ABC 乾粉滅火器。',
+          warn: '確認現場沒有通電電器後再使用水。'
+        },
+        B: {
+          title: 'B 類：油類火災',
+          detail: '常見於汽油、食用油、酒精等液體可燃物。',
+          action: '蓋上鍋蓋隔絕氧氣（窒息法），或使用泡沫、乾粉滅火器。',
+          warn: '絕對不可潑水！水會讓油火四濺擴大。'
+        },
+        C: {
+          title: 'C 類：電氣火災',
+          detail: '常見於電線走火、延長線過載、電器起火。',
+          action: '先切斷總電源，再使用二氧化碳或乾粉滅火器。',
+          warn: '通電時不可潑水，以免發生觸電危險。'
+        }
+      };
+
+      const fireBtns = document.querySelectorAll('.fire-type-btn');
+      const fireTypeInfo = document.getElementById('fireTypeInfo');
+
+      function renderFireType(type) {
+        const d = fireData[type];
+        fireTypeInfo.innerHTML = `
+          <div>
+            <h4 style="font-size: 1rem; font-weight: 900; margin-bottom: 4px;">${d.title}</h4>
+            <p style="font-size: 0.88rem; margin-bottom: 4px;"><strong>特徵：</strong>${d.detail}</p>
+            <p style="font-size: 0.88rem;"><strong>建議滅火方式：</strong>${d.action}</p>
+          </div>
+          <div class="fire-warn">
+            安全警告：${d.warn}
+          </div>
+        `;
+      }
+
+      fireBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fireBtns.forEach((b) => b.classList.remove('btn-yellow'));
+          btn.classList.add('btn-yellow');
+          renderFireType(btn.dataset.type);
+        });
+      });
+
+      renderFireType('A');
+    });
+  </script>
+</body>
+</html>

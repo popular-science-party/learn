@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電磁鐵｜國小自然科互動教學</title>
+<meta name="claude:search" content="自然課上課用的電磁鐵互動網頁，風格樣式 C。學生先預測，再操作電磁鐵動畫，比較棒子材質、線圈圈數、電池串聯數對吸起迴紋針數量的影響，有紀錄表和小測驗。畫面是剪貼拼貼風：牛皮紙底、歪斜的紙片和紙膠帶、網點，配螢光粉紅、藍、黃的孔版印刷色。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,0.5vw + 13.5px,21px)/1.65 var(--body);overflow-x:clip}
+@media (min-width:1700px){body{font-size:clamp(21px,1vw,27px)}}
+h1,h2,h3{font-family:var(--head);margin:0 0 .4em}
+h1{font-size:clamp(38px,5.4vw,96px);line-height:1.05}
+h2{font-size:clamp(28px,3.2vw,56px);line-height:1.1}
+h3{font-size:clamp(20px,1.7vw,30px);line-height:1.2}
+p{margin:.4em 0 .8em;max-width:42em}
+.band{padding-block:clamp(28px,4.5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+@media (min-width:1700px){.wrap{max-width:1560px}}
+.lead{color:var(--soft)}
+small,.note{color:var(--soft);font-size:max(14px,.8em)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:var(--radius);border:2px solid var(--line);background:var(--btn-bg);color:var(--btn-ink);padding:6px 16px;touch-action:manipulation;transition:background .15s,border-color .15s,transform .15s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button.go{background:var(--go-bg);color:var(--go-ink);border-color:var(--go-bd,var(--go-bg));font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+nav.toc{position:relative;z-index:5;background:var(--nav-bg,var(--bg))}
+nav.toc .scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1560px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;color:var(--nav-ink,var(--ink));text-decoration:none;padding:8px 14px;font-family:var(--head);font-size:clamp(16px,1.15vw,22px)}
+@media(min-width:900px) and (min-height:560px){nav.toc{position:sticky;top:0}}
+.blank{font-family:var(--hand);font-size:1.05em;min-width:4.5em;border:0;border-bottom:3px solid var(--acc);border-radius:0;background:transparent;color:var(--blank-ink,var(--ink));padding:0 .35em;min-height:44px;line-height:1.25;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start}
+.blank:not(.on)::after{content:"點我";color:var(--soft);font-size:.7em;font-family:var(--body)}
+.blank:not(.on) .a{display:none}
+.blank.on{background:var(--hl);color:var(--hl-ink,var(--ink))}
+.bk{display:inline-block;max-width:100%;vertical-align:baseline}
+.pk{color:var(--acc2)}
+.ring{display:inline-grid;place-items:center;width:1.9em;height:1.9em;font-family:var(--head);font-size:.95em;flex:none}
+.hero{container-type:inline-size}
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;margin-top:18px}
+@container (min-width:780px){.board{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.goal{font-family:var(--head);font-size:clamp(21px,2.1vw,38px);line-height:1.4;margin:0 0 .5em}
+.tree{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tree li{position:relative}
+.tree .m{font-family:var(--head);font-size:clamp(20px,1.9vw,32px);line-height:1.3}
+.tree .m a{color:inherit;text-underline-offset:5px}
+.tree .s{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:clamp(17px,1.5vw,26px)}
+.arr{white-space:nowrap}
+.grp{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px;max-width:100%}
+.stage{position:relative;background:var(--stage-bg);padding:clamp(6px,1vw,14px)}
+.stage svg{width:100%;height:auto;display:block;max-height:min(62vh,640px)}
+.lab{container-type:inline-size}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start}
+@container (min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.two .stage{position:sticky;top:84px}}
+.choice button{flex:1 1 7.5em}
+.res{padding:8px 16px;margin:12px 0}
+.res[hidden]{display:none}
+.big{font-family:var(--head);font-size:clamp(22px,2.1vw,36px);line-height:1.35}
+.vars{display:grid;gap:6px;margin:14px 0;padding:12px 16px}
+.vars div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.vars .k{flex:none;font-weight:700;min-width:5.5em}
+.count{display:flex;align-items:baseline;gap:8px;font-family:var(--head);font-size:clamp(21px,1.9vw,32px)}
+.count b{font-size:1.9em;font-variant-numeric:tabular-nums;min-width:1.3em;text-align:center;line-height:1}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+.card{padding:16px 18px}
+.sort{display:grid;gap:8px;margin-top:10px}
+.sort .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:8px 12px}
+.sort .it>span{font-weight:700}
+.sort .opts{display:flex;gap:6px}
+.sort .opts button{min-width:52px;padding:4px 10px;font-family:var(--head);font-size:1.05em}
+@container (max-width:460px){.sort .it{grid-template-columns:minmax(0,1fr)}.sort .opts button{flex:1}}
+.right{background:var(--ok-bg)!important;border-color:var(--ok)!important}
+.wrong{background:var(--no-bg)!important;border-color:var(--no)!important}
+.rec{container-type:inline-size}
+.tables{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@container (min-width:980px){.tables{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tbox{padding:clamp(10px,1.6vw,22px)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{border:2px solid var(--tline,var(--line));padding:4px;text-align:center}
+th{font-family:var(--head);font-weight:700;font-size:1.05em;padding:6px 2px}
+th:first-child{width:24%}
+td input{width:100%;min-height:46px;font-size:max(16px,1.05em);text-align:center;background:var(--in-bg);border:1px solid transparent;border-radius:calc(var(--radius) * .6);padding:2px}
+td input:hover{border-color:var(--line)}
+td.lbl input{font-family:var(--head);font-weight:700;background:transparent}
+td.avg{font-family:var(--head);font-size:1.25em;font-weight:700}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-family:var(--head)}
+.bar .tr{height:30px;background:var(--track);overflow:hidden}
+.bar .fill{height:100%;background:var(--barc);transition:width .5s}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.concl{min-height:1.6em;font-family:var(--head);font-size:1.1em;margin:10px 0 0}
+@container (max-width:420px){th{font-size:.95em}td input{min-height:42px}}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.q{padding:16px 18px}
+.q p{margin:0 0 10px;font-weight:700}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opts button{flex:1 1 7em}
+.q .why{margin:10px 0 0;font-size:.92em;color:var(--soft)}
+.q .why b{color:var(--ok)}
+.q .why.x b{color:var(--no)}
+.score{font-family:var(--head);font-size:clamp(22px,2vw,34px)}
+[popover]{background:var(--pop-bg);color:var(--pop-ink);border:0;padding:20px 24px;max-width:min(600px,92vw);max-height:86vh;overflow:auto}
+[popover]::backdrop{background:#0007}
+[popover] ul{padding-left:1.2em;margin:.4em 0}
+.tip{font-size:max(15px,.85em)}
+dialog{background:var(--pop-bg);color:var(--pop-ink);border:0;padding:22px;max-width:min(460px,92vw)}
+dialog::backdrop{background:#0007}
+.nopop [popover]:not(.show){display:none}
+.nopop [popover].show{display:block;position:fixed;inset:10vh auto auto 50%;transform:translateX(-50%);z-index:50}
+footer.band{color:var(--soft);font-size:max(14px,.8em)}
+.lb{font-family:var(--hand);font-size:22px;fill:var(--sv-ink)}
+.lb.cl{fill:var(--sv-coil)}
+.lbs{font-family:var(--body);font-size:15px;font-weight:700}
+.sv-ground{stroke:var(--sv-ink)}
+.sv-bat{fill:var(--sv-bat);stroke:var(--sv-ink)}
+.sv-cap{fill:var(--sv-cap)}
+.sv-term{fill:var(--sv-ink)}
+.sv-minus{fill:var(--sv-batink)}
+.sv-plus{fill:var(--sv-capink)}
+.sv-wire{stroke:var(--sv-wire);fill:none}
+svg.on .sv-wire{stroke:var(--sv-wireon)}
+.sv-glow{fill:var(--sv-glow)}
+.sv-coil{stroke:var(--sv-coil);fill:none}
+.sv-clip{stroke:var(--sv-clip);fill:none}
+.sv-pile{stroke:var(--sv-pile);fill:none}
+.sv-onarm{stroke:var(--ok)}.sv-offarm{stroke:var(--no)}
+.sv-ontx{fill:var(--ok)}.sv-offtx{fill:var(--no)}
+.sv-pilelb{fill:var(--soft)}
+.clip{animation:stick .35s ease-out both}
+@keyframes stick{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+.flow{stroke:var(--sv-flow);stroke-dasharray:6 10;animation:flow .7s linear infinite;fill:none}
+@keyframes flow{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.clip,.flow{animation:none}*{transition:none!important}}
+svg{max-width:100%}
+.stylechip{font-size:max(14px,.8em)}
+@media (max-width:560px){
+ .band{padding-inline:16px}
+ .choice button{flex:1 1 5.5em;padding:6px 8px}
+ .vars div{display:block}
+ .vars .k{display:block;min-width:0}
+ th,td{padding:2px}
+ th:first-child{width:27%}
+ td input{min-height:42px;padding:0}
+ .bar{grid-template-columns:3.6em minmax(0,1fr) 2.6em;gap:6px}
+ .q,.card{padding:12px 14px}
+ [popover]{padding:16px 18px}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+
+:root{color-scheme:light;--head:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--hand:var(--head);
+--bg:#d9c4a1;--ink:#2b2622;--soft:#574c40;--line:#2b2622;--acc:#ff4fa3;--acc2:#0b78c2;--hl:#ffe800;--hl-ink:#2b2622;--radius:6px;--focus:#0b78c2;
+--btn-bg:#fbf7ee;--btn-ink:#2b2622;--go-bg:#0b78c2;--go-ink:#fff;--stage-bg:#fffdf6;--ok:#13804a;--no:#d6215e;--ok-bg:#d7f0df;--no-bg:#ffd9e8;
+--pop-bg:#fbf7ee;--pop-ink:#2b2622;--in-bg:#f2ecdf;--track:#e8dfcc;--barc:#ff4fa3;--nav-bg:#c9b18a;
+--sv-ink:#2b2622;--sv-bat:#2b2622;--sv-batink:#fbf7ee;--sv-cap:#ffe800;--sv-capink:#2b2622;--sv-wire:#8f806c;--sv-wireon:#0b78c2;--sv-glow:#ff4fa3;--sv-coil:#e2622a;--sv-flow:#ff4fa3;--sv-clip:#2b2622;--sv-pile:#8f806c}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-weight:700}
+.hero-band{overflow:hidden;background:radial-gradient(circle at 1px 1px,#2b262222 1.2px,transparent 1.6px) 0 0/14px 14px,var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.tags span{padding:2px 14px;font-size:max(14px,.8em);font-weight:700;background:repeating-linear-gradient(45deg,#ffe800cc 0 8px,#fff3 8px 14px);transform:rotate(-2deg)}
+.tags span:nth-child(2){background:repeating-linear-gradient(-45deg,#ff4fa3aa 0 8px,#fff4 8px 14px);transform:rotate(1.5deg)}
+.tags span:nth-child(3){background:repeating-linear-gradient(45deg,#0b78c288 0 8px,#fff4 8px 14px);transform:rotate(-1deg)}
+h1{line-height:1.15}
+h1 .t1{display:inline-block;background:#ff4fa3;color:#fff;padding:.02em .25em;font-size:.6em;transform:rotate(-2.5deg);box-shadow:3px 4px 0 #2b262233}
+h1 .t2{display:block;width:fit-content;max-width:100%;margin-top:.12em;background:#fbf7ee;padding:.04em .3em .1em;transform:rotate(1deg);text-shadow:.05em .05em 0 #0b78c266;box-shadow:0 6px 16px #2b262233;clip-path:polygon(0 4%,3% 0,40% 3%,70% 0,100% 2%,99% 96%,96% 100%,60% 97%,30% 100%,1% 97%)}
+.sticker{position:absolute;right:clamp(0px,2vw,30px);top:0;z-index:2;background:#ffe800;color:#2b2622;font:700 clamp(18px,1.8vw,30px)/1 var(--head);padding:.9em .7em;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;transform:rotate(12deg);box-shadow:3px 4px 0 #2b262244;outline:2px dashed #2b262266;outline-offset:-7px}
+@media (max-width:640px){.sticker{display:none}}
+.ctrls{margin-right:clamp(0px,10vw,150px)}
+@media (max-width:640px){.ctrls{margin-right:0}}
+.plan{background:#fbf7ee;padding:clamp(14px,2vw,26px);transform:rotate(-.6deg);box-shadow:0 8px 20px #2b262233;position:relative}
+.plan::before,.stage::before,.card::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;transform:translateX(-50%) rotate(-3deg);background:#ffe800aa;box-shadow:0 1px 2px #0002}
+.stage{transform:rotate(.8deg);box-shadow:0 10px 24px #2b262240;background:radial-gradient(circle at 1px 1px,#ff4fa31f 1.4px,transparent 1.8px) 0 0/12px 12px,#fffdf6}
+.stage::before{background:#ff4fa388;left:30%}
+.goal .key{background:linear-gradient(transparent 55%,#ffe800 55%)}
+.tree{border-left:3px dashed #2b262288;padding-left:0}
+.tree li{padding-left:18px}
+.tree .arr{color:#d6215e}
+.ring{background:#2b2622;color:#fbf7ee;border-radius:50%}
+nav.toc{border-block:2px dashed #2b262266}
+nav.toc a{background:#fbf7ee;margin:2px;transform:rotate(-1deg);box-shadow:1px 2px 0 #2b262233}
+nav.toc a:nth-child(even){transform:rotate(1deg)}
+nav.toc a:hover{background:#ffe800}
+h2 .no{display:inline-grid;place-items:center;width:1.4em;height:1.4em;margin-right:.3em;background:#ff4fa3;color:#fff;border-radius:50%;font-size:.75em;transform:rotate(-8deg);vertical-align:.12em}
+#m2 h2 .no{background:#0b78c2}
+#m3 h2 .no{background:#ffe800;color:#2b2622}
+h2{text-shadow:.04em .04em 0 #ff4fa355}
+button{box-shadow:1px 2px 0 #2b262233}
+button:hover{background:#ffe800}
+.pick{background:#ffe800!important;transform:rotate(-1.5deg);font-weight:700}
+button.go:hover{background:#085d97}
+.sw.on{background:#fbf7ee;color:#2b2622}
+.count b{color:#d6215e}
+.card,.q,.tbox,.sort .it{background:#fbf7ee;box-shadow:0 6px 16px #2b262226;position:relative}
+.card:nth-child(odd){transform:rotate(-.7deg)}.card:nth-child(even){transform:rotate(.6deg)}
+.card::before{width:80px;height:20px;top:-9px;background:#0b78c266}
+.card:nth-child(2)::before{background:#ff4fa377}
+.q:nth-child(3n+1){transform:rotate(-.4deg)}.q:nth-child(3n+2){transform:rotate(.35deg)}
+.vars{background:#fbf7ee;border:2px dashed #2b262299;border-radius:6px}
+.res{background:#0b78c2;color:#fff;--soft:#d9ecf8;--blank-ink:#fff;transform:rotate(-.4deg);box-shadow:0 6px 16px #2b262233;border-radius:4px}
+.res .blank{border-bottom-color:#ffe800}
+.res .pk,.blank.on .pk{color:#d6215e}
+.concl{color:#d6215e}
+td.avg{color:#d6215e}
+.score{color:#d6215e}
+[popover],dialog{border-radius:8px;box-shadow:0 18px 40px #0005}
+footer.band{background:#2b2622;color:#d9cdb8}
+@media (max-width:560px){.card,.q,.plan,.stage,.res{transform:none}}
+
+</style>
+</head>
+<body>
+<header class="band hero-band">
+ <div class="wrap hero">
+  <span class="sticker" aria-hidden="true">電生磁！</span>
+  <div class="top">
+   <div class="ttl">
+    <p class="tags"><span>#國小自然</span><span>#電磁鐵</span><span>#三種變因</span></p>
+    <h1><span class="t1">如何增加</span><span class="t2">電磁鐵的磁力？</span></h1>
+    <p class="lead">先預測、再操作電磁鐵、最後點開空格對答案，實驗數據填進紀錄表。</p>
+   </div>
+   <div class="row ctrls">
+    <button class="tip" popovertarget="safety">安全提醒</button>
+    <button id="showAll">全部揭曉</button>
+    <button id="resetAll">全部重設</button>
+   </div>
+  </div>
+  <div class="board">
+   <div class="plan">
+    <p class="goal">評判標準：<b class="key">吸起迴紋針的多寡</b><br><span class="ring">應</span> 這是<span class="bk">（<button class="blank" data-id="h-ying"><span class="a">應變變因</span></button>）</span></p>
+    <p class="goal" style="margin-bottom:.3em">方法：</p>
+    <ul class="tree">
+     <li><div class="m"><a href="#m1">① 改變電磁鐵的棒子材質</a></div>
+      <div class="s"><span class="grp"><span class="ring">操</span><span class="bk">（<button class="blank" data-id="h-o1"><span class="a">棒子材質</span></button>）</span></span><span class="grp"><span class="arr">↳ 結：</span><span class="bk">（<button class="blank" data-id="h-c1"><span class="a pk">鐵棒</span></button>）</span></span></div></li>
+     <li><div class="m"><a href="#m2">② 改變線圈圈數</a></div>
+      <div class="s"><span class="grp"><span class="ring">操</span><span class="bk">（<button class="blank" data-id="h-o2"><span class="a">圈數</span></button>）</span></span><span class="grp"><span class="arr">↳ 結：</span><span class="bk">（<button class="blank" data-id="h-c2"><span class="a pk">圈↑ 磁↑</span></button>）</span></span></div></li>
+     <li><div class="m"><a href="#m3">③ 改變電池串聯數</a></div>
+      <div class="s"><span class="grp"><span class="ring">操</span><span class="bk">（<button class="blank" data-id="h-o3"><span class="a">串聯數</span></button>）</span></span><span class="grp"><span class="arr">↳ 結：</span><span class="bk">（<button class="blank" data-id="h-c3"><span class="a pk">串↑ 磁↑</span></button>）</span></span></div></li>
+    </ul>
+   </div>
+   <div class="stage"><svg id="svHero" viewBox="0 0 520 380" role="img" aria-label="通電的電磁鐵吸起一串迴紋針"></svg></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="課程段落"><div class="scroll">
+ <a href="#vars">三種變因</a><a href="#m1">① 棒子材質</a><a href="#m2">② 線圈圈數</a><a href="#m3">③ 電池串聯數</a><a href="#record">實驗紀錄表</a><a href="#check">課堂小測驗</a>
+</div></nav>
+
+<section class="band lab sec" id="vars">
+ <div class="wrap two">
+  <div>
+   <h2><span class="no" aria-hidden="true">變</span>做實驗的三種變因</h2>
+   <p>公平的實驗，一次只改變一件事，其他條件都保持一樣，才知道結果是被哪一件事影響。</p>
+   <div class="cards">
+    <div class="card"><h3><span class="ring">操</span> 操縱變因</h3><p>我們<span class="bk">（<button class="blank" data-id="v-o"><span class="a">故意改變</span></button>）</span>的條件，一次只改一個。</p></div>
+    <div class="card"><h3><span class="ring">應</span> 應變變因</h3><p>因為操縱變因改變而<span class="bk">（<button class="blank" data-id="v-y"><span class="a">跟著改變、要觀察記錄</span></button>）</span>的結果。這堂課是吸起迴紋針的數量。</p></div>
+    <div class="card"><h3><span class="ring">控</span> 控制變因</h3><p>除了操縱變因以外，其他條件都要<span class="bk">（<button class="blank" data-id="v-c"><span class="a">保持相同</span></button>）</span>。</p></div>
+   </div>
+  </div>
+  <div>
+   <h3>練習：做「② 改變線圈圈數」的實驗時，下面各是哪一種變因？</h3>
+   <div class="sort" id="sorter"></div>
+   <p class="note">操＝操縱變因　應＝應變變因　控＝控制變因</p>
+  </div>
+ </div>
+</section>
+
+<section class="band lab sec" id="m1">
+ <div class="wrap two">
+  <div>
+   <h2><span class="no" aria-hidden="true">①</span>改變電磁鐵的棒子材質</h2>
+   <p>線圈裡放不同材質的棒子，哪一種吸起的迴紋針最多？先讓全班預測。</p>
+   <div class="row choice" data-pred="p1">
+    <button data-v="0">鐵棒</button><button data-v="1">銅棒</button><button data-v="2">塑膠棒</button><button data-v="3">都一樣多</button>
+   </div>
+   <div class="row choice" id="mat">
+    <button data-m="iron">鐵棒</button><button data-m="cu">銅棒</button><button data-m="al">鋁棒</button><button data-m="pl">塑膠棒</button><button data-m="wd">木棒</button>
+   </div>
+   <div class="row">
+    <button class="go sw" data-sw="1">接通電路</button>
+    <span class="count" aria-live="polite">吸起 <b data-n="1">0</b> 個</span>
+   </div>
+   <div class="vars">
+    <div><span class="k">操縱變因</span><span class="bk">（<button class="blank" data-id="m1-o"><span class="a">棒子材質</span></button>）</span></div>
+    <div><span class="k">應變變因</span><span class="bk">（<button class="blank" data-id="m1-y"><span class="a">吸起迴紋針的數量</span></button>）</span></div>
+    <div><span class="k">控制變因</span><span class="bk">（<button class="blank" data-id="m1-c"><span class="a">線圈圈數、電池數量、電線、迴紋針大小都相同</span></button>）</span></div>
+   </div>
+   <div class="row"><button data-show="1">看結論</button><button class="tip" popovertarget="why1">為什麼鐵棒最強？</button></div>
+   <div class="res" data-res="1" hidden>
+    <p class="big">結論：線圈裡放<span class="bk">（<button class="blank" data-id="m1-r"><span class="a pk">鐵棒</span></button>）</span>，磁力最強。</p>
+    <p>銅、鋁、塑膠、木頭不會被磁鐵吸引，放在線圈裡幾乎沒有幫助，只能吸起很少（0～1 個）迴紋針。</p>
+    <p data-msg="1"></p>
+   </div>
+  </div>
+  <div class="stage"><svg id="sv1" viewBox="0 0 520 380" role="img" aria-label="改變棒子材質的電磁鐵"></svg></div>
+ </div>
+</section>
+
+<section class="band lab sec" id="m2">
+ <div class="wrap two">
+  <div>
+   <h2><span class="no" aria-hidden="true">②</span>改變線圈圈數</h2>
+   <p>線圈繞越多圈，吸起的迴紋針會怎樣？先預測。</p>
+   <div class="row choice" data-pred="p2">
+    <button data-v="0">變多</button><button data-v="1">不變</button><button data-v="2">變少</button>
+   </div>
+   <div class="row choice" id="turns">
+    <button data-t="10">10 圈</button><button data-t="20">20 圈</button><button data-t="30">30 圈</button><button data-t="40">40 圈</button>
+   </div>
+   <div class="row">
+    <button class="go sw" data-sw="2">接通電路</button>
+    <span class="count" aria-live="polite">吸起 <b data-n="2">0</b> 個</span>
+   </div>
+   <div class="vars">
+    <div><span class="k">操縱變因</span><span class="bk">（<button class="blank" data-id="m2-o"><span class="a">線圈圈數</span></button>）</span></div>
+    <div><span class="k">應變變因</span><span class="bk">（<button class="blank" data-id="m2-y"><span class="a">吸起迴紋針的數量</span></button>）</span></div>
+    <div><span class="k">控制變因</span><span class="bk">（<button class="blank" data-id="m2-c"><span class="a">棒子材質（鐵棒）、電池數量、電線長度、迴紋針大小都相同</span></button>）</span></div>
+   </div>
+   <div class="row"><button data-show="2">看結論</button><button class="tip" popovertarget="why2">為什麼圈數多磁力強？</button></div>
+   <div class="res" data-res="2" hidden>
+    <p class="big">結論：<span class="bk">（<button class="blank" data-id="m2-r"><span class="a pk">圈↑ 磁↑</span></button>）</span>線圈圈數越多，磁力越強。</p>
+    <p data-msg="2"></p>
+   </div>
+  </div>
+  <div class="stage"><svg id="sv2" viewBox="0 0 520 380" role="img" aria-label="改變線圈圈數的電磁鐵"></svg></div>
+ </div>
+</section>
+
+<section class="band lab sec" id="m3">
+ <div class="wrap two">
+  <div>
+   <h2><span class="no" aria-hidden="true">③</span>改變電池串聯數</h2>
+   <p>電池一顆接一顆串聯起來，吸起的迴紋針會怎樣？先預測。</p>
+   <div class="row choice" data-pred="p3">
+    <button data-v="0">變多</button><button data-v="1">不變</button><button data-v="2">變少</button>
+   </div>
+   <div class="row choice" id="batt">
+    <button data-b="1">1 顆</button><button data-b="2">2 顆串聯</button><button data-b="3">3 顆串聯</button><button data-b="p2">2 顆並聯</button>
+   </div>
+   <div class="row">
+    <button class="go sw" data-sw="3">接通電路</button>
+    <span class="count" aria-live="polite">吸起 <b data-n="3">0</b> 個</span>
+   </div>
+   <div class="vars">
+    <div><span class="k">操縱變因</span><span class="bk">（<button class="blank" data-id="m3-o"><span class="a">電池串聯數</span></button>）</span></div>
+    <div><span class="k">應變變因</span><span class="bk">（<button class="blank" data-id="m3-y"><span class="a">吸起迴紋針的數量</span></button>）</span></div>
+    <div><span class="k">控制變因</span><span class="bk">（<button class="blank" data-id="m3-c"><span class="a">棒子材質（鐵棒）、線圈圈數、電線、迴紋針大小都相同</span></button>）</span></div>
+   </div>
+   <div class="row"><button data-show="3">看結論</button><button class="tip" popovertarget="why3">串聯和並聯有什麼不同？</button></div>
+   <div class="res" data-res="3" hidden>
+    <p class="big">結論：<span class="bk">（<button class="blank" data-id="m3-r"><span class="a pk">串↑ 磁↑</span></button>）</span>電池串聯越多顆，磁力越強。</p>
+    <p>延伸：2 顆電池<b>並聯</b>，磁力和 1 顆差不多，但電池可以用比較久。</p>
+    <p data-msg="3"></p>
+   </div>
+  </div>
+  <div class="stage"><svg id="sv3" viewBox="0 0 520 380" role="img" aria-label="改變電池串聯數的電磁鐵"></svg></div>
+ </div>
+</section>
+
+<section class="band rec sec" id="record">
+ <div class="wrap">
+  <h2><span class="no" aria-hidden="true">記</span>實驗紀錄表</h2>
+  <p>每種情況測 3 次，填入吸起迴紋針的數量，平均和長條圖會自動算出來。<button class="tip" popovertarget="whyAvg">為什麼要測 3 次？</button></p>
+  <div class="tables">
+   <div class="tbox" data-t="coil"><h3>線圈圈數</h3><div class="tb"></div></div>
+   <div class="tbox" data-t="batt"><h3>電池串聯數</h3><div class="tb"></div></div>
+  </div>
+  <small>數字只存在這台電腦的瀏覽器裡，按「全部重設」或「清空這張表」就會清掉。第一欄的圈數、顆數可以直接改。</small>
+ </div>
+</section>
+
+<section class="band sec" id="check">
+ <div class="wrap">
+  <div class="top"><h2><span class="no" aria-hidden="true">測</span>課堂小測驗</h2><span class="score" id="score" aria-live="polite"></span></div>
+  <div class="quiz" id="qEnd"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">課程流程：課程目標（如何增加電磁鐵的磁力）→ 評判標準（吸起迴紋針的多寡）→ 三種方法：棒子材質、線圈圈數、電池串聯數 → 紀錄 3 次算平均。動畫裡的迴紋針數量是示意，實際數量依電池、電線和迴紋針而不同。</div></footer>
+
+<div popover id="safety">
+ <h3>安全提醒</h3>
+ <ul>
+  <li><b>不要長時間通電</b>：電線和電池會發燙，測完一次就斷開電路。</li>
+  <li><b>不可以短路</b>：不要用電線直接把電池的正極和負極接在一起，電池會很燙，可能漏液。</li>
+  <li>串聯的電池要一起用新的，不要新舊混用，也不要用家裡插座的電。</li>
+  <li>漆包線兩端要用砂紙刮掉外漆，才能導電；刮的時候小心手。</li>
+  <li>迴紋針、鐵釘小心不要刺到手，做完把電路拆開，電池收好。</li>
+ </ul>
+ <button popovertarget="safety" popovertargetaction="hide">知道了</button>
+</div>
+<div popover id="why1">
+ <h3>為什麼鐵棒最強？</h3>
+ <p>電流流過線圈，線圈就有磁力。線圈裡放鐵棒，鐵棒會被「磁化」，暫時變成磁鐵，和線圈的磁力加在一起，磁力就大很多。</p>
+ <p>銅、鋁、塑膠、木頭不會被磁化，所以幫不上忙。常用的鐵棒就是大鐵釘。</p>
+ <button popovertarget="why1" popovertargetaction="hide">知道了</button>
+</div>
+<div popover id="why2">
+ <h3>為什麼圈數多磁力強？</h3>
+ <p>每一圈線圈通電都會產生磁力，圈數越多，磁力加起來越多。</p>
+ <p>小撇步：線圈要朝同一個方向繞，不要繞一繞又往回繞，不然磁力會互相抵消。改變圈數時，電線總長度最好保持一樣，多出來的線捲在旁邊。</p>
+ <button popovertarget="why2" popovertargetaction="hide">知道了</button>
+</div>
+<div popover id="why3">
+ <h3>串聯和並聯</h3>
+ <p><b>串聯</b>：電池一顆接一顆，正極接負極排成一列。電壓變大，流過線圈的電流變大，磁力變強。</p>
+ <p><b>並聯</b>：電池並排，正極接正極、負極接負極。電流和 1 顆差不多，磁力也差不多，但電池比較耐用。</p>
+ <button popovertarget="why3" popovertargetaction="hide">知道了</button>
+</div>
+<div popover id="whyAvg">
+ <h3>為什麼要測 3 次算平均？</h3>
+ <p>每次吸起的數量會有一點差異，例如迴紋針掛的位置不同、電池慢慢沒電。多測幾次再平均，結果比較準確，這叫做減少誤差。</p>
+ <p>平均 ＝ 3 次的總和 ÷ 3。每次測完要先斷電，讓迴紋針全部掉下來，再測下一次。</p>
+ <button popovertarget="whyAvg" popovertargetaction="hide">知道了</button>
+</div>
+
+<dialog id="dReset">
+ <h3>全部重設？</h3>
+ <p>所有空格、預測、測驗答案和紀錄表的數字都會清掉，方便下一班使用。</p>
+ <div class="row"><button class="go" id="dYes">重設</button><button id="dNo">取消</button></div>
+</dialog>
+<dialog id="dClear">
+ <h3>清空這張表？</h3>
+ <p>這張表填的數字會全部清掉。</p>
+ <div class="row"><button class="go" id="cYes">清空</button><button id="cNo">取消</button></div>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const Q$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vt=f=>document.startViewTransition&&!reduce?document.startViewTransition(f):f();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='em-lesson-style-c';
+const freshT=()=>({coil:[{l:'10圈',v:['','','']},{l:'20圈',v:['','','']}],batt:[{l:'1顆',v:['','','']},{l:'2顆',v:['','','']}]});
+const fresh=()=>({r:[],p:{},q:{},c:{},show:{},d:{1:{m:'iron',on:false},2:{t:10,on:false},3:{b:'1',on:false}},t:freshT()});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({t:S.t}))}catch(e){}};
+
+if(!HTMLElement.prototype.hasOwnProperty('popover')){
+ document.documentElement.classList.add('nopop');
+ Q$('[popovertarget]').forEach(b=>b.addEventListener('click',()=>{const p=$(b.getAttribute('popovertarget'));const hide=b.getAttribute('popovertargetaction')==='hide';p.classList.toggle('show',hide?false:!p.classList.contains('show'))}));
+}
+
+const blanks=Q$('.blank');
+const setBlank=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)};
+blanks.forEach(b=>b.addEventListener('click',()=>{
+ const on=!b.classList.contains('on');vt(()=>setBlank(b,on));
+ S.r=on?[...new Set([...S.r,b.dataset.id])]:S.r.filter(x=>x!==b.dataset.id);
+}));
+
+const MAT={iron:['鐵棒','#8d969b','#c3cace'],cu:['銅棒','#c97b4a','#e6a983'],al:['鋁棒','#cfd6d9','#f3f6f7'],pl:['塑膠棒','#3f8fcf','#86c3ea'],wd:['木棒','#a07a4c','#c9a272']};
+function clips(m,t,b){if(m!=='iron')return 0;const k=b==='p2'?1:+b;return Math.round(3*Math.pow(t/10,.85)*Math.pow(k,.85))}
+const clipPath=(x,y,d)=>'<path class="clip sv-clip" d="M'+(x-4)+' '+(y+30)+'V'+(y+8)+'a4 4 0 0 1 8 0v24a6 6 0 0 1-12 0V'+(y+4)+'a6 6 0 0 1 12 0" stroke-width="2.8" stroke-linecap="round" style="animation-delay:'+d+'ms"/>';
+function battery(x,y,w){return '<g><rect class="sv-bat" x="'+x+'" y="'+y+'" width="'+w+'" height="34" rx="6" stroke-width="2"/><rect class="sv-cap" x="'+(x+w*.55)+'" y="'+y+'" width="'+(w*.45)+'" height="34" rx="6"/><rect class="sv-term" x="'+(x+w)+'" y="'+(y+11)+'" width="6" height="12" rx="2"/><text class="lbs sv-minus" x="'+(x+w*.28)+'" y="'+(y+23)+'" text-anchor="middle">－</text><text class="lbs sv-plus" x="'+(x+w*.78)+'" y="'+(y+23)+'" text-anchor="middle">＋</text></g>'}
+const bw=k=>k===1?90:k===2?78:66;
+function draw(svg,{m,t,b,on}){
+ const n=on?clips(m,t,b):0,M=MAT[m];
+ const L=20,R=410,cy=150,c0=190,c1=380;
+ let s='<line class="sv-ground" x1="10" y1="360" x2="510" y2="360" stroke-width="3"/>';
+ let lx,rx;
+ if(b==='p2'){
+  s+=battery(220,18,80)+battery(220,62,80);
+  s+='<path class="sv-wire" d="M212 35v44h8M212 35h8M312 35v44h-6M306 35h6" stroke-width="3"/>';
+  lx=212;rx=312;
+ }else{
+  const k=+b,w=bw(k),tot=k*(w+8)-8,x0=290-tot/2;
+  for(let i=0;i<k;i++)s+=battery(x0+i*(w+8),40,w);
+  lx=x0-2;rx=x0+tot+6;
+ }
+ s+='<rect x="'+L+'" y="'+(cy-13)+'" width="'+(R-L)+'" height="26" rx="13" fill="'+M[1]+'"/><rect x="'+L+'" y="'+(cy-13)+'" width="'+(R-L)+'" height="7" rx="13" fill="'+M[2]+'" opacity=".75"/>';
+ if(on&&n)s+='<circle class="sv-glow" cx="'+R+'" cy="'+cy+'" r="38" opacity=".22"/>';
+ const tt=Math.min(t,40),sp=(c1-c0)/tt;
+ for(let i=0;i<tt;i++){const x=c0+sp*(i+.5);s+='<path class="sv-coil" d="M'+(x-2.5)+' '+(cy+19)+'Q'+(x+5)+' '+cy+' '+(x+2.5)+' '+(cy-19)+'" stroke-width="'+(tt>30?2.6:3.4)+'" stroke-linecap="round"/>'}
+ s+='<text x="'+((c0+c1)/2)+'" y="'+(cy+48)+'" text-anchor="middle" class="lb cl">線圈 '+t+' 圈</text>';
+ s+='<text x="'+(L+6)+'" y="'+(cy+48)+'" class="lb">'+M[0]+'</text>';
+ s+='<path class="sv-wire" d="M'+lx+' 57H'+(c0-28)+'V'+(cy-19)+'H'+c0+'" stroke-width="3"/>';
+ s+='<path class="sv-wire" d="M'+rx+' 57H446V92M446 118V'+(cy-30)+'Q446 '+(cy-19)+' '+(c1+10)+' '+(cy-19)+'H'+c1+'" stroke-width="3"/>';
+ if(on)s+='<path class="flow" d="M'+lx+' 57H'+(c0-28)+'V'+(cy-19)+'" stroke-width="3"/>';
+ s+='<circle class="sv-term" cx="446" cy="92" r="5"/><circle class="sv-term" cx="446" cy="118" r="5"/>';
+ s+=on?'<line class="sv-onarm" x1="446" y1="92" x2="446" y2="118" stroke-width="5" stroke-linecap="round"/>':'<line class="sv-offarm" x1="446" y1="118" x2="470" y2="96" stroke-width="5" stroke-linecap="round"/>';
+ s+='<text x="462" y="128" class="lb '+(on?'sv-ontx':'sv-offtx')+'" style="font-size:18px">'+(on?'通電':'斷電')+'</text>';
+ const ch=Math.ceil(n/6);let k=0;
+ for(let c=0;c<ch;c++){const per=Math.ceil((n-k)/(ch-c)),x=R-8-c*20;for(let j=0;j<per;j++){s+=clipPath(x,cy+12+j*28,k*45);k++}}
+ const pile=Math.max(4,14-n);
+ for(let i=0;i<pile;i++){const x=440+(i%5)*13,y=352-Math.floor(i/5)*7;s+='<path class="sv-pile" d="M'+x+' '+y+'h18a3 3 0 0 0 0-6h-16a3 3 0 0 0 0 6" stroke-width="2"/>'}
+ s+='<text x="470" y="336" text-anchor="middle" class="lb sv-pilelb" style="font-size:16px">迴紋針</text>';
+ svg.innerHTML=s;svg.classList.toggle('on',!!on);
+ svg.setAttribute('aria-label',M[0]+'，線圈'+t+'圈，'+(b==='p2'?'2顆電池並聯':b+'顆電池串聯')+'，'+(on?'通電，吸起'+n+'個迴紋針':'沒有通電'));
+ return n;
+}
+draw($('svHero'),{m:'iron',t:20,b:'1',on:true});
+
+function paintDemo(i){
+ const d=S.d[i];
+ const st=i==1?{m:d.m,t:20,b:'1',on:d.on}:i==2?{m:'iron',t:d.t,b:'1',on:d.on}:{m:'iron',t:20,b:d.b,on:d.on};
+ const n=draw($('sv'+i),st);
+ Q$('[data-n="'+i+'"]')[0].textContent=n;
+ const sw=Q$('[data-sw="'+i+'"]')[0];sw.textContent=d.on?'斷開電路':'接通電路';sw.classList.toggle('on',d.on);sw.classList.toggle('go',!d.on);sw.setAttribute('aria-pressed',d.on);
+ const sel=i==1?['#mat button','m',d.m]:i==2?['#turns button','t',String(d.t)]:['#batt button','b',d.b];
+ Q$(sel[0]).forEach(b=>{const on=b.dataset[sel[1]]===sel[2];b.classList.toggle('pick',on);b.setAttribute('aria-pressed',on)});
+}
+Q$('#mat button').forEach(b=>b.onclick=()=>{S.d[1].m=b.dataset.m;paintDemo(1)});
+Q$('#turns button').forEach(b=>b.onclick=()=>{S.d[2].t=+b.dataset.t;paintDemo(2)});
+Q$('#batt button').forEach(b=>b.onclick=()=>{S.d[3].b=b.dataset.b;paintDemo(3)});
+Q$('[data-sw]').forEach(b=>b.onclick=()=>{const i=b.dataset.sw;S.d[i].on=!S.d[i].on;paintDemo(i)});
+
+const PT={p1:['鐵棒','銅棒','塑膠棒','都一樣多'],p2:['變多','不變','變少'],p3:['變多','不變','變少']};
+const ANS={p1:0,p2:0,p3:0};
+function paintPred(){
+ Q$('[data-pred]').forEach(g=>{const k=g.dataset.pred;Q$('button',g).forEach(b=>{const on=S.p[k]===+b.dataset.v;b.classList.toggle('pick',on);b.setAttribute('aria-pressed',on)})});
+ [1,2,3].forEach(i=>{const r=Q$('[data-res="'+i+'"]')[0],k='p'+i,v=S.p[k];r.hidden=!S.show[i];
+  Q$('[data-msg="'+i+'"]')[0].textContent=v==null?'':(v===ANS[k]?'全班預測「'+PT[k][v]+'」，答對了！':'全班預測「'+PT[k][v]+'」，和結果不一樣，想想看為什麼？')});
+}
+Q$('[data-pred]').forEach(g=>Q$('button',g).forEach(b=>b.onclick=()=>{S.p[g.dataset.pred]=+b.dataset.v;paintPred()}));
+Q$('[data-show]').forEach(b=>b.onclick=()=>{const i=b.dataset.show;vt(()=>{S.show[i]=!S.show[i];paintPred()});});
+
+const SORT=[['線圈圈數',0],['吸起迴紋針的數量',1],['電池的數量',2],['棒子的材質',2],['迴紋針的大小',2],['電線的種類和長度',2]];
+const SN=['操','應','控'],SF=['操縱變因','應變變因','控制變因'];
+$('sorter').innerHTML=SORT.map(([t],i)=>'<div class="it"><span>'+esc(t)+'<small class="fb" data-fb="'+i+'"></small></span><div class="opts">'+SN.map((x,j)=>'<button data-s="'+i+'" data-j="'+j+'" aria-label="'+SF[j]+'">'+x+'</button>').join('')+'</div></div>').join('');
+Q$('#sorter button').forEach(b=>b.onclick=()=>{S.c[b.dataset.s]=+b.dataset.j;paintSort()});
+function paintSort(){
+ Q$('#sorter button').forEach(b=>{const i=+b.dataset.s,j=+b.dataset.j,ch=S.c[i],a=SORT[i][1];b.classList.toggle('right',ch!=null&&j===a);b.classList.toggle('wrong',ch===j&&j!==a)});
+ Q$('[data-fb]').forEach(el=>{const i=+el.dataset.fb,ch=S.c[i];el.textContent=ch==null?'':(ch===SORT[i][1]?'　✓ '+SF[ch]:'　再想想')});
+}
+
+const avgOf=v=>{const x=v.filter(s=>s!==''&&!isNaN(+s)).map(Number);return x.length?x.reduce((a,b)=>a+b,0)/x.length:null};
+const fmt=a=>a==null?'':(Math.round(a*10)/10).toString();
+const numOf=l=>{const m=String(l).match(/\d+(\.\d+)?/);return m?+m[0]:NaN};
+let clearKey=null;
+function buildTable(key){
+ const box=Q$('.tbox[data-t="'+key+'"] .tb')[0],rows=S.t[key],head=key==='coil'?'圈數':'電池';
+ box.innerHTML='<table><thead><tr><th>'+head+'</th><th>1</th><th>2</th><th>3</th><th>平均</th></tr></thead><tbody>'+
+  rows.map((r,i)=>'<tr><td class="lbl"><input id="'+key+'-l'+i+'" value="'+esc(r.l)+'" aria-label="第'+(i+1)+'列名稱" data-i="'+i+'" data-c="l"></td>'+
+   r.v.map((x,j)=>'<td><input id="'+key+'-'+i+'-'+j+'" type="number" inputmode="numeric" min="0" step="1" value="'+esc(x)+'" aria-label="'+esc(r.l)+' 第'+(j+1)+'次" data-i="'+i+'" data-c="'+j+'"></td>').join('')+
+   '<td class="avg" data-avg="'+key+'-'+i+'"></td></tr>').join('')+
+  '</tbody></table><div class="row"><button data-add="'+key+'">＋新增一列</button><button data-del="'+key+'"'+(rows.length<2?' disabled':'')+'>－刪除最後一列</button><button data-clr="'+key+'">清空這張表</button></div><div class="bars" data-bars="'+key+'"></div><p class="concl" data-concl="'+key+'" aria-live="polite"></p>';
+ Q$('input',box).forEach(inp=>inp.addEventListener('input',()=>{const r=S.t[key][+inp.dataset.i];if(inp.dataset.c==='l')r.l=inp.value;else r.v[+inp.dataset.c]=inp.value;save();calc(key)}));
+ Q$('[data-add]',box)[0].onclick=()=>{const last=rows[rows.length-1],n=numOf(last?.l),step=key==='coil'?10:1;rows.push({l:isNaN(n)?'':(n+step)+(key==='coil'?'圈':'顆'),v:['','','']});save();buildTable(key)};
+ Q$('[data-del]',box)[0].onclick=()=>{if(rows.length>1){rows.pop();save();buildTable(key)}};
+ Q$('[data-clr]',box)[0].onclick=()=>{clearKey=key;const d=$('dClear');if(d.showModal)d.showModal();else clearTable(key)};
+ calc(key);
+}
+function calc(key){
+ const rows=S.t[key],avgs=rows.map(r=>avgOf(r.v));
+ avgs.forEach((a,i)=>{const c=Q$('[data-avg="'+key+'-'+i+'"]')[0];if(c)c.textContent=fmt(a)});
+ const max=Math.max(1,...avgs.filter(a=>a!=null));
+ Q$('[data-bars="'+key+'"]')[0].innerHTML=rows.map((r,i)=>'<div class="bar"><span>'+esc(r.l||'—')+'</span><div class="tr"><div class="fill" style="width:'+(avgs[i]==null?0:avgs[i]/max*100)+'%"></div></div><span class="v">'+fmt(avgs[i])+'</span></div>').join('');
+ const pts=rows.map((r,i)=>[numOf(r.l),avgs[i]]).filter(p=>!isNaN(p[0])&&p[1]!=null).sort((a,b)=>a[0]-b[0]);
+ let msg='';
+ if(pts.length>=2){
+  const up=pts.every((p,i)=>!i||p[1]>pts[i-1][1]);
+  msg=up?(key==='coil'?'圈數越多，平均吸起的迴紋針越多：圈↑ 磁↑':'電池串聯越多顆，平均吸起的迴紋針越多：串↑ 磁↑')
+        :'結果和預期不太一樣，檢查控制變因有沒有保持相同，例如漆包線兩端有沒有刮乾淨、電池有沒有沒電。';
+ }
+ Q$('[data-concl="'+key+'"]')[0].textContent=msg;
+}
+function clearTable(key){S.t[key].forEach(r=>r.v=['','','']);save();buildTable(key)}
+$('cYes').onclick=()=>{if(clearKey)clearTable(clearKey);$('dClear').close()};$('cNo').onclick=()=>$('dClear').close();
+
+const QZ=[
+ ['e1','電磁鐵的線圈裡放哪一種棒子，磁力最強？',['鐵棒','銅棒','塑膠棒'],0,'鐵會被磁化，讓磁力變強；銅和塑膠不會。'],
+ ['e2','想知道線圈圈數會不會影響磁力，要故意改變的是？',['電池數量','線圈圈數','棒子材質'],1,'故意改變的條件是操縱變因，這裡是線圈圈數。'],
+ ['e3','做線圈圈數的實驗時，電池數量要怎樣？',['每次都一樣','越多越好','隨便都可以'],0,'電池數量是控制變因，要保持相同才公平。'],
+ ['e4','這堂課用什麼來比較磁力的大小？',['吸起迴紋針的多寡','電線的長度','電池的重量'],0,'吸起迴紋針的數量是應變變因，也是評判標準。'],
+ ['e5','電池串聯的數量變多，電磁鐵的磁力會？',['變強','變弱','不變'],0,'串聯讓電流變大，磁力變強：串↑ 磁↑。'],
+ ['e6','2 顆電池並聯，和 1 顆電池比，磁力會？',['差不多','變兩倍','完全沒有磁力'],0,'並聯的電流和 1 顆差不多，所以磁力也差不多。'],
+ ['e7','為什麼每種情況要測 3 次再算平均？',['讓結果比較準確','比較好玩','迴紋針比較多'],0,'多測幾次取平均，可以減少誤差。'],
+ ['e8','把電路斷開後，電磁鐵吸住的迴紋針會？',['掉下來','繼續吸住','吸更多'],0,'電磁鐵要通電才有磁力，斷電後磁力就消失（鐵棒偶爾會留一點點磁性）。'],
+ ['e9','下面哪一個做法不安全？',['一直通電不斷開','測完就斷開電路','把漆包線兩端的漆刮掉'],0,'長時間通電，電線和電池會發燙，測完要馬上斷開。']
+];
+$('qEnd').innerHTML=QZ.map(([id,q,opts])=>'<div class="q" data-q="'+id+'"><p>'+esc(q)+'</p><div class="opts">'+opts.map((o,i)=>'<button data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div><p class="why" aria-live="polite"></p></div>').join('');
+Q$('#qEnd .q').forEach(el=>Q$('button',el).forEach(b=>b.onclick=()=>{S.q[el.dataset.q]=+b.dataset.i;paintQ()}));
+function paintQ(){
+ let ok=0,done=0;
+ QZ.forEach(([id,,opts,a,why])=>{
+  const el=Q$('[data-q="'+id+'"]')[0],ch=S.q[id],w=Q$('.why',el)[0];
+  Q$('button',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('right',ch!=null&&i===a);b.classList.toggle('wrong',ch===i&&i!==a)});
+  if(ch==null){w.innerHTML='';w.classList.remove('x')}else{done++;if(ch===a)ok++;w.classList.toggle('x',ch!==a);w.innerHTML='<b>'+(ch===a?'答對了！':'再想想，答案是「'+esc(opts[a])+'」。')+'</b> '+esc(why)}
+ });
+ $('score').textContent=done?'答對 '+ok+' / '+QZ.length+' 題':'';
+}
+
+function apply(){
+ blanks.forEach(b=>setBlank(b,S.r.includes(b.dataset.id)));
+ paintPred();paintSort();paintQ();[1,2,3].forEach(paintDemo);buildTable('coil');buildTable('batt');
+}
+$('showAll').onclick=()=>vt(()=>{S.r=blanks.map(b=>b.dataset.id);S.show={1:true,2:true,3:true};apply()});
+const dlg=$('dReset');
+$('resetAll').onclick=()=>{if(dlg.showModal)dlg.showModal();else{S=fresh();save();apply()}};
+$('dYes').onclick=()=>{S=fresh();save();apply();dlg.close()};$('dNo').onclick=()=>dlg.close();
+
+const start=d=>{
+ if(d&&d.d){S=Object.assign(fresh(),d)}
+ else{try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.t&&x.t.coil&&x.t.batt)S.t=x.t}catch(e){}}
+ apply();
+};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+
+</script>
+</body>
+</html>

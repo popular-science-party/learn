@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奇妙的電磁世界課程流程</title>
+<meta name="claude:search" content="國小六年級自然課的課程流程互動網頁，主題是指北針與地磁、電磁鐵、電磁作用與生活的關係。打開先看到課程地圖，列出 14 站的問題和課本、習作頁碼，點卡片進站。每站有可以操作的動畫、點開才出現的重點，部分實驗要先預測；還有三次紀錄算平均和折線圖、科學家的發現、無線充電。最後有概念圖填空、概念接龍和小測驗。畫面是米色底、紅藍黃三原色和粗黑框的幾何海報風。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2ede1;--ink:#161616;--soft:#4c483f;--red:#d42e24;--blue:#1f4ea3;--yel:#f5c01b;--ok:#1f7a3f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,.5vw + 13px,24px)/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.4vw,68px)}h2{font-size:clamp(26px,3vw,50px)}h3{font-size:clamp(19px,1.5vw,28px)}
+p{margin:.3em 0 .7em;max-width:42em}
+.band{padding:clamp(20px,3vw,48px) max(4vw,16px)}.wrap{max-width:1400px;margin:auto}
+button{font:inherit;font-weight:500;color:var(--ink);cursor:pointer;min-height:44px;border:3px solid var(--ink);background:#fff;padding:5px 14px;touch-action:manipulation}
+button:hover{background:var(--yel)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.pick{background:var(--yel);font-weight:900}.go{background:var(--red);color:#fff;font-weight:700}.go:hover{background:#a81f17}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end}
+/* map */
+#map{display:grid;grid-template-columns:2fr 7fr 3fr 2fr;border:4px solid var(--ink);margin-top:14px}
+.zone{padding:12px 10px 16px}.zone+.zone{border-left:4px solid var(--ink)}
+.z1{background:var(--blue);color:#fff}.z2{background:var(--red);color:#fff}.z3{background:var(--yel)}.z4{background:#fff}
+.zone{display:flex;flex-direction:column;justify-content:space-between}.zone b{display:block;margin-bottom:10px;line-height:1.35}.zone small{display:block;font-weight:500;font-size:14px}
+.nodes{display:flex;position:relative}
+.nodes::before{content:"";position:absolute;left:0;right:0;top:23px;border-top:5px solid var(--ink)}
+.nodes a{flex:1;text-align:center;color:inherit;text-decoration:none;font-size:max(14px,.78em);line-height:1.3;font-weight:700;position:relative;padding:0 3px 4px}
+.nodes i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border:4px solid var(--ink);background:#fff;color:var(--ink);border-radius:50%;font:900 20px/1 "Noto Sans TC",sans-serif}
+.nodes .done i{background:#161616;color:#fff}
+.nodes [aria-current] i{outline:4px solid #fff;box-shadow:0 0 0 8px var(--ink)}.z3 [aria-current] i,.z4 [aria-current] i{outline-color:var(--red)}
+.nodes [aria-current]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){#map{grid-template-columns:minmax(0,1fr)}.zone+.zone{border-left:0;border-top:4px solid var(--ink)}.zone{padding:8px 10px}.nodes a{font-size:14px}}
+@media(max-width:560px){.nodes i{width:34px;height:34px;border-width:3px;font-size:16px}.nodes::before{top:16px;border-top-width:3px}.nodes a{padding:0 1px 4px}.zone b{margin-bottom:6px}}
+/* course map (home) */
+.act{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);border:4px solid var(--ink);background:#fff}
+.act>header{padding:16px 14px;border-right:4px solid var(--ink)}.act>header h3{margin-bottom:.5em;line-height:1.3}.act>header h3 span{display:block;font-size:.8em}.act>header small{font-size:max(14px,.8em);font-weight:500}
+.secs{display:flex;flex-wrap:wrap;gap:16px;padding:16px}
+.sec{flex:var(--n) 1 calc(var(--n)*200px);max-width:100%}.sec>b{display:block;border-bottom:3px solid var(--ink);padding-bottom:4px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.cards a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-content:start;color:var(--ink);text-decoration:none;border:3px solid var(--ink);padding:10px 12px;background:#fffdf7}
+.cards a:hover{background:var(--yel)}.cards i{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border:3px solid var(--ink);border-radius:50%;background:#fff;font-style:normal;font-weight:900}
+.cards .done i{background:var(--ink);color:#fff}.cards strong{line-height:1.35}.cards span{font-size:max(14px,.86em);line-height:1.45}.cards small{grid-column:2;font-size:14px;color:var(--soft)}
+.join{margin:0 0 0 28px;padding:16px 0 16px 34px;border-left:8px solid var(--ink);position:relative;font-weight:700;max-width:none}
+.join::after{content:"";position:absolute;left:-18px;bottom:-1px;border:14px solid transparent;border-bottom:0;border-top:16px solid var(--ink)}
+.home #map{display:none}
+@media(max-width:860px){.act{grid-template-columns:minmax(0,1fr)}.act>header{border-right:0;border-bottom:4px solid var(--ink);padding:10px 14px}.act>header h3{margin-bottom:.2em}.secs{padding:12px}.join{margin-left:18px;padding-left:24px}}
+/* station */
+section[data-st]{display:none;background:#fff;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+section[data-st].on{display:block}
+.tag{display:table;margin-bottom:12px;padding:2px 12px;font-weight:700;color:#fff;background:var(--c)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,48px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.stage{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--c);background:#fffdf7;margin-right:8px}
+.stage svg{display:block;width:100%;height:auto;max-height:60vh}
+.stage .row{margin:0;padding:10px;border-top:3px solid var(--ink)}
+.stage label{display:flex;gap:10px;align-items:center;flex:1 1 220px}input[type=range]{flex:1;height:44px;accent-color:var(--blue)}
+svg text{font:700 20px "Noto Sans TC",sans-serif;fill:var(--ink)}
+svg .w{fill:#fff}svg .g{fill:#1f7a3f}
+.keys{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.keys button{width:100%;text-align:start;padding:9px 14px}
+.keys .a{display:none}.keys .on{background:#fff4cc}.keys .on .a{display:inline;font-weight:700;color:#a81f17}.keys .on .h{display:none}
+.h{color:var(--soft);font-size:.88em}
+.next{background:var(--ink);color:#fff;padding:14px 18px;margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.next p{margin:0;font-weight:700;flex:1 1 300px}
+.say{font-weight:700;min-height:1.6em}
+.pg{display:block;margin:-6px 0 12px;color:var(--soft);font-size:max(14px,.84em)}
+.pre{border:3px dashed var(--ink);background:#fff;padding:12px 14px;margin-bottom:18px}.pre p{font-weight:700;margin:0}.pre small{font-size:max(14px,.86em)}
+[hidden]{display:none!important}
+.stage+h3,.say+h3,.sort+h3{margin-top:24px}
+td input{width:100%;min-height:44px;font:inherit;font-weight:700;text-align:center;border:0;background:#f6f3ea;padding:2px}
+#tb{margin:18px 0}#tb table{table-layout:fixed}
+.mp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0 28px}
+.mp>div{border:3px solid var(--ink);border-top:12px solid var(--c);background:#fff;padding:12px 14px}.mp p{margin:0 0 10px;line-height:2.1}
+.mp select{font:inherit;font-weight:700;min-height:44px;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:2px 6px}.mp small{display:block;line-height:1.5}
+[popover]{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--red);padding:18px 22px;max-width:min(600px,90vw);color:var(--ink)}[popover] ul{padding-left:1.2em}
+table{width:100%;border-collapse:collapse;font-size:max(14px,.86em)}th,td{border:2px solid var(--ink);padding:5px 3px;text-align:center}
+.sort{display:grid;gap:8px}.sort>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;border:3px solid var(--ink);padding:6px 10px;background:#fff}
+.sort span{font-weight:700}.sort .o{display:flex;gap:6px}.sort small{grid-column:1/-1;color:var(--soft);font-size:max(14px,.8em)}.sort small:empty{display:none}
+@media(max-width:520px){.sort>div{grid-template-columns:minmax(0,1fr)}.sort .o button{flex:1}}
+.right{background:#cfeada!important}.wrong{background:#fbd0cb!important}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.quiz>div{border:3px solid var(--ink);padding:14px;background:#fff}.quiz p{font-weight:700;margin-top:0}.quiz .row button{flex:1 1 7em}.quiz small{font-size:max(14px,.84em)}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:12px 0 28px}
+.chain button{text-align:start;display:flex;gap:10px;align-items:center;padding:10px}.chain i{flex:none;display:grid;place-items:center;width:34px;height:34px;border:3px solid;border-radius:50%;font-style:normal;font-weight:900}
+.wave{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.wave button{border-width:3px 1px;padding:6px 2px;font-size:max(14px,.8em)}
+@media(max-width:520px){.wave{grid-template-columns:repeat(3,minmax(0,1fr))}}
+footer{color:var(--soft);font-size:max(14px,.8em)}a{color:var(--blue)}
+.ndl{transition:transform .5s}
+.dash{stroke-dasharray:8 10;animation:f .7s linear infinite}@keyframes f{to{stroke-dashoffset:-18}}
+@media(prefers-reduced-motion:reduce){.dash{animation:none}.ndl{transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="band"><div class="wrap"><div class="top"><div><h1>奇妙的電磁世界</h1><p>六年級自然第四單元。沿著路線走：先想問題，動手試，再點開重點。</p></div>
+<div class="row"><button id="tomap" data-go="home">課程地圖</button><button popovertarget="safety">安全提醒</button><button id="all">揭曉這一站重點</button><button id="reset">全部重設</button></div></div>
+<nav id="map" aria-label="課程路線"></nav></div></header>
+<main id="main"></main>
+<div popover id="safety"><h3>安全提醒</h3><ul><li>看到變化就斷電。長時間通電，電池和電線會發燙。</li><li>不要用電線直接連接電池的正極和負極。</li><li>串聯的電池用同一種、一樣新的，不要用家裡插座的電。</li><li>用砂紙磨漆包線時，小心手指。</li></ul><button popovertarget="safety" popovertargetaction="hide">知道了</button></div>
+<footer class="band"><div class="wrap">動畫裡的偏轉角度和迴紋針數量是示意，實際結果依電池、電線和器材而不同。做實驗時不要長時間通電，也不要用電線直接連接電池兩極。作答只存在這台裝置的瀏覽器。</div></footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const Z=[['活動1　指北針與地磁','z1','#1f4ea3','課本 102 頁起'],['活動2　神奇的電磁鐵','z2','#d42e24','課本 104 頁起'],['活動3　電磁作用與生活的關係','z3','#f5c01b','課本 116 頁起'],['延伸和總整理','z4','#161616','課本 118 頁起']];
+/* course map: activity -> textbook sections -> stations */
+const CM=[[['指北針與地磁',['compass','earth']]],[['2-1 通電產生磁性',['current']],['2-2 通電的線圈',['coil']],['2-3 電磁鐵的特性',['make','pole']],['2-4 電磁鐵的磁力改變',['force','record','compare']]],[['電磁鐵的應用',['use']],['認識電磁波',['wave','safe']]],[['科學閱讀',['story']],['總整理',['end']]]];
+const PG={compass:'課本 102 頁｜習作 40 頁',earth:'課本 103 頁｜習作 47 頁',current:'課本 104–106 頁｜習作 41–42 頁',coil:'課本 107–109 頁',make:'課本 110 頁｜習作 43 頁',pole:'課本 111 頁｜習作 43 頁',force:'課本 112–114 頁｜習作 44–45 頁',record:'課本 113–114 頁｜習作 44–45 頁',compare:'課本 115 頁｜習作 46 頁',use:'課本 116 頁',wave:'課本 117 頁',safe:'課本 117 頁',story:'課本 118–119 頁｜習作 48 頁',end:'課本 120–121 頁｜習作 47 頁'};
+/* prediction: question, options, answer */
+const PRE={current:['電線通電後，旁邊的指針會怎樣？',['偏轉','不動'],0],coil:['只有線圈、沒有鐵棒，通電後吸得起迴紋針嗎？',['吸起很多','幾乎吸不起來'],1],make:['線圈裡放哪一種，吸起的迴紋針最多？',['小木棒','小鐵棒','一樣多'],1],pole:['電池反接後，電磁鐵兩端的磁極會怎樣？',['對調','不變','消失'],0],force:['哪一種方法能讓磁力變強？',['增加圈數','增加串聯電池','兩種都可以'],2]};
+/* id, zone, map label, question, intro, key points [prompt, answer], link to next */
+const ST=[
+['compass',0,'指北針和地磁','指北針為什麼會指向南北？','指針本身就是一根小磁鐵。拿一根棒狀磁鐵靠近它，看看指針怎麼轉，再把磁鐵拿走。',[['指針是用什麼做的？','磁鐵，所以有 N 極和 S 極'],['兩個磁極靠近會怎樣？','同極互相排斥，異極互相吸引'],['磁鐵換另一極靠近，指針會怎樣？','偏轉方向相反，可見指針也有磁極'],['沒有磁鐵靠近時，指針為什麼停在南北方向？','地球有磁性（地磁），會影響指針']],'旁邊沒有磁鐵時，是誰讓指針指向北方？'],
+['earth',0,'地球像磁鐵','地球像一塊大磁鐵嗎？','拖動滑桿，帶著指北針繞地球一圈，看看指針怎麼指。這是從側面看地球。',[['靠近地理北極的，是地磁的哪一極？','地磁 S 極，所以會吸引指針的 N 極'],['靠近地理南極的，是地磁的哪一極？','地磁 N 極，會吸引指針的 S 極'],['把磁鐵吊起來或浮在水面上，靜止時 N 極指向哪裡？','北方，因為磁鐵和指針一樣受到地磁影響']],'磁鐵和地磁都能讓指針偏轉。如果旁邊沒有磁鐵，只有通電的電線呢？'],
+['current',1,'通電和指針','通電的電線，能讓指針偏轉嗎？','接通電路，再一次改變一個條件：電線方向、電線位置、電流方向或圈數。丹麥科學家奧斯特就是從指針偏轉發現電和磁有關。',[['電線和指針平行，通電後會怎樣？','指針偏轉，表示通電的電線會產生磁性'],['電線和指針垂直呢？','幾乎不偏轉，因為磁場和指針在同一直線上，不是沒有磁性'],['電池反接，電流方向相反，指針會怎樣？','往相反的方向偏轉'],['電線從指針上方移到下方，指針會怎樣？','往相反的方向偏轉，因為電線上半部和下半部的磁場方向相反'],['比較電流方向時，哪些條件要相同？','電池數量、電線，還有電線的方向和位置'],['電線繞成多圈線圈，偏轉會怎樣？','偏轉得更明顯，磁性變強']],'一條電線就有磁性。用漆包線繞成線圈，又會怎樣？'],
+['coil',1,'通電的線圈','漆包線繞成線圈，也有磁性嗎？','把漆包線繞在吸管上，兩端接電池。換換看磨漆和繞線的方式，再看指針和迴紋針有什麼反應。',[['漆包線和一般電線哪裡不同？','漆包線是銅線塗上一層薄薄的絕緣漆，適合繞成線圈；一般電線包著較厚的塑膠皮'],['兩端的漆為什麼要用砂紙磨掉？','漆不導電，兩端各磨掉約 2 公分，才能形成通路'],['繞線圈時要注意什麼？','從頭到尾都往同一個方向繞'],['指針會偏轉，卻吸不起迴紋針，為什麼？','線圈有磁性，但是磁力太弱']],'線圈有磁性，磁力卻很弱。在線圈裡放一根鐵棒，能不能吸起東西？'],
+['make',1,'做出電磁鐵','怎麼做出一個電磁鐵？','換換看線圈裡的東西，再接通、斷開電路。',[['電磁鐵由哪些東西組成？','通電的線圈，加上線圈裡的鐵棒'],['為什麼放鐵棒有用，放木棒沒有用？','鐵棒會被磁化，讓磁力變強；木棒不會'],['斷電後，迴紋針會怎樣？','掉下來，因為電磁鐵通電時才有磁性']],'一般磁鐵有 N 極和 S 極，電磁鐵也有嗎？'],
+['pole',1,'磁極會改變','電磁鐵也有 N 極和 S 極嗎？','在電磁鐵兩端各放一個指北針，用指針來判斷磁極。然後把電池反接。',[['怎麼知道電磁鐵有磁極？','兩端的指北針，一端吸引指針 N 極，另一端吸引指針 S 極'],['電池反接後，磁極會怎樣？','N 極和 S 極對調'],['是什麼改變了磁極？','電流的方向']],'磁極可以改變，那磁力的大小也可以改變嗎？'],
+['force',1,'磁力變強','如何增加電磁鐵的磁力？','每按一次「測一次」就會記錄一筆。網頁會檢查最近兩筆是不是公平的比較：一次只能改變一件事。',[['評判標準（應變變因）是什麼？','吸起迴紋針的多寡'],['改變棒子材質，結論是？','放鐵棒的磁力最強'],['改變線圈圈數，結論是？','圈↑ 磁↑'],['改變電池串聯數，結論是？','串↑ 磁↑'],['兩顆電池改成並聯呢？','磁力和一顆差不多，要串聯才會變強']],'知道方法了，換你用真的器材做實驗，用數據來證明。'],
+['record',1,'紀錄和折線圖','怎麼用數據證明磁力變強？','先選一個實驗，分辨變因，再和小組動手做。把三次的數量填進表格，平均和折線圖會自動出現。',[['為什麼每種情況要測 3 次？','每次都有一點誤差，取平均比較準確'],['平均數怎麼算？','三次的總和 ÷ 3，算到小數點第一位'],['折線愈往右愈高，表示什麼？','圈數或串聯電池愈多，吸起的迴紋針愈多，磁力愈強'],['結果和假設不同，怎麼辦？','先檢查控制變因有沒有保持相同，再重做或修正假設']],'電磁鐵的磁力能開關、能調整。它和一般磁鐵有哪些相同和不同？'],
+['compare',1,'和磁鐵比一比','電磁鐵和一般磁鐵，哪裡一樣？','判斷每個敘述說的是誰。',[['相同的地方？','都有 N 極、S 極，都能吸引鐵製品，也都會同極相斥、異極相吸'],['電磁鐵特別的地方？','通電才有磁性，磁極和磁力大小都能改變']],'可以開關又能調整磁力，這種特性能用在哪裡？'],
+['use',2,'生活中的應用','生活中哪裡用到電磁鐵？','先讓磁浮列車跑起來，再判斷哪些東西用到電磁鐵，說說看它利用了哪個特性。',[['磁浮列車怎麼前進？','改變電流方向讓磁極改變，前面吸、後面推'],['電磁起重機為什麼適合搬運廢鐵？','通電吸起，斷電就放下'],['馬達為什麼會轉？','電磁鐵和磁鐵互相吸引、排斥，帶動轉軸轉動']],'電和磁的關係，還帶來一種看不見、卻天天在用的東西，是什麼？'],
+['wave',2,'認識電磁波','電磁波在哪裡？','電磁波是一個大家族，大多數我們看不見。點一點，看看每一種用在哪裡。',[['電磁波是什麼？','一種透過波來傳遞的能量'],['電磁波都看不見嗎？','不是，可見光也是電磁波'],['電磁波需要靠空氣傳播嗎？','不需要，陽光能穿過太空來到地球'],['手機和無線網路用什麼傳訊息？','電磁波（無線電波和微波）']],'電磁波帶來方便，我們該怎麼正確使用？'],
+['safe',2,'正確使用','怎樣使用電磁波比較安全？','判斷這些做法合適還是不合適。',[['生活中常見的電磁波，會傷害身體嗎？','目前沒有確切證據證明會。適當使用，避免長時間近距離接觸就可以了'],['哪些種類要特別注意防護？','過量的紫外線和 X 光可能傷害身體']],'這麼多方便的發明，最早是誰發現的？'],
+['story',3,'科學家的發現','電和磁的關係，是誰發現的？','依照先後順序，點出四位科學家的發現。再試試無線充電，它把「電生磁」和「磁生電」都用上了。',[['奧斯特為什麼能有這個發現？','他注意到指針微小的偏轉，又持續做實驗驗證'],['法拉第想到什麼反過來的問題？','電能產生磁，那麼磁能不能產生電'],['無線充電怎麼把電送進手機？','充電座的線圈通電產生變化的磁場，手機裡的線圈感應出電流'],['無線充電有什麼好處？','不用插拔電線，比較方便，也減少充電孔損壞']],'最後把整個單元的概念串起來。'],
+['end',3,'概念總整理','你能把整個單元串起來嗎？','先完成概念圖，再排出上課順序，最後做小測驗。',[],'']
+];
+const SORT={
+varc:[['操','控','應'],['操縱變因','控制變因','應變變因'],[['線圈圈數',0,'這是我們故意改變的條件。'],['電池數量',1,'每次都一樣，才公平。'],['鐵棒',1,'每次都用同一根。'],['漆包線的種類',1,'每次都用相同的漆包線。'],['吸起迴紋針的數量',2,'這是跟著改變、要記錄的結果。']]],
+varb:[['操','控','應'],['操縱變因','控制變因','應變變因'],[['串聯的電池數量',0,'這是我們故意改變的條件。'],['線圈圈數',1,'每次都一樣，才公平。'],['鐵棒',1,'每次都用同一根。'],['迴紋針的大小',1,'大小不同，數量就不能比較。'],['吸起迴紋針的數量',2,'這是跟著改變、要記錄的結果。']]],
+compare:[['一樣','磁鐵','電磁鐵'],['兩者都有','只有一般磁鐵','只有電磁鐵'],[['有 N 極和 S 極',0,'兩者都有兩個磁極。'],['同極相斥、異極相吸',0,'只要有磁極，就有這個現象。'],['能吸引鐵製的迴紋針',0,'兩者都能吸引鐵製品。'],['不用通電，一直有磁性',1,'一般磁鐵的磁性能長久保持。'],['斷電後磁性幾乎消失',2,'可以用開關控制。'],['能把 N 極和 S 極對調',2,'改變電流方向就能做到。'],['能用圈數和電池調整磁力',2,'圈↑ 磁↑，串↑ 磁↑。']]],
+use:[['有用到','沒用到'],['有用到電磁鐵','沒有用到電磁鐵'],[['電磁起重機',0,'通電吸起鐵製品，斷電放下。'],['電風扇的馬達',0,'線圈通電產生磁性，帶動轉軸轉動。'],['磁浮列車',0,'改變電流方向讓磁極改變，推動列車前進。'],['傳統電鈴',0,'電磁鐵反覆吸放小鎚，敲響鈴蓋。'],['傳統喇叭',0,'線圈的磁性隨電流變化，帶動振膜發出聲音。'],['冰箱上的造型磁鐵',1,'這是一般磁鐵，不需要通電。'],['指北針',1,'指針是一般磁鐵。']]],
+safe:[['合適','不合適'],['合適的做法','不合適的做法'],[['微波爐門損壞了還繼續用',1,'爐門能擋住微波，損壞就要停用送修。'],['中午在戶外戴帽子、擦防曬',0,'可以減少紫外線傷害。'],['微波爐裡放金屬容器加熱',1,'可能產生火花，造成危險。'],['照 X 光時，依醫護人員指示做',0,'醫院會控制劑量並做好防護。'],['連續好幾個小時把手機貼近臉使用',1,'避免長時間、近距離接觸。'],['一看到基地臺就認為一定會生病',1,'要看可靠的資料和實際測量，不要只憑感覺。']]]};
+const WV=[['無線電波','廣播、無線通訊。'],['微波','微波爐、無線網路、手機通訊、衛星通訊。'],['紅外線','電視遙控器、紅外線測溫。溫暖的物體都會放出紅外線。'],['可見光','眼睛看得見的光，彩虹的各種顏色都在這裡。'],['紫外線','殺菌燈。過量會傷害皮膚和眼睛。'],['X 光','醫院檢查骨骼、機場檢查行李。能量高，要控制使用。']];
+const WC=['#c9d8f2','#9fbbe8','#f3a59f','#ffe58a','#c9b1e6','#d9d9d9'];
+const CH=['地磁讓指北針指向南北','通電的電線能讓指針偏轉','線圈裡放鐵棒，通電變成電磁鐵','改變電流方向，磁極會對調','增加圈數或串聯電池，磁力變強','電磁鐵用在起重機和馬達','生活中也常用到電磁波'],CO=[4,1,6,0,3,5,2];
+const HS=[['奧斯特發現，通電的電線會讓磁針偏轉','1820 年'],['安培研究通電的線圈，發現磁性更集中','接續奧斯特的研究'],['斯特金把導線繞在鐵棒上通電，發明電磁鐵','1825 年前後'],['法拉第反過來利用磁產生電，做出發電裝置','1831 年']],HO=[2,0,3,1];
+/* concept map: group, before, after, answer */
+const MG=[['地磁','#1f4ea3'],['指北針','#1f4ea3'],['通電的電線','#d42e24'],['電磁鐵','#d42e24']],
+MP=[[0,'靠近地理北極的是地磁','極。','S'],[0,'靠近地理南極的是地磁','極。','N'],[1,'指針是用','做成的。','磁鐵'],[2,'通電後，能讓指北針的指針','。','偏轉'],[2,'漆包線圈裡加入鐵棒，會變成','。','電磁鐵'],[3,'繞線圈時，要保持','。','同一方向'],[3,'磁力變強：增加線圈的','。','圈數'],[3,'磁力變強：增加電池的','數量。','串聯'],[3,'磁極對調：改變','。','電流方向']],
+MB=['N','串聯','同一方向','S','電磁鐵','偏轉','圈數','磁鐵','電流方向'];
+const QZ=[['靠近地理北極的，是地磁的哪一極？',['N 極','S 極','沒有磁極'],1,'地磁 S 極吸引指針的 N 極，所以指針指向北方。'],['漆包線接電池前，為什麼要磨掉兩端的漆？',['漆不導電','漆有磁性','漆會變色'],0,'磨掉絕緣漆，電流才能通過。'],['指北針的指針為什麼會指向南北？',['受地磁影響','受風影響','受陽光影響'],0,'指針是小磁鐵，會受地磁影響。'],['電池反接後，電線下方的指針會怎樣？',['不再偏轉','往相反方向偏轉','偏轉方向不變'],1,'電流方向相反，指針就往反方向偏。'],['哪一種改變能讓電磁鐵的 N、S 極對調？',['增加線圈圈數','換大一點的迴紋針','把電池反接'],2,'磁極由電流方向決定。'],['研究線圈圈數時，電池數量要怎麼做？',['每次都一樣','每次多一顆','隨便放'],0,'電池數量是控制變因，要保持相同。'],['電磁起重機放下廢鐵，要怎麼做？',['增加電池','切斷電流','反接電池'],1,'斷電後磁性消失，廢鐵就掉下來。'],['下面哪一種也是電磁波？',['聲音','水波','可見光'],2,'聲音和水波要靠物質傳播，不是電磁波。'],['想看到指針明顯偏轉，通電的電線要怎麼放？',['和指針垂直','和指針平行','放到很遠的地方'],1,'平行時，電線產生的磁場會把指針推向旁邊。'],['想知道電流方向的影響，下面哪個做法公平？',['同時反接電池、移動電線','同時反接電池、增加圈數','只反接電池，其他都不變'],2,'一次只改變一個條件，才知道是什麼造成影響。']];
+const KEY='em-flow-v2',freshR=()=>({coil:[[10,'','',''],[30,'','',''],[90,'','','']],batt:[[1,'','',''],[2,'','',''],[3,'','','']]}),fresh=()=>({last:'',pr:{},hs:[],mp:{},e:{ang:90},k:{on:0,sc:1,dir:1},g:{k:0},h:{on:0,near:1},rk:'coil',rec:freshR(),at:'compass',seen:[],open:[],so:{},q:{},ch:[],w:0,c:{ang:0,flip:0,on:1},i:{on:0,rev:0,t:0},m:{core:'iron',on:0},p:{on:0,rev:0},f:{m:'iron',t:10,b:1},log:[]});
+let S=fresh();try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.c)S={...S,...x}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const btn=(set,v,t,cur)=>`<button data-set="${set}" data-v="${v}" class="${String(cur)===String(v)?'pick':''}" aria-pressed="${String(cur)===String(v)}">${t}</button>`;
+const stage=id=>`<div class="stage"><svg id="sv-${id}" viewBox="0 0 520 330" role="img" aria-label="實驗動畫"></svg><div class="row" id="ct-${id}"></div></div><p class="say" id="say-${id}" aria-live="polite"></p>`;
+const sorter=id=>`<div class="sort">${SORT[id][2].map((x,i)=>`<div><span>${x[0]}</span><div class="o">${SORT[id][0].map((o,j)=>`<button data-so="${id}" data-i="${i}" data-j="${j}" aria-label="${x[0]}：${SORT[id][1][j]}">${o}</button>`).join('')}</div><small id="so-${id}-${i}" aria-live="polite"></small></div>`).join('')}</div>`;
+const body={compass:stage('compass'),earth:stage('earth'),coil:stage('coil'),
+record:`<div class="row"><button data-rk="coil">實驗一：線圈圈數</button><button data-rk="batt">實驗二：串聯電池數</button></div><h3>這些是哪一種變因？</h3><div id="vr-coil">${sorter('varc')}</div><div id="vr-batt">${sorter('varb')}</div><div id="tb"></div><div class="stage"><svg id="sv-record" viewBox="0 0 520 330" role="img"></svg></div><p class="say" id="say-record" aria-live="polite"></p>`,
+story:`<div class="chain">${HO.map(k=>`<button data-hs="${k}"><i></i><span>${HS[k][0]}<small></small></span></button>`).join('')}</div><p class="say" id="say-hs" aria-live="polite"></p><h3>無線充電</h3>`+stage('story'),current:stage('current')+`<h3 id="sd-t"></h3><div class="stage"><svg id="sv-side" viewBox="0 0 520 400" role="img" aria-label="電線側面剖視圖"></svg></div><p class="say" id="say-side" aria-live="polite"></p><p class="h">綠色箭頭表示磁場方向，不是真的有東西在流動。地磁也會影響指針，所以指針不會完全轉到磁場箭頭的方向。</p>`,make:stage('make'),pole:stage('pole'),force:stage('force')+'<div id="log"></div>',compare:sorter('compare'),use:stage('use')+'<h3>有沒有用到電磁鐵？</h3>'+sorter('use'),safe:sorter('safe'),
+wave:`<div class="stage"><svg id="sv-wave" viewBox="0 0 520 200" role="img" aria-label="電磁波波長由長到短"></svg><div class="wave">${WV.map((w,i)=>`<button data-w="${i}" style="background:${WC[i]}">${w[0]}</button>`).join('')}</div><div class="row"><p class="say" id="say-wave" aria-live="polite"></p></div></div>`};
+$('#map').innerHTML=Z.map((z,k)=>`<div class="zone ${z[1]}"><b>${z[0]}<small>${z[3]}</small></b><div class="nodes">${ST.map((s,i)=>s[1]===k?`<a href="#${s[0]}"><i>${i+1}</i>${s[2]}</a>`:'').join('')}</div></div>`).join('');
+const sno=id=>ST.findIndex(s=>s[0]===id);
+const home=`<section data-st="home" class="band"><div class="wrap"><div class="top"><div><h2>課程地圖</h2><p>從上往下就是上課的順序。每張卡片是一站，寫著那一站要解決的問題，點卡片就能進去。</p></div><div class="row"><p class="say" id="prog" style="margin:0"></p><button class="go" id="cont"></button></div></div>${CM.map((g,k)=>`<div class="act"><header class="${Z[k][1]}"><h3>${Z[k][0].split('　').map((t,j)=>j?t:Z[k][0].includes('　')?`<span>${t}</span>`:t).join('')}</h3><small>${Z[k][3]}</small></header><div class="secs">${g.map(([t,ids])=>`<div class="sec" style="--n:${ids.length}"><b>${t}</b><div class="cards">${ids.map(id=>{const n=sno(id),s=ST[n];return `<a href="#${id}"><i>${n+1}</i><strong>${s[2]}</strong><span>${s[3]}</span><small>${PG[id].replace('｜','<br>')}</small></a>`}).join('')}</div></div>`).join('')}</div></div>${k<CM.length-1?`<p class="join">${ST[sno(CM[k+1][0][1][0])-1][6]}</p>`:''}`).join('')}</div></section>`;
+$('#main').innerHTML=home+ST.map((s,i)=>{
+ const P=PRE[s[0]],lab=P?`<div class="pre"><p>先預測：${P[0]}</p><div class="row">${P[1].map((o,j)=>`<button data-p="${s[0]}" data-j="${j}">${o}</button>`).join('')}<button data-p="${s[0]}" data-j="-1">先不預測</button></div><small id="pr-${s[0]}" aria-live="polite"></small></div><div id="lab-${s[0]}">${body[s[0]]}</div>`:body[s[0]];
+ const head=`<h2>${s[3]}</h2><span class="pg">${PG[s[0]]}</span><p>${s[4]}</p>`,prev=(i?`<button data-go="${ST[i-1][0]}">上一站</button>`:'')+'<button data-go="home">課程地圖</button>';
+ if(s[0]==='end')return `<section data-st="end" class="band" style="--c:#161616"><div class="wrap">${head}<h3>概念圖</h3><div class="mp">${MG.map((g,k)=>`<div style="--c:${g[1]}"><h3>${g[0]}</h3>${MP.map((m,n)=>m[0]!==k?'':`<p>${m[1]} <span style="white-space:nowrap"><select data-mp="${n}" aria-label="${m[1]}（填空）${m[2]}"><option value="">請選擇</option>${MB.map(o=>`<option>${o}</option>`).join('')}</select> ${m[2]}</span><small id="mp-${n}" aria-live="polite"></small></p>`).join('')}</div>`).join('')}</div><p class="say" id="say-mp" aria-live="polite"></p><h3>概念接龍：依上課順序，由前到後點出七個概念</h3><div class="chain">${CO.map(k=>`<button data-ch="${k}"><i></i>${CH[k]}</button>`).join('')}</div><p class="say" id="say-ch" aria-live="polite"></p><div class="top"><h2>單元小測驗</h2><p class="say" id="score" aria-live="polite"></p></div><div class="quiz">${QZ.map((q,n)=>`<div><p>${q[0]}</p><div class="row">${q[1].map((o,j)=>`<button data-q="${n}" data-j="${j}">${o}</button>`).join('')}</div><small id="q-${n}" aria-live="polite"></small></div>`).join('')}</div><div class="row">${prev}</div></div></section>`;
+ return `<section data-st="${s[0]}" class="band" style="--c:${Z[s[1]][2]}"><div class="wrap"><div class="two"><div><span class="tag" ${s[1]===2?'style="color:#161616"':''}>${Z[s[1]][0]}</span>${head}<h3>重點整理</h3><ul class="keys">${s[5].map((k,j)=>`<li><button data-key="${s[0]}-${j}" aria-expanded="false">${k[0]} <span class="h">點開</span><span class="a">${k[1]}</span></button></li>`).join('')}</ul></div><div>${lab}</div></div><div class="next">${prev}<p>${s[6]}</p><button class="go" data-go="${ST[i+1][0]}">下一站：${ST[i+1][2]}</button></div></div></section>`}).join('');
+/* drawings */
+const needle=(x,y,r,a)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#161616" stroke-width="5"/><g class="ndl" style="transform:translate(${x}px,${y}px) rotate(${a}deg)"><path d="M0 ${-r*.78}L${r*.16} 0H${-r*.16}Z" fill="#d42e24"/><path d="M0 ${r*.78}L${r*.16} 0H${-r*.16}Z" fill="#1f4ea3"/></g><circle cx="${x}" cy="${y}" r="4"/>`;
+const put=(id,html,label)=>{const v=$('#sv-'+id);
+ /* keep needles so they animate */
+ const old=$$('.ndl',v).map(n=>n.style.transform);v.innerHTML=html;v.setAttribute('aria-label',label);
+ $$('.ndl',v).forEach((n,i)=>{if(old[i]){const t=n.style.transform;n.style.transform=old[i];n.getBoundingClientRect();n.style.transform=t}})};
+const say=(id,t)=>$('#say-'+id).textContent=t;
+const battery=(x,y,rev)=>`<rect x="${x}" y="${y}" width="96" height="38" fill="#1f4ea3" stroke="#161616" stroke-width="3"/><rect x="${rev?x:x+60}" y="${y}" width="36" height="38" fill="#f5c01b" stroke="#161616" stroke-width="3"/><rect x="${rev?x-8:x+96}" y="${y+11}" width="8" height="16"/><text x="${x+(rev?18:78)}" y="${y+26}" text-anchor="middle">＋</text><text class="w" x="${x+(rev?64:30)}" y="${y+26}" text-anchor="middle">－</text>`;
+const clips=(m,t,b)=>m==='iron'?Math.round(8*Math.pow(t/90,.7)*Math.pow(b,.8)):0;
+const COR={iron:['鐵棒','#8d969b'],cu:['銅棒','#c97b4a'],al:['鋁棒','#cfd6d9'],pl:['塑膠棒','#3f8fcf'],wd:['木棒','#a07a4c'],air:['空心','none']};
+const coil=(x0,x1,y,n)=>{const g=(x1-x0)/n;return Array.from({length:n},(_,i)=>`<path d="M${x0+g*(i+.3)} ${y+21}Q${x0+g*(i+.5)+4} ${y} ${x0+g*(i+.7)} ${y-21}" fill="none" stroke="#d0632a" stroke-width="${n>30?3:4}" stroke-linecap="round"/>`).join('')};
+const rig=(core,t,b,on,n)=>{const col=on?'#d42e24':'#8e897d',w=b*104,x=255-w/2;let s=`<path d="${b>1?`M170 119V88H${x-12}V45H${x}M${x+w} 45H${x+w+12}V88H340V119`:`M170 119V45H${x}M${x+w} 45H340V119`}" fill="none" stroke="${col}" stroke-width="4" ${on?'class="dash"':''}/>`;
+ for(let i=0;i<b;i++)s+=battery(x+i*104,26,0);
+ if(core!=='air')s+=`<rect x="70" y="126" width="340" height="28" fill="${COR[core][1]}" stroke="#161616" stroke-width="3"/>`;
+ s+=coil(170,340,140,Math.round(t<=30?t:30+(t-30)/3));s+=`<text x="255" y="190" text-anchor="middle">線圈 ${t} 圈</text><text x="74" y="190">${COR[core][0]}</text>`;
+ for(let k=0;k<n;k++){const c=Math.floor(k/6),r=k%6;s+=`<path d="M${400-c*17-4} ${184+r*23}v-20a4 4 0 0 1 8 0v24a6 6 0 0 1-12 0v-24" fill="none" stroke="#161616" stroke-width="2.6"/>`}
+ for(let k=0;k<Math.max(3,14-n);k++)s+=`<rect x="${425+k%4*20}" y="${306-Math.floor(k/4)*10}" width="17" height="6" rx="3" fill="none" stroke="#6b675c" stroke-width="2"/>`;
+ return s+`<path d="M10 318H510" stroke="#161616" stroke-width="4"/>`};
+let EA=0;
+const D={
+earth(){const th=S.e.ang*Math.PI/180,X=175,Y=165,rx=Math.sin(th),ry=-Math.cos(th),mx=Math.sin(.19),my=Math.cos(.19),k=3*(mx*rx+my*ry),a=Math.atan2(k*rx-mx,-(k*ry-my))*180/Math.PI;
+ /* keep turning the short way */
+ EA+=((a-EA+540)%360+360)%360-180;
+ put('earth',`<circle cx="${X}" cy="${Y}" r="88" fill="#cfe0f7" stroke="#161616" stroke-width="4"/><path d="M${X} 60V270" stroke="#161616" stroke-width="2" stroke-dasharray="6 6"/><g transform="rotate(-11 ${X} ${Y})"><rect x="${X-15}" y="${Y-72}" width="30" height="72" fill="#1f4ea3" stroke="#161616" stroke-width="3"/><rect x="${X-15}" y="${Y}" width="30" height="72" fill="#d42e24" stroke="#161616" stroke-width="3"/><text class="w" x="${X}" y="${Y-44}" text-anchor="middle">S</text><text class="w" x="${X}" y="${Y+58}" text-anchor="middle">N</text></g><path d="M${X+4} 77L352 46M${X+4} 253L352 284" stroke="#161616" stroke-width="2"/><text x="360" y="42">地理北極</text><text x="360" y="70">（地磁 S 極）</text><text x="360" y="276">地理南極</text><text x="360" y="304">（地磁 N 極）</text>`+needle(+(X+rx*130).toFixed(1),+(Y+ry*130).toFixed(1),27,+EA.toFixed(1)),'地球裡像有一根大磁鐵，外面有一個指北針');
+ if(!$('#ear')){$('#ct-earth').innerHTML='<label>指北針位置<input type="range" id="ear" min="0" max="350" step="10"></label>';$('#ear').oninput=e=>{S.e.ang=+e.target.value;save();D.earth()}}
+ $('#ear').value=S.e.ang;const g=S.e.ang;
+ say('earth',g<=30||g>=330?'地理北極附近：紅色 N 極被地磁 S 極吸引，朝向地球。':g>=150&&g<=210?'地理南極附近：藍色 S 極被地磁 N 極吸引，朝向地球。':'指針順著地磁排列，紅色 N 極那一端朝向北方。')},
+coil(){const c=S.k,on=+c.on,sc=+c.sc,dr=+c.dir,live=on&&sc,col=live?'#d42e24':'#8e897d';
+ put('coil',`<path d="M150 146V45H207M313 45H340V146" fill="none" stroke="${col}" stroke-width="4" ${live?'class="dash"':''}/>${on?battery(212,26,0):'<rect x="212" y="26" width="96" height="38" fill="#fff" stroke="#161616" stroke-width="3" stroke-dasharray="6 5"/><text x="260" y="52" text-anchor="middle">沒放電池</text>'}<rect x="120" y="152" width="250" height="24" fill="#fff" stroke="#161616" stroke-width="3"/>${dr?coil(150,340,164,18):coil(150,245,164,9)+`<g transform="translate(585 0) scale(-1 1)">${coil(245,340,164,9)}</g>`}<g fill="${sc?'#f5c01b':'#d0632a'}" stroke="#161616" stroke-width="2"><rect x="144" y="100" width="12" height="38"/><rect x="334" y="100" width="12" height="38"/></g><text x="136" y="125" text-anchor="end">${sc?'漆磨掉了':'還有漆'}</text><text x="245" y="212" text-anchor="middle">${dr?'同一方向繞':'一半反著繞'}</text>${needle(442,164,48,live?(dr?-80:-8):0)}<text x="442" y="240" text-anchor="middle">指北針</text>${Array.from({length:9},(_,k)=>`<rect x="${200+k%5*20}" y="${306-Math.floor(k/5)*10}" width="17" height="6" rx="3" fill="none" stroke="#6b675c" stroke-width="2"/>`).join('')}<text x="310" y="312">迴紋針：吸起 0 個</text><path d="M10 318H510" stroke="#161616" stroke-width="4"/>`,'漆包線圈靠近指北針和迴紋針');
+ $('#ct-coil').innerHTML=`<button data-tog="k.on" class="${on?'':'go'}">${on?'拿出電池':'放入電池'}</button>`+btn('k.sc',1,'磨掉兩端的漆',sc)+btn('k.sc',0,'沒有磨漆',sc)+btn('k.dir',1,'同一方向繞',dr)+btn('k.dir',0,'一半反著繞',dr);
+ say('coil',!on?'還沒通電，指針指向北方。':!sc?'漆不導電，沒有形成通路，指針不動。':!dr?'兩半線圈的磁性互相抵消，指針幾乎不動。':'指針偏轉，表示線圈有磁性。但是磁力太弱，吸不起迴紋針。')},
+record(chartOnly){const k=S.rk,rows=S.rec[k],un=k==='coil'?'圈':'個電池',nm=k==='coil'?'線圈圈數':'串聯電池數';
+ $$('[data-rk]').forEach(b=>{const o=b.dataset.rk===k;b.classList.toggle('pick',o);b.setAttribute('aria-pressed',o)});$('#vr-coil').hidden=k!=='coil';$('#vr-batt').hidden=k!=='batt';
+ const av=rows.map(r=>{const v=r.slice(1).filter(x=>x!==''&&isFinite(x)).map(Number);return v.length===3?Math.round(v.reduce((a,b)=>a+b,0)/3*10)/10:null});
+ if(chartOnly!==true){$('#tb').innerHTML=`<h3>吸起的迴紋針數量</h3><table><thead><tr><th>${nm}</th><th>第一次</th><th>第二次</th><th>第三次</th><th>平均</th></tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((x,j)=>`<td><input type="number" inputmode="numeric" min="0" data-r="${i}" data-j="${j}" aria-label="${j?`第 ${i+1} 列第 ${j} 次`:`第 ${i+1} 列${nm}`}"></td>`).join('')}<td><b id="av-${i}"></b></td></tr>`).join('')}</tbody></table><button id="rclr" style="margin-top:10px">清空這張表</button>`;
+  $$('#tb input').forEach(n=>{const i=+n.dataset.r,j=+n.dataset.j;n.value=rows[i][j];n.oninput=()=>{rows[i][j]=n.value;save();D.record(true)}});
+  $('#rclr').onclick=()=>{S.rec[k]=freshR()[k];save();D.record()}}
+ av.forEach((a,i)=>$('#av-'+i).textContent=a==null?'':a.toFixed(1));
+ const pt=rows.map((r,i)=>[+r[0],av[i]]).filter(p=>p[0]>0&&p[1]!=null).sort((a,b)=>a[0]-b[0]);
+ const mxX=Math.max(k==='coil'?100:4,...pt.map(p=>p[0])),mxY=Math.max(8,...pt.map(p=>Math.ceil(p[1]/4)*4)),px=x=>60+x/mxX*430,py=y=>270-y/mxY*225,nx=k==='coil'?5:4;
+ let s='';for(let i=0;i<=4;i++){const v=mxY*i/4;s+=`<path d="M60 ${py(v)}H490" stroke="#161616" stroke-width="${i?1:4}" opacity="${i?.3:1}"/><text x="50" y="${py(v)+7}" text-anchor="end">${v}</text>`}
+ for(let i=0;i<=nx;i++){const v=Math.round(mxX*i/nx*10)/10;s+=`<path d="M${px(v)} 45V270" stroke="#161616" stroke-width="${i?1:4}" opacity="${i?.3:1}"/>`+(i?`<text x="${px(v)}" y="294" text-anchor="middle">${v}</text>`:'')}
+ s+=`<text x="16" y="26">平均數（個）</text><text x="275" y="322" text-anchor="middle">${nm}（${k==='coil'?'圈':'個'}）</text><path d="${pt.map((p,i)=>(i?'L':'M')+px(p[0])+' '+py(p[1])).join('')}" fill="none" stroke="#d42e24" stroke-width="5"/>`+pt.map(p=>`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="8" fill="#1f4ea3" stroke="#161616" stroke-width="3"/><text x="${px(p[0])}" y="${py(p[1])-15}" text-anchor="middle">${p[1].toFixed(1)}</text>`).join('');
+ put('record',s,nm+'和平均吸起迴紋針數量的折線圖');
+ const up=pt.every((p,i)=>!i||p[1]>pt[i-1][1]);
+ say('record',!pt.length?'每一列填滿三次，就會算出平均。':pt.length<2?'再完成一列，就能連成折線。':up?`${nm}愈多，吸起的迴紋針愈多，磁力愈強。`:'平均數沒有一直增加。檢查漆有沒有磨乾淨、電池有沒有沒電、其他條件是不是都相同。')},
+use(){const k=+S.g.k,w=60,pole=j=>j%2?'S':'N',cl=p=>p==='N'?'#d42e24':'#1f4ea3',bar=y=>Array.from({length:8},(_,j)=>`<rect x="${20+j*w}" y="${y}" width="${w}" height="34" fill="${cl(pole(j))}" stroke="#161616" stroke-width="3"/><text class="w" x="${50+j*w}" y="${y+24}" text-anchor="middle">${pole(j)}</text>`).join('');
+ const mg=(x,y,p)=>`<rect x="${x-26}" y="${y}" width="52" height="30" fill="${cl(p)}" stroke="#161616" stroke-width="3"/><text class="w" x="${x}" y="${y+22}" text-anchor="middle">${p}</text>`;
+ put('use',bar(40)+bar(256)+`<g class="ndl" style="transform:translate(${k*w}px,0px)"><path d="M30 92H160Q196 120 196 165Q196 210 160 238H30Z" fill="#fff" stroke="#161616" stroke-width="4"/>${mg(80,98,pole(k))+mg(140,98,pole(k+1))+mg(80,202,pole(k))+mg(140,202,pole(k+1))}<path d="M70 165H130" stroke="#1f7a3f" stroke-width="8"/><path d="M156 165L126 148V182Z" fill="#1f7a3f"/></g>`,'從上往下看磁浮列車，軌道和列車都有磁極');
+ $('#ct-use').innerHTML=`<button class="go" data-mv="1">${k<5?'改變電流方向':'回到起點'}</button>`;
+ say('use',k<5?'列車上的磁極，被前方的異極吸引、被後方的同極推開。':'到站了。每次改變電流方向，磁極對調，列車就前進一段。')},
+story(){const c=S.h,on=+c.on,near=+c.near,ok=on&&near,y=near?120:62,ring=(cy,col)=>[0,8,16].map(d=>`<ellipse cx="200" cy="${cy+d}" rx="78" ry="16" fill="none" stroke="${col}" stroke-width="4"/>`).join('');
+ put('story',`<rect x="80" y="${y-28}" width="240" height="62" rx="10" fill="#fff" stroke="#161616" stroke-width="4"/>${ring(y-6,ok?'#d42e24':'#8e897d')}${on?[140,200,260].map(x=>`<path class="dash" style="animation-direction:reverse" d="M${x} ${near?162:108}V232" stroke="#1f7a3f" stroke-width="5"/>`).join(''):''}<rect x="60" y="236" width="280" height="54" fill="#f5c01b" stroke="#161616" stroke-width="4"/>${ring(255,on?'#d42e24':'#8e897d')}<path d="M10 270H60" stroke="${on?'#d42e24':'#8e897d'}" stroke-width="5"/><text x="352" y="${y+8}">手機裡的線圈</text><text x="352" y="${y+36}">${ok?'充電中':'沒有充電'}</text><text x="352" y="268">充電座的線圈</text>${on?'<text x="352" y="206" class="g">磁場</text>':''}`,'手機放在無線充電座上');
+ $('#ct-story').innerHTML=`<button data-tog="h.on" class="${on?'':'go'}">${on?'拔掉充電座插頭':'插上充電座插頭'}</button>`+btn('h.near',1,'放上手機',near)+btn('h.near',0,'拿起手機',near);
+ say('story',!on?'充電座沒有電，線圈不會產生磁場。':near?'磁場讓手機裡的線圈產生電流，手機開始充電。':'距離太遠，手機線圈感應到的磁場太弱，不能充電。')},
+compass(){const c=S.c,a=c.on?(c.ang+(c.flip?0:180))%360:0,r=c.ang*Math.PI/180,mx=260+Math.sin(r)*112,my=165-Math.cos(r)*112,n=c.flip?'S':'N',f=c.flip?'N':'S',cl=p=>p==='N'?'#d42e24':'#1f4ea3';
+ put('compass',`<text x="20" y="34">北 ↑</text>`+(c.on?`<g transform="translate(${mx} ${my}) rotate(${c.ang})"><rect x="-19" y="-48" width="38" height="48" fill="${cl(f)}" stroke="#161616" stroke-width="3"/><rect x="-19" y="0" width="38" height="48" fill="${cl(n)}" stroke="#161616" stroke-width="3"/><text class="w" y="-17" text-anchor="middle">${f}</text><text class="w" y="32" text-anchor="middle">${n}</text></g>`:'')+needle(260,165,58,a),'指北針與磁鐵');
+ $('#ct-compass').innerHTML=btn('c.on',1,'放磁鐵',+c.on)+btn('c.on',0,'拿走磁鐵',+c.on)+`<button data-tog="c.flip">磁鐵換一極靠近</button><label>磁鐵位置<input type="range" id="ang" min="0" max="345" step="15" value="${c.ang}" ${c.on?'':'disabled'}></label>`;
+ $('#ang').oninput=e=>{S.c.ang=+e.target.value;save();const keep=$('#ang');D.compass();if(keep!==$('#ang')){$('#ang').replaceWith(keep)}};
+ say('compass',c.on?`磁鐵的 ${n} 極靠近，吸引指針的 ${f} 極（指針紅色是 N 極）。`:'磁鐵拿走後，指針的紅色 N 極指向北方。')},
+current(){const c=S.i,on=+c.on,rev=+c.rev,t=+c.t,v=+(c.v||0),u=+(c.u||0),a=on&&!v?(t?68:32)*(rev!==u?1:-1):0,col=on?'#d42e24':'#8e897d',arr=v?(rev?'←':'→'):(rev?'↓':'↑');
+ const xs=t?[-28,-14,0,14,28]:[0],wire=xs.map(k=>`<path d="${v?`M95 ${165+k}H365`:`M${230+k} 30V300`}" stroke="${col}" stroke-width="5" opacity=".75" ${on?`class="dash" style="animation-direction:${rev!==0?(v?'reverse':'normal'):(v?'normal':'reverse')}"`:''}/>`).join(''),nd=needle(230,165,82,a).replace('fill="#fff"',u?'fill="#fff" fill-opacity=".55"':'fill="#fff"');
+ const fr=rev!==u,fa=v?(fr?'↓':'↑'):(fr?'→':'←'),fd=v?(fr?'南':'北'):(fr?'東':'西'),ar=(x,y,g)=>`<g transform="translate(${x} ${y}) rotate(${g})"><path d="M-20 0H8" stroke="#1f7a3f" stroke-width="6"/><path d="M22 0L5 -10V10Z" class="g" fill="#1f7a3f"/></g>`,
+ fld=!on?'':(v?[185,230,275].flatMap(x=>[[x,52],[x,278]]):[110,165,220].flatMap(y=>[[112,y],[348,y]])).map(q=>ar(q[0],q[1],v?(fr?90:-90):(fr?0:180))).join('');
+ put('current',`<text x="20" y="34">北 ↑</text>`+fld+(u?wire+nd:nd+wire)+(on?`<text x="380" y="262" class="g">指針處磁場</text><text x="380" y="290" class="g">${fa} 向${fd}</text>`:'')+`<text x="380" y="70">${on?'電流方向 '+arr:'沒有通電'}</text><text x="380" y="102">${t?'多圈線圈':'一條電線'}</text><text x="380" y="134">在指針${u?'下':'上'}方</text>`,'電線與指北針');
+ $('#ct-current').innerHTML=`<button data-tog="i.on" class="${on?'':'go'}">${on?'斷開電路':'接通電路'}</button><button data-tog="i.rev">電池反接</button>`+btn('i.v',0,'與指針平行',v)+btn('i.v',1,'與指針垂直',v)+btn('i.u',0,'電線在上方',u)+btn('i.u',1,'電線在下方',u)+btn('i.t',0,'一條電線',t)+btn('i.t',1,'繞成線圈',t);
+ say('current',!on?'沒有通電，指針停在南北方向。':v?(rev!==u?'指針沒有左右偏轉。這時磁場和指針方向相反，實作時指針也可能整個翻轉。':'指針沒有偏轉，因為磁場和指針方向一致。'):`指針${a>0?'順':'逆'}時針偏轉，N 極偏向${a>0?'東':'西'}邊${t?'，角度更大':''}。`)},
+side(){const c=S.i,on=+c.on,rev=+c.rev,t=+c.t,v=+(c.v||0),u=+(c.u||0),X=165,Y=200,w=t?28:0,G='#1f7a3f',cw=rev?-1:1;
+ /* seen along the wire: current away from the viewer gives a clockwise field */
+ const L=v?'北':'西',R=v?'南':'東',up=rev?['←',L]:['→',R],dn=rev?['→',R]:['←',L];
+ const oval=(q,sw)=>`<ellipse cx="${X}" cy="${Y}" rx="${q+w}" ry="${q}" fill="none" stroke="${G}" stroke-width="${sw}" class="dash" style="animation-direction:${rev?'reverse':'normal'}"/>`+[38,142,218,322].map(d=>{const k=d*Math.PI/180,x=X+(q+w)*Math.cos(k),y=Y+q*Math.sin(k),g=Math.atan2(q*Math.cos(k)*cw,-(q+w)*Math.sin(k)*cw)*180/Math.PI;return `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(1)})" d="M13 0L-8 -10V10Z" fill="${G}"/>`}).join('');
+ const wires=(t?[-28,-14,0,14,28]:[0]).map(k=>{const q=t?7:15,x=X+k;return `<circle cx="${x}" cy="${Y}" r="${q}" fill="${on?'#ffe58a':'#fff'}" stroke="#d0632a" stroke-width="${t?3:4}"/>`+(!on?'':rev?`<circle cx="${x}" cy="${Y}" r="${t?2.5:5}"/>`:`<path d="M${x-q*.6} ${Y-q*.6}l${q*1.2} ${q*1.2}m0 ${-q*1.2}l${-q*1.2} ${q*1.2}" stroke="#161616" stroke-width="${t?2:3.5}"/>`)}).join('');
+ /* top = compass above the wire */
+ const ang=top=>!on||v?0:(t?68:32)*((top?1:-1)*cw);
+ const edge=top=>{const y=Y+(top?-78:78),a=ang(top),l=v?-46:46*Math.sin(a*Math.PI/180);return `<rect x="${X-56}" y="${y-15}" width="112" height="30" rx="5" fill="#fff" stroke="#161616" stroke-width="4"/>`+(Math.abs(l)<2?`<circle cx="${X}" cy="${y}" r="6" fill="#1f4ea3"/>`:`<path d="M${X+l} ${y}L${X} ${y-7}V${y+7}Z" fill="#d42e24"/><path d="M${X-l} ${y}L${X} ${y-7}V${y+7}Z" fill="#1f4ea3"/>`)};
+ const word=a=>!on?'沒有通電':v?'左右不偏轉':a>0?'順時針偏轉':'逆時針偏轉';
+ put('side',`<rect width="520" height="200" fill="#fdeae7"/><rect y="200" width="520" height="200" fill="#e6edf9"/><rect x="346" y="${u?0:200}" width="174" height="200" fill="#f5c01b" opacity=".55"/><path d="M0 200H520" stroke="#161616" stroke-width="2" stroke-dasharray="4 6"/>`
+ +(on?(t?[36,78,120].map(q=>oval(q,6)):[36,78,120].map(q=>oval(q,3.5))).join(''):'')+wires+edge(1)+edge(0)
+ +`<text x="12" y="28" class="g">${on?'上半部磁場 '+up[0]+' 向'+up[1]:''}</text><text x="12" y="388" class="g">${on?'下半部磁場 '+dn[0]+' 向'+dn[1]:''}</text>`
+ +`<text x="433" y="28" text-anchor="middle">指針在電線上方</text>${needle(433,98,54,ang(1))}<text x="433" y="182" text-anchor="middle">${word(ang(1))}</text><text x="433" y="230" text-anchor="middle">${word(ang(0))}</text>${needle(433,298,54,ang(0))}<text x="433" y="386" text-anchor="middle">指針在電線下方</text>`,
+ on?`電線上半部磁場向${up[1]}，下半部磁場向${dn[1]}`:'沒有通電，沒有磁場');
+ $('#sd-t').textContent=`側面看電線（從${v?'西往東':'南往北'}看，左邊是${L}、右邊是${R}）`;
+ say('side',!on?'接通電路，看看電線周圍的磁場。':`電流${rev?'朝向我們流過來（⊙）':'遠離我們流過去（⊗）'}，磁場繞著電線${rev?'逆':'順'}時針。上下兩半的磁場方向相反${v?'，但都和指針在同一直線上，指針不會左右偏轉。':'，所以指針往相反方向偏轉。'}黃色是目前的擺法。`)},
+make(){const c=S.m,on=+c.on,n=on?clips(c.core,90,1):0;put('make',rig(c.core,90,1,on,n),'電磁鐵吸起 '+n+' 個迴紋針');
+ $('#ct-make').innerHTML=`<button data-tog="m.on" class="${on?'':'go'}">${on?'斷開電路':'接通電路'}</button>`+['iron','air','wd'].map(k=>btn('m.core',k,k==='air'?'不放東西':'放'+COR[k][0],c.core)).join('');
+ say('make',!on?'沒有通電，吸不起迴紋針。':n?`吸起 ${n} 個迴紋針。鐵棒被磁化，和線圈一起產生較強的磁力。`:'線圈有微弱磁性，但吸不起迴紋針。')},
+pole(){const c=S.p,on=+c.on,rev=+c.rev,L=rev?'S':'N',R=rev?'N':'S',col=on?'#d42e24':'#8e897d',pc=p=>!on?'#8d969b':p==='N'?'#d42e24':'#1f4ea3';
+ /* front strands carry current up when the left end is N */
+ const la=on?(rev?90:-90):0,ra=on?(rev?90:-90):0,up=!rev;
+ put('pole',`<path d="M180 159V55H207M313 55H340V159" fill="none" stroke="${col}" stroke-width="4"/>${battery(212,36,!rev)}<rect x="130" y="166" width="130" height="28" fill="${pc(L)}" stroke="#161616" stroke-width="3"/><rect x="260" y="166" width="130" height="28" fill="${pc(R)}" stroke="#161616" stroke-width="3"/>${coil(180,340,180,12)}${on?`<text x="143" y="187" class="w">${L}</text><text x="364" y="187" class="w">${R}</text><text x="260" y="238" text-anchor="middle">線圈正面的電流 ${up?'↑':'↓'}</text>`:''}${needle(65,180,48,la)}${needle(455,180,48,ra)}`,'電磁鐵兩端的指北針');
+ $('#ct-pole').innerHTML=`<button data-tog="p.on" class="${on?'':'go'}">${on?'斷開電路':'接通電路'}</button><button data-tog="p.rev">電池反接</button>`;
+ say('pole',on?`左端是 ${L} 極，右端是 ${R} 極。指針紅色是 N 極，會被 S 極吸引。`:'沒有通電，兩個指北針都指向北方。')},
+force(){const c=S.f,last=S.log[S.log.length-1],cur=last&&last.m===c.m&&last.t==c.t&&last.b==c.b,n=cur?last.n:0;put('force',rig(c.m,+c.t,+c.b,cur,n),cur?'吸起 '+n+' 個迴紋針':'還沒通電');
+ $('#ct-force').innerHTML=['iron','cu','al','pl','wd'].map(k=>btn('f.m',k,COR[k][0],c.m)).join('')+`</div>`;
+ $('#ct-force').innerHTML+=[10,30,60,90].map(k=>btn('f.t',k,k+' 圈',c.t)).join('')+[1,2,3].map(k=>btn('f.b',k,k+' 顆電池',c.b)).join('')+'<button class="go" id="test">測一次</button>';
+ $('#test').onclick=()=>{S.log.push({...c,n:clips(c.m,+c.t,+c.b)});if(S.log.length>6)S.log.shift();save();D.force()};
+ $('#log').innerHTML=S.log.length?`<table><thead><tr><th>棒子</th><th>圈數</th><th>電池</th><th>吸起</th></tr></thead><tbody>${S.log.map(r=>`<tr><td>${COR[r.m][0]}</td><td>${+r.t} 圈</td><td>${+r.b} 顆串聯</td><td><b>${+r.n} 個</b></td></tr>`).join('')}</tbody></table><button id="clr" style="margin-top:10px">清除紀錄</button>`:'';
+ if($('#clr'))$('#clr').onclick=()=>{S.log=[];save();D.force()};
+ let t='選好條件，按「測一次」。';if(S.log.length===1)t='再改變一個條件，測第二次來比較。';
+ if(S.log.length>1){const [a,b]=S.log.slice(-2),d=[['m','棒子材質'],['t','線圈圈數'],['b','電池串聯數']].filter(k=>String(a[k[0]])!==String(b[k[0]])).map(k=>k[1]);
+ t=!d.length?'最近兩筆條件相同，這是重複測量。':d.length===1?`公平的比較。操縱變因是「${d[0]}」，結果從 ${+a.n} 個變成 ${+b.n} 個。`:`不公平的比較。同時改變了「${d.join('」和「')}」，不知道是哪一個影響結果。`}
+ say('force',t)},
+wave(){const i=S.w,f=[1.5,3,5,8,12,18][i];let d='M0 100';for(let x=0;x<=520;x+=2)d+=`L${x} ${(100-58*Math.sin(x/520*f*2*Math.PI)).toFixed(1)}`;
+ put('wave',`<rect width="520" height="200" fill="${WC[i]}"/><path d="${d}" fill="none" stroke="#161616" stroke-width="5"/><text x="16" y="28">${WV[i][0]}</text><text x="504" y="190" text-anchor="end">越往右，波長越短</text>`,WV[i][0]+'的波形示意');
+ say('wave',WV[i][0]+'：'+WV[i][1]);$$('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===i))}
+};
+function paint(){
+ $$('section[data-st]').forEach(s=>s.classList.toggle('on',s.dataset.st===S.at));
+ $$('#map a').forEach(a=>{const id=a.hash.slice(1);a.classList.toggle('done',S.seen.includes(id)&&id!==S.at);id===S.at?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current')});
+ const hm=S.at==='home';document.body.classList.toggle('home',hm);$('#tomap').hidden=hm;$('#all').hidden=hm;
+ $$('.cards a').forEach(a=>a.classList.toggle('done',S.seen.includes(a.hash.slice(1))));
+ $('#prog').textContent=S.seen.length?`走過 ${S.seen.length} / ${ST.length} 站（黑底白字的編號）`:'';
+ $('#cont').dataset.go=S.last||'compass';$('#cont').textContent=S.last?`繼續第 ${sno(S.last)+1} 站：${ST[sno(S.last)][2]}`:'從第 1 站開始';
+ $('#all').disabled=S.at==='end';
+ Object.keys(PRE).forEach(id=>{const P=PRE[id],v=S.pr[id],n=ST.find(s=>s[0]===id)[5].length,dn=S.open.filter(x=>x.startsWith(id+'-')).length===n;$('#lab-'+id).hidden=v==null;$$(`[data-p="${id}"]`).forEach(b=>{const o=+b.dataset.j===v;b.classList.toggle('pick',o);b.setAttribute('aria-pressed',o)});
+  $('#pr-'+id).textContent=v==null?'選好之後，實驗台就會出現。':v<0?'':!dn?'記下來了。做完實驗、點開所有重點，再回來對答案。':v===P[2]?`結果是「${P[1][P[2]]}」，和預測一樣。`:`結果是「${P[1][P[2]]}」，和預測不同，想想看為什麼。`});
+ $$('[data-hs]').forEach(b=>{const p=S.hs.indexOf(+b.dataset.hs);b.classList.toggle('right',p>=0);$('i',b).textContent=p<0?'':p+1;$('small',b).textContent=p<0?'':'（'+HS[p][1]+'）'});
+ $('#say-hs').textContent=S.hs.length===HS.length?'順序正確。後面的發現，都從前面的發現延伸出來。':S.hs.length?`已排好 ${S.hs.length} 個，接下來是誰？`:'最早的發現是哪一個？';
+ let mo=0;MP.forEach((m,n)=>{const v=S.mp[n]||'',o=v===m[3],e=$(`[data-mp="${n}"]`);if(o)mo++;e.value=v;e.classList.toggle('right',o);e.classList.toggle('wrong',!!v&&!o);$('#mp-'+n).textContent=!v?'':o?'答對了。':'再想想。'});
+ $('#say-mp').textContent=mo===MP.length?'概念圖完成了。':`完成 ${mo} / ${MP.length} 格`;
+ $$('[data-key]').forEach(b=>{const o=S.open.includes(b.dataset.key);b.classList.toggle('on',o);b.setAttribute('aria-expanded',o)});
+ $$('[data-so]').forEach(b=>{const {so,i,j}=b.dataset,ch=S.so[so+i],a=SORT[so][2][i][1];b.classList.toggle('right',ch!=null&&+j===a);b.classList.toggle('wrong',ch==j&&+j!==a);if(ch!=null)$(`#so-${so}-${i}`).textContent=(ch===a?'答對了。':'再想想。')+SORT[so][2][i][2];else $(`#so-${so}-${i}`).textContent=''});
+ let ok=0,dn=0;QZ.forEach((q,n)=>{const ch=S.q[n];if(ch!=null){dn++;if(ch===q[2])ok++}$('#q-'+n).textContent=ch==null?'':(ch===q[2]?'答對了。':'答案是「'+q[1][q[2]]+'」。')+q[3];$$(`[data-q="${n}"]`).forEach(b=>{const j=+b.dataset.j;b.classList.toggle('right',ch!=null&&j===q[2]);b.classList.toggle('wrong',ch===j&&j!==q[2])})});
+ $('#score').textContent=dn?`答對 ${ok} / ${QZ.length} 題`:'';
+ $$('[data-ch]').forEach(b=>{const p=S.ch.indexOf(+b.dataset.ch);b.classList.toggle('right',p>=0);$('i',b).textContent=p<0?'':p+1});
+ $('#say-ch').textContent=S.ch.length===CH.length?'全部接對了，這就是整個單元的脈絡。':S.ch.length?`已接上 ${S.ch.length} 個，下一個是什麼？`:'第一個概念是哪一個？';
+}
+const go=id=>{if(id!=='home'){if(sno(id)<0)id='home';else{S.last=id;if(!S.seen.includes(id))S.seen.push(id)}}S.at=id;save();paint()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ const upd=(p,v)=>{const [k,f]=p.split('.');S[k][f]=v;const id={c:'compass',i:'current',m:'make',p:'pole',f:'force',k:'coil',h:'story'}[k];D[id]();if(k==='i')D.side();$(`#ct-${id} [data-${d.tog?'tog':'set'}="${p}"]${d.tog?'':`[data-v="${v}"]`}`)?.focus({preventScroll:true})};
+ if(d.go){location.hash=d.go;$('#main').scrollIntoView()}
+ else if(d.tog){const [k,f]=d.tog.split('.');upd(d.tog,+!+S[k][f])}
+ else if(d.set)upd(d.set,isNaN(d.v)?d.v:+d.v);
+ else if(d.key)S.open=S.open.includes(d.key)?S.open.filter(x=>x!==d.key):[...S.open,d.key];
+ else if(d.so)S.so[d.so+d.i]=+d.j;else if(d.q)S.q[d.q]=+d.j;
+ else if(d.p)S.pr[d.p]=+d.j;
+ else if(d.rk){S.rk=d.rk;D.record()}
+ else if(d.mv){S.g.k=(+S.g.k+1)%6;D.use();$('[data-mv]').focus({preventScroll:true})}
+ else if(d.hs){const k=+d.hs;if(S.hs.includes(k))return;if(k===S.hs.length)S.hs.push(k);else{b.classList.add('wrong');$('#say-hs').textContent='還沒輪到這一個。想想看，要先知道什麼，才能有這個發現？';setTimeout(()=>b.classList.remove('wrong'),700);return}}
+ else if(d.w){S.w=+d.w;D.wave()}
+ else if(d.ch){const k=+d.ch;if(S.ch.includes(k))return;if(k===S.ch.length)S.ch.push(k);else{b.classList.add('wrong');$('#say-ch').textContent='還沒輪到這一個，想想上課先學了什麼。';setTimeout(()=>b.classList.remove('wrong'),700);return}}
+ else if(b.id==='all')S.open=[...new Set([...S.open,...$$(`[data-st="${S.at}"] [data-key]`).map(x=>x.dataset.key)])];
+ else if(b.id==='reset'){if(b.dataset.sure){S=fresh();delete b.dataset.sure;b.textContent='全部重設';b.classList.remove('go');Object.values(D).forEach(f=>f());location.hash='home';go('home')}else{b.dataset.sure=1;b.textContent='再按一次，清除全部作答';b.classList.add('go');setTimeout(()=>{delete b.dataset.sure;b.textContent='全部重設';b.classList.remove('go')},4000)}return}
+ else return;
+ save();paint()});
+document.addEventListener('change',e=>{const n=e.target.dataset.mp;if(n==null)return;S.mp[n]=e.target.value;save();paint()});
+addEventListener('hashchange',()=>{const was=S.at;go(location.hash.slice(1));if(S.at==='home')scrollTo({top:0,behavior:'instant'});else if(was==='home')$('#main').scrollIntoView({behavior:'instant'})});
+const start=d=>{if(d&&d.c&&d.rec)S={...fresh(),...d};Object.values(D).forEach(f=>f());go(location.hash.slice(1)||'home')};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>

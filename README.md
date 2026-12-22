@@ -11,7 +11,8 @@ popular-science-party 的互動式教學網頁，給上課教學與學生自學�
 learn/
 ├─ elementary/          國小
 │  ├─ physics/          物理
-│  │  └─ electromagnet-lab.html  電磁鐵：如何增加電磁鐵的磁力
+│  │  ├─ electromagnet-lab.html  電磁鐵：如何增加電磁鐵的磁力
+│  │  └─ electromagnetic-world.html  奇妙的電磁世界：六年級單元課程流程
 │  ├─ chemistry/        化學
 │  │  └─ combustion-lab.html   燃燒與氧氣：防災實驗手冊
 │  ├─ biology/          生物
@@ -31,4 +32,5 @@ learn/
 |---|---|---|---|
 | 國小 | 化學 | 燃燒與氧氣：防災實驗手冊 | https://popular-science-party.github.io/learn/elementary/chemistry/combustion-lab.html |
 | 國小 | 物理 | 電磁鐵：如何增加電磁鐵的磁力 | https://popular-science-party.github.io/learn/elementary/physics/electromagnet-lab.html |
+| 國小 | 物理 | 奇妙的電磁世界：六年級單元課程流程（14 站） | https://popular-science-party.github.io/learn/elementary/physics/electromagnetic-world.html |
 | 國中 | 生物 | 國中生物科學圖鑑（Ch 1–5 全冊 18 單元） | https://popular-science-party.github.io/learn/junior/biology/bio-atlas-ch1-5.html |

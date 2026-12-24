@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快火與慢鏽｜燃燒與生鏽互動課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#dde5e8;--paper:#f8fafa;--ink:#172a33;--mid:#4a5f69;--line:#aebdc3;--night:#132730;
+--fire:#f0701a;--fireT:#a83c05;--rust:#8c3f1d;--oxy:#1769a3;--oxyL:#6fc0f0;--ok:#1b6b46;--no:#a8213a;--accent:var(--fireT)}
+*{box-sizing:border-box}
+html{font-size:clamp(16px,.35vw + 14.5px,20px)}
+@media(min-width:1700px){html{font-size:24px}}
+body{margin:0;background:var(--steel);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--oxy);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3rem,8.5vw,6.8rem);font-weight:900;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.25;letter-spacing:-.01em}
+h3{font-size:1.3rem;font-weight:900;line-height:1.4;margin-bottom:.5rem}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+@media(min-width:1700px){.wrap{width:min(1560px,100% - 4rem)}}
+
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:1rem;padding:.45rem 0}
+.home{background:none;border:0;color:#fff;font-weight:900;white-space:nowrap;padding:.3rem 0}
+.tabs{display:flex;gap:.2rem;overflow-x:auto;flex:1;scrollbar-width:none}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;color:#cfdbe0;white-space:nowrap;padding:.35rem .65rem}
+.tabs button[aria-current=page]{color:#fff;font-weight:700;border-color:var(--c)}
+.tools{display:flex;gap:.4rem}
+.tools button{background:none;border:1px solid #71868f;color:#fff;border-radius:4px;padding:.2rem .6rem;font-size:.85rem;white-space:nowrap}
+@media(max-width:1500px){.top .wrap{flex-wrap:wrap;gap:.2rem .8rem}.tabs{order:3;flex-basis:100%}.tools{margin-left:auto}}
+
+main{padding:2.2rem 0 4rem}
+section.st>*+*{margin-top:2.2rem}
+.lead{max-width:38em;margin-top:.7rem;font-size:1.08rem}
+.rustt{--accent:var(--rust)}
+.step{border-top:3px solid var(--accent);padding-top:1rem}
+
+.flow{display:grid}
+.stg{display:grid;grid-template-columns:1.05fr 1fr;gap:0 1.6rem;align-items:center;background:var(--paper);border-radius:6px;overflow:hidden}
+.say{background:#24483f;color:#f3f7f1;align-self:stretch;padding:1.2rem 1.4rem;display:flex;flex-direction:column;justify-content:center;gap:.4rem}
+.say p{font-size:1.35rem;font-weight:900;line-height:1.75}
+.say small{color:#c4d6ca;font-size:.86rem}
+.say .blank{min-width:5.5em;font-weight:900}
+.how{list-style:none;margin:0;padding:.5rem 1.2rem .5rem 0}
+.how li+li{border-top:1px solid var(--line)}
+.how a,.how button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:52px;padding:.45rem .3rem;background:none;border:0;color:var(--ink);text-align:left;text-decoration:none}
+.how a:hover,.how button:hover{background:#e3ebee}
+.how b{font-weight:700;display:block;line-height:1.5}
+.how i{font-style:normal;color:var(--mid);font-size:.92rem;display:block;line-height:1.5}
+.how em{font-style:normal;font-size:.88rem;font-weight:700;white-space:nowrap;color:#0f5484}
+.how button em{color:var(--fireT)}
+.then{display:flex;flex-direction:column;align-items:center;font-weight:700;line-height:1.3;padding:.3rem 0 .5rem}
+.then::before{content:"";width:4px;height:1.3rem;background:var(--ink)}
+.then::after{content:"";order:0;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0;margin-top:.15rem}
+main:focus{outline:0}
+@media(max-width:820px){.stg{grid-template-columns:1fr}.how{padding:.4rem 1rem}}
+#safe{max-width:min(34rem,90vw);border:3px solid var(--ink);border-radius:6px;padding:1.4rem;color:var(--ink);background:var(--paper)}#safe ul{padding-left:1.2rem}
+.inf:not([hidden])+.wait{display:none}.know{display:inline-block;background:#24483f;color:#f3f7f1;font-weight:700;padding:.35rem .9rem;border-radius:4px;margin-bottom:.9rem}
+.hb{list-style:none;margin:1.2rem 0 0;padding:.2rem 1rem;background:#cfe1ec;border-radius:6px}
+.hb.how a:hover{background:#bfd8e7}
+.ev{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
+.ev li::before{content:"☐ "}.ev li.on{color:#8fe0b4;font-weight:700}.ev li.on::before{content:"☑ "}
+.more{border-top:3px solid var(--accent);padding-top:.8rem}
+.more summary{font-size:1.3rem;font-weight:900;cursor:pointer;min-height:44px}
+.more[open] summary{margin-bottom:.5rem}
+.more>*+*{margin-top:.8rem}
+.gate>*+*{margin-top:2.2rem}
+.next{flex-wrap:wrap}
+.ask2{text-align:center}.ask2 strong{display:block;font-size:1.35rem;font-weight:900}
+.st [id],.step{scroll-margin-top:7rem}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero .f{color:var(--fireT)}.hero .r{color:var(--rust)}
+.scene{background:var(--night);color:#fff;border-radius:6px;padding:1.1rem}
+.scene svg{display:block;width:100%;height:auto}
+.scene p{min-height:3.6em}
+.map{list-style:none;margin:0;padding:0;display:grid;border-top:3px solid var(--ink)}
+.map button{width:100%;display:grid;grid-template-columns:11rem 1fr;gap:1rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.85rem .3rem}
+.map button:hover{background:var(--paper)}
+.map b{font-weight:900;border-left:6px solid var(--c);padding-left:.7rem}
+@media(max-width:600px){.map button{grid-template-columns:1fr;gap:0}}
+
+.opts{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0}
+.btn,.opts button,.seg button{background:var(--paper);border:2px solid var(--ink);border-radius:5px;padding:.4rem .95rem;min-height:44px}
+.btn:hover,.opts button:hover{background:#fff}
+.btn.main{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opts [aria-pressed=true],.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.3rem}
+.seg button{border-width:1px;padding:.25rem .7rem}
+.note{color:var(--mid);font-size:.93rem}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--no);font-weight:700}
+.locked{border:2px dashed var(--mid);border-radius:6px;padding:1.5rem;text-align:center;color:var(--mid)}
+
+.stage{background:var(--night);color:#fff;border-radius:6px;padding:1rem;display:grid;gap:1rem}
+.stage .seg button{background:transparent;border-color:#8ba0a9}
+.stage .seg [aria-pressed=true]{background:#fff;color:var(--ink)}
+.stage .btn{color:var(--ink)}
+.stage svg{display:block;width:100%;max-height:360px}
+.stage .note{color:#c3d2d8}
+.stage .good{color:#8fe0b4}.stage .bad{color:#ffb3a6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:640px){.two.stack{grid-template-columns:1fr}}
+.lab{font-weight:700;display:block;margin-bottom:.3rem}
+.read{font-size:1.15rem;font-weight:700;min-height:1.8em}
+input[type=range]{width:100%;accent-color:var(--fire);height:32px}
+
+.board{background:#24483f;color:#f3f7f1;padding:1.2rem 1.4rem;border-radius:4px;border-bottom:10px solid #a88154}
+.board p+p{margin-top:.55rem}
+.blank{background:#f3f7f1;color:#24483f;border:0;border-radius:3px;padding:0 .7rem;min-width:4.5em;font-weight:700}
+.blank.open{background:none;color:#ffd978;border-bottom:2px solid #ffd978;border-radius:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:.45rem .7rem;text-align:left}
+th{background:#c6d3d8}
+
+.sort{display:grid}
+.row{border-bottom:1px solid var(--line);padding:.8rem 0;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:center}
+.row .why{grid-column:1/-1;margin:0}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.row .seg [aria-pressed=true].y{background:var(--ok);border-color:var(--ok)}
+.row .seg [aria-pressed=true].n{background:var(--no);border-color:var(--no)}
+
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+@media(max-width:600px){.dots{grid-template-columns:repeat(10,1fr)}}
+.dots i{aspect-ratio:1;border-radius:50%;background:#8ea1aa;transition:opacity .2s}
+.dots .o{background:var(--oxyL)}.dots .x{background:#ffd978}
+.dots[data-on=n] i:not(.n),.dots[data-on=o] i:not(.o),.dots[data-on=x] i:not(.x){opacity:.18}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media(max-width:600px){.three{gap:.4rem}}
+.three .cell{text-align:center}
+.three .btn{padding:.4rem .3rem;width:100%;max-width:9rem}.three select{width:100%;max-width:11rem;background:#fff;color:var(--ink);min-height:44px}
+
+.venn{display:grid;grid-template-columns:1fr 1fr 1fr}
+.venn button{min-height:15rem;border:3px solid;background:none;padding:1.6rem .8rem;justify-content:flex-start;display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.venn .a{border-color:var(--fireT);border-radius:4rem 0 0 4rem;border-right:0;background:#f8dcc6}
+.venn .m{border-color:var(--oxy);background:#cfe5f4}
+.venn .b{border-color:var(--rust);border-radius:0 4rem 4rem 0;border-left:0;background:#e6cfc3}
+.venn strong{font-weight:900}.venn span{font-size:.92rem;line-height:1.4}
+.chip{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:.4rem 1rem;border-radius:4px}
+.next{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.q{border-top:1px solid var(--line);padding-top:1rem}
+.q+.q{margin-top:1.4rem}
+.q .opts{flex-direction:column}.q .opts button{text-align:left}
+.q button.y{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.q button.n{background:var(--no);border-color:var(--no);color:#fff;opacity:1}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .7s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.92,1.07)}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}}
+footer{padding:1.2rem 0 2.5rem;color:var(--mid);font-size:.88rem}
+/* ---------- 觸控大電視：一個畫面一個步驟 ---------- */
+html{font-size:clamp(14.5px,min(1.25vw,2.3vh),26px)}
+body{line-height:1.6}
+.wrap{width:min(100% - 2.4rem,96rem)}
+.top .wrap{padding:.2rem 0}
+.tabs button{padding:.55rem .5rem;font-size:.95rem}
+.tools button{min-height:2.6rem}
+main{padding:.7rem 0 0}
+section.st>*+*,.gate>*+*{margin-top:0}
+section.st{display:flex;flex-direction:column;gap:.7rem}
+.hd2{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.2rem}
+.hd2 h2,.hd2 .know{margin:0}
+h2{font-size:1.9rem}
+.know{padding:.2rem .8rem;order:2;margin-left:auto}
+.pane{min-height:0}.pane:not(.on){display:none}
+.pane>*+*{margin-top:.9rem}
+.pane .lead{font-size:1.2rem;max-width:none;margin-top:0}
+.step,.more{border-top:0;padding-top:0}
+.pred>p,.inf>p{font-size:1.2rem}
+.pred .opts button,.inf .opts button,.q .opts button{min-height:3.4rem;padding:.4rem 1.3rem;font-size:1.15rem}
+.q{border:0;padding:0}.q+.q{margin-top:0}
+.btn,.opts button{min-height:3.1rem}
+.seg button{min-height:2.9rem}
+input[type=range]{height:2.6rem}
+.stage{padding:.8rem 1rem;gap:.6rem}
+.stage .opts{margin:.2rem 0}
+.split{grid-template-columns:1.35fr 1fr;gap:1.4rem}
+.fig,.ctl{display:flex;flex-direction:column;gap:.5rem;min-width:0;min-height:0}
+.ctl{justify-content:center;gap:.7rem}
+.ctl .two{gap:.7rem}.ctl .two.one{grid-template-columns:1fr}
+.fig svg{flex:1 1 0;min-height:9rem;max-height:none}
+.fig .lab{margin:0}
+.pic svg{max-height:26vh}
+.bd .board{font-size:1.35rem;line-height:2}
+.row{padding:.35rem 0;gap:.1rem 1rem}
+.venn button{min-height:16rem}
+.ask2{text-align:left;background:var(--paper);border-radius:6px;padding:.7rem 1.2rem}
+.bar{position:sticky;bottom:0;z-index:4;background:var(--steel);display:flex;gap:.8rem;align-items:center;padding:.5rem 0 .6rem;margin-top:auto!important}
+.steps{display:flex;gap:.4rem;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.steps button{min-height:3.1rem;min-width:3.4rem;padding:.3rem .95rem;border:2px solid var(--line);background:var(--paper);border-radius:5px;white-space:nowrap}
+.steps [aria-current]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.steps .new{border-color:var(--ok);color:var(--ok);font-weight:700}
+.bar>.btn{white-space:nowrap}
+.hero{gap:2.4rem}.hero h1{font-size:5.6rem}
+.scene svg{height:36vh}.scene p{min-height:3.4em}
+footer{display:none}
+/* 總圖 */
+.flow{grid-template-columns:1fr 1fr;gap:0 1.6rem;align-items:start}
+.col{display:flex;flex-direction:column}
+.flow>.then,.flow>.stg{grid-column:1/-1}
+.stg{display:block}
+.say{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem;padding:.3rem .9rem}
+.say p{font-size:1.2rem;line-height:1.9}.say small{font-size:.8rem}
+.say .blank{min-width:4.5em}
+.how{display:grid;grid-template-columns:1fr 1fr;padding:.15rem .4rem;gap:0 .4rem}
+.how li+li{border:0}
+.how button{min-height:2.75rem;padding:.1rem .5rem;gap:.4rem;border-radius:5px;background:none}
+.how b{font-size:1rem;display:inline}.how i{display:inline;font-size:.88rem;margin-left:.4rem}
+.how .ok{color:var(--ok);font-weight:900}
+.then{padding:.05rem 0 .2rem;font-size:.92rem}.then::before{height:.35rem}
+@media(min-width:760px) and (min-height:480px){
+ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ main{flex:1;min-height:0;display:flex}
+ section.st{flex:1;min-width:0}
+ .pane.on{flex:1;overflow:auto;overscroll-behavior:contain}
+ .xp.on{display:flex;flex-direction:column}
+ .xp .gate:not([hidden]){flex:1;min-height:0;display:flex}
+ .xp .gate>.stage{flex:1;min-width:0}
+ .xp .split{grid-template-rows:minmax(0,1fr)}
+ .xp .ctl{overflow:auto;justify-content:safe center}
+ .hero.on{align-content:center}
+}
+@media(min-width:1150px){.top .wrap{flex-wrap:nowrap!important}.tabs{order:0!important;flex:1 1 0!important}}
+input[type=range]{margin:0;display:block}
+.dots{grid-template-columns:repeat(25,1fr);max-width:46rem;width:100%;margin-inline:auto}
+#mb .pic svg{max-height:19vh}#mb p{line-height:1.35}#mb .t{margin:.2rem 0}
+.say{padding:.1rem .9rem}.say p{line-height:1.75}.how{padding:0 .4rem}.how button{min-height:2.4rem;line-height:1.3}.then{line-height:1.3}.col+.col{align-self:start}
+@media(min-width:760px){#cl{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}#cl .row{align-content:start}}
+@media(min-width:760px) and (max-width:1300px){.say p{line-height:1.6;font-size:1.1rem}.how i{font-size:.8rem}.say small{font-size:.72rem}}.how i{white-space:nowrap}
+@media(max-width:759px){html{font-size:16px}.dots{grid-template-columns:repeat(20,1fr)}.split,.flow{grid-template-columns:1fr}.how{grid-template-columns:1fr}.fig svg{min-height:0;flex:none}.hero h1{font-size:3.2rem}.know{margin-left:0;order:0}.bar{flex-wrap:wrap}.steps{order:-1;flex-basis:100%;justify-content:flex-start}.bar .btn{flex:1;padding:.3rem .4rem}.scene svg{height:auto}h2{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <button class="home" data-go="home">快火與慢鏽</button>
+  <nav class="tabs" id="tabs" aria-label="課程站點"></nav>
+  <div class="tools"><button popovertarget="safe">安全提醒</button><button id="revealAll">揭曉板書</button><button id="resetAll">重設本站</button></div>
+</div></header>
+<div popover id="safe"><h3>安全提醒</h3><ul><li>用火時一定要有老師或大人在旁，桌面先清空，長頭髮要綁好。</li><li>杯子從正上方往下罩，剛燒過的杯子很燙，不要直接碰。</li><li>雙氧水和醋不要碰到眼睛；沾到皮膚就用清水沖洗。</li><li>鋼絲絨容易刺手，要戴手套拿，並遠離火源和電池。</li><li>發生火災先離開，再撥打 119。</li><li>模擬中的時間、鏽量和氣體量是方便比較的示意數值。</li></ul><button class="btn" popovertarget="safe" popovertargetaction="hide">知道了</button></div>
+<main class="wrap" id="main" tabindex="-1"></main>
+<footer class="wrap">模擬中的時間、鏽量是為了方便比較而設計的示意數值。真正用火與使用藥品時，一定要有老師或大人在旁。</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const main=$('#main');let timers=[];
+const every=(f,ms)=>{const t=setInterval(f,ms);timers.push(t);return t};
+
+/* ---------- 共用圖形 ---------- */
+const flame=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="flame"><path d="M0 0C-17-7-15-27-4-37-3-46 1-52 5-58 5-44 18-32 15-15 13-5 7 0 0 0Z" fill="#f0701a"/><path d="M0-2C-8-6-7-17 1-29 8-18 9-7 0-2Z" fill="#ffd978"/></g></g>`;
+const smoke=(x,y)=>`<path d="M${x} ${y}q-9-12 0-24t0-24" fill="none" stroke="#b9c7cd" stroke-width="3" stroke-linecap="round"/>`;
+const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')';
+const wool=(cx,cy,r,t)=>{let s='';for(let i=0;i<26;i++){const a=i*2.4,k=r*(.35+.6*((i*7)%10)/10),spot=((i*13)%26)/26;
+  const c=mix([150,165,173],[186,84,34],Math.min(1,Math.max(0,t*1.7-spot*.7)));
+  s+=`<ellipse cx="${cx+Math.cos(a)*r*.22}" cy="${cy+Math.sin(a)*r*.18}" rx="${k}" ry="${k*.62}" transform="rotate(${i*31} ${cx} ${cy})" fill="none" stroke="${c}" stroke-width="2.4"/>`}return s};
+
+/* ---------- 共用元件 ---------- */
+const predict=(q,opts,ans,why)=>`<div class="step pred" data-ans="${ans}" data-why="${why}"><h3>先預測</h3><p>${q}</p><div class="opts">${opts.map((o,i)=>`<button aria-pressed="false" data-i="${i}">${o}</button>`).join('')}</div><p class="msg note" aria-live="polite">先到「預測」選一個答案，實驗就會打開。</p></div><div class="locked">選好預測後，實驗會在這裡出現</div>`;
+/* 推導段落：開頭、證據、推論、板書、頁尾 */
+const head=(k,obs)=>{const s=S[k].r??S[k].st;return `<div class="hd2">${s?`<p class="know">已經推導出：△ ${MAP[s-1].s}</p>`:''}<h2>${S[k].q}</h2><p class="lead">${obs}</p></div>`};
+const evid=a=>`<div><span class="lab">要蒐集的證據</span><ul class="ev">${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+const mark=i=>{const l=$$('.ev li');l[i].classList.add('on');return l.every(x=>x.classList.contains('on'))};
+const infer=(q,opts,ans,hint,ok)=>`<div class="step inf" data-ans="${ans}" data-hint="${hint}" data-ok="${ok}" hidden><h3>從證據推論</h3><p>${q}</p><div class="opts">${opts.map((o,i)=>`<button aria-pressed="false" data-i="${i}">${o}</button>`).join('')}</div><p class="out" aria-live="polite"></p></div>`;
+const found=()=>{if($('.inf').hidden){$('.inf').hidden=false;hint('推論')}};
+const more=(t,h)=>`<details class="more"><summary>${t}</summary>${h}</details>`;
+const line=(k,ls=[])=>board([`△ ${MAP[S[k].st].s}`,...ls.map(x=>'→ '+x)]);
+const bl=a=>`<button class="blank" data-a="${a}" aria-label="點開答案">？</button>`;
+const board=ls=>`<div class="board"><h3>板書重點紀錄</h3>${ls.map(l=>`<p>${l}</p>`).join('')}</div>`;
+const seg=(id,label,opts,on=0)=>`<div><span class="lab">${label}</span><div class="seg" id="${id}" role="group" aria-label="${label}">${opts.map((o,i)=>`<button data-v="${i}" aria-pressed="${i===on}">${o}</button>`).join('')}</div></div>`;
+const val=id=>+$(`#${id} [aria-pressed=true]`).dataset.v;
+const onSeg=(id,f)=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$$('button',$('#'+id)).forEach(x=>x.setAttribute('aria-pressed',x===b));f()});
+function sorter(el,bins,items){
+  el.className='sort';
+  el.innerHTML=items.map((it,i)=>`<div class="row" data-i="${i}"><span>${it.t}</span><div class="seg" role="group">${bins.map((b,j)=>`<button data-j="${j}" aria-pressed="false">${b}</button>`).join('')}</div><p class="why note" aria-live="polite" hidden></p></div>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const row=b.closest('.row'),it=items[row.dataset.i],ok=[].concat(it.a).includes(+b.dataset.j);
+    $$('button',row).forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('y','n')});b.classList.add(ok?'y':'n');
+    const w=$('.why',row);w.hidden=false;w.innerHTML=ok?`<span class="good">正確。</span>${it.w}`:`<span class="bad">再想想。</span>${it.h||'想一想它改變了哪一個條件。'}`});
+}
+/* 把每一站拆成一個畫面一個步驟 */
+const EX={air:['公平比較'],know:['科學家的疑問'],oxy:['三個瓶子','占多少'],fire:['滅火','火災種類','油鍋起火'],save:['選方法'],both:['變重變輕']};
+let PS=[],PI=0,back=false;
+function pane(i){PI=i;PS.forEach((q,j)=>q[1].classList.toggle('on',i===j));$$('.steps button').forEach((b,j)=>{j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');if(j===i){b.classList.remove('new');b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-60}});
+ const e=$('#nx');if(e){const n=e.dataset.n;e.textContent=i<PS.length-1?'下一步':n?'下一站：'+S[n].n:'返回總圖'}const v=$('#pv');if(v)v.disabled=!i&&!v.dataset.p}
+const hint=l=>{const j=PS.findIndex(q=>q[0]===l);if(j>=0&&j!==PI)$$('.steps button')[j].classList.add('new')};
+function paginate(k,p,n){const s=main.firstElementChild,el=(c,...x)=>{const d=document.createElement('div');d.className='pane '+c;d.append(...x);return d},kids=[...s.children],ex=[...(EX[k]||[])];PS=[];
+ if(k==='home'){kids[1].remove();kids[0].classList.add('pane');PS=[['開場',kids[0]],['總圖',el('',kids[2])]]}
+ else if(k==='quiz'){kids[0].className='hd2';$('.lead',kids[0]).remove();PS=$$('.q').map((q,i)=>(q.classList.add('pane'),[i+1,q]))}
+ else{const lead=$('.lead',kids[0]);let lock;kids.slice(1).forEach(x=>{const c=x.classList;
+  if(c.contains('pred'))PS.push(['預測',el('',lead,x)]);
+  else if(c.contains('locked'))lock=x;
+  else if(c.contains('gate')){const f=$('.inf',x),tb=$('.tbl',x),w=document.createElement('p');w.className='wait locked';w.textContent='先到「實驗」蒐集完證據，再來推論';PS.push(['實驗',el('xp',lock,x)],['推論',el('',...(tb?[tb]:[]),f,w)])}
+  else if(c.contains('more')){const h=document.createElement('h3');h.textContent=$('summary',x).textContent;$('summary',x).remove();PS.push([ex.shift(),el('',h,...x.childNodes)]);x.remove()}
+  else if(c.contains('board'))PS.push(['板書',el('bd',x)]);
+  else if(c.contains('step'))PS.push(['分類',el('',lead,x)]);
+  else PS.at(-1)[1].append(x)})}
+ PS.forEach(q=>{if(!q[1].isConnected)s.append(q[1])});
+ if(n&&k!=='home'){const a=document.createElement('p');a.className='ask2';a.innerHTML=`${S[k].tag}<strong>${S[n].q}</strong>`;PS.at(-1)[1].append(a)}
+ $$('.stage',s).forEach(g=>{const v=$(':scope>svg',g);if(!v)return;const L=document.createElement('div'),R=document.createElement('div');L.className='fig';R.className='ctl';[...g.children].forEach(x=>(x===v||$('.ev',x)||x.matches('[aria-live]:not(#fair)')?L:R).append(x));$$('.two',R).forEach(x=>x.classList.toggle('one',k!=='rust'));g.append(L,R);g.classList.add('split')});
+ s.insertAdjacentHTML('beforeend',`<div class="bar">${k==='home'?'':'<button class="btn" data-go="home">返回總圖</button>'}<div class="steps" role="group" aria-label="步驟">${PS.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('')}</div><button class="btn" id="pv" data-p="${p||''}">上一步</button><button class="btn main" id="nx" data-n="${n||''}"></button></div>`);
+ $('.steps').onclick=e=>{const b=e.target.closest('button');if(b)pane(+b.dataset.i)};
+ $('#nx').onclick=()=>PI<PS.length-1?pane(PI+1):location.hash=n||'home';
+ $('#pv').onclick=()=>PI?pane(PI-1):p&&(location.hash=p);
+ pane(k==='home'&&back?1:0);back=true}
+/* ---------- 站點 ---------- */
+const S={
+home:{html:()=>`<div class="hero"><div><h1><span class="f">快火</span><br>與<span class="r">慢鏽</span></h1><p class="lead">火柴一下子就燒完，鐵船要好多年才鏽穿。這兩件事看起來完全不同，會有什麼關係嗎？</p></div>
+<div class="scene"><svg id="hs" viewBox="0 0 520 260" role="img" aria-label="四種不同快慢的變化"></svg><p id="ht" aria-live="polite"></p><label class="lab" for="hr">拖動時間，看看東西怎麼變</label><input id="hr" type="range" min="0" max="3" step="1" value="0"></div></div>
+<div><h2>課程推導地圖</h2><p class="lead">先做右邊的實驗，再回來填左邊板書的空格，一句一句往下推。</p></div>
+<div class="flow">${(()=>{const one=m=>`<section class="stg"><div class="say"><p>△ ${m.s}</p><small>${m.p}</small></div><ul class="how">${m.h.map(h=>`<li><button data-go="${h[2][0]}" data-at="${h[2][1]}"><span><b>${h[0]}</b>${h[1].length<11?`<i>${h[1]}</i>`:''}</span>${DONE.has(h[2][0])?'<span class="ok">✓</span>':''}</button></li>`).join('')}</ul></section>`,then=x=>`<div class="then">${x}</div>`;
+return [[0,3],[3,6]].map(([a,b])=>`<div class="col">${MAP.slice(a,b).map((m,i)=>one(m)+(i<2?then(m.n):'')).join('')}</div>`).join('')+then('歸納收斂')+one(MAP[6])})()}</div>`,
+init(){const d=[
+ ['幾秒鐘：火柴','一劃就亮，火焰又燙又刺眼，很快只剩下一小段黑炭。',`<path d="M250 230 262 130" stroke="#d6b27c" stroke-width="10" stroke-linecap="round"/>${flame(262,136,1.6)}`],
+ ['幾小時：蠟燭','火焰安靜地燒著，蠟燭越來越短。',`<rect x="240" y="130" width="42" height="100" rx="4" fill="#e9eef0"/><path d="M261 130v-14" stroke="#4a5f69" stroke-width="4"/>${flame(261,120,1.4)}`],
+ ['幾天：濕的鋼絲絨','沒有火焰，也沒有煙，銀灰色卻一點一點變成紅褐色。',wool(260,150,78,.75)],
+ ['好多年：海邊的鐵船','原本堅固的船身長滿紅褐色的斑塊，變得又脆又薄。',`<path d="M90 140h340l-46 70H140Z" fill="#a24d24"/><path d="M190 140V92h110v48" fill="#8f9da4"/><path d="M318 140V70h28v70" fill="#c2662f"/><g fill="#5f2a13"><circle cx="170" cy="172" r="10"/><circle cx="262" cy="188" r="14"/><circle cx="342" cy="166" r="8"/></g><path d="M40 214q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0" fill="none" stroke="#6fc0f0" stroke-width="5"/>`]];
+ const f=()=>{const x=d[$('#hr').value];$('#hs').innerHTML=x[2];$('#ht').innerHTML=`<strong>${x[0]}</strong><br>${x[1]}`;$('#hr').setAttribute('aria-valuetext',x[0])};$('#hr').oninput=f;f()}},
+
+air:{n:'蠟燭實驗',st:0,q:'把蠟燭罩起來，火焰會如何變化？',tag:'進一步追問',c:'#ff9a4d',html:()=>`${head('air','兩支一樣的蠟燭同時點燃，再罩上大小不同的杯子。仔細看，火焰有什麼變化？')}
+${predict('一支罩小杯，一支罩大杯。哪一支會先熄滅？',['小杯裡的','大杯裡的','同時熄滅','都不會熄滅'],0,'小杯裡的先熄滅，因為裡面的空氣比較少。')}
+<div class="gate" hidden><div class="stage">${evid(['小杯和大杯，比一次','有罩和不罩，比一次'])}<div class="two">${seg('ca','蠟燭甲',['不罩','小杯','大杯'],1)}${seg('cb','蠟燭乙',['不罩','小杯','大杯'],2)}</div><svg id="cs" viewBox="0 0 600 280" role="img" aria-label="兩支蠟燭的燃燒情形"></svg><p class="read" id="cr" aria-live="polite"></p><div class="opts"><button class="btn" id="cgo">點火開始</button></div></div>
+<div class="tbl"><table><caption class="lab" style="text-align:left">觀察紀錄</caption><thead><tr><th>次</th><th>蠟燭甲</th><th>蠟燭乙</th></tr></thead><tbody id="ct"><tr><td colspan="3">做完一次實驗就會自動記錄</td></tr></tbody></table></div>
+${infer('蠟燭一樣、點火時間也一樣，杯子越小卻熄得越快。差別在哪裡？',['杯子裡空氣的多少','蠟燭的長短','杯子的重量'],0,'看看紀錄表：兩支蠟燭之間，真正不同的是什麼？','所以，燃燒需要什麼？試著填進「板書」。')}</div>
+${more('怎樣比較才公平？','<p>想知道「杯子大小會不會影響蠟燭燒多久」，下面各是哪一種變因？</p><div id="v1"></div>')}
+${line('air',[`故意改變的條件是（${bl('操縱變因')}），保持相同的是（${bl('控制變因')}），要觀察的結果是（${bl('應變變因')}）`])}`,
+init(){const names=['不罩','小杯','大杯'],lim=[Infinity,8,30];let t=0,run=null,n=0;
+ const draw=(on)=>{$('#cs').innerHTML=[['ca',160],['cb',440]].map(([id,x],i)=>{const j=val(id),alive=on&&t<lim[j],left=Math.max(.35,1-t/lim[j]),w=[0,56,92][j],h=[0,140,205][j];
+  return `<path d="M${x-120} 252h240" stroke="#8ba0a9" stroke-width="4"/><rect x="${x-14}" y="170" width="28" height="80" rx="3" fill="#e9eef0"/><path d="M${x} 170v-10" stroke="#8ba0a9" stroke-width="3"/>${alive?flame(x,164,.95*left):on?smoke(x,154):''}${j?`<path d="M${x-w} 250V${270-h}q0-20 20-20h${2*w-40}q20 0 20 20V250" fill="#6fc0f0" fill-opacity=".18" stroke="#d7edf9" stroke-width="3"/>`:''}<text x="${x}" y="276" fill="#fff" font-size="18" text-anchor="middle">${i?'乙':'甲'}：${names[j]}</text>`}).join('')};
+ const idle=()=>{clearInterval(run);t=0;draw(false);$('#cgo').disabled=false;$('#cr').textContent=val('ca')===val('cb')?'兩支條件一樣，會比不出差別。換一個試試看。':'條件設定好了，可以點火。'};
+ onSeg('ca',idle);onSeg('cb',idle);
+ $('#cgo').onclick=()=>{clearInterval(run);t=0;$$('#ca button,#cb button').forEach(b=>b.disabled=true);$('#cgo').disabled=true;
+  run=every(()=>{t+=.5;draw(true);$('#cr').textContent=`經過 ${Math.floor(t)} 秒`;if(t>=36){clearInterval(run);$$('#ca button,#cb button').forEach(b=>b.disabled=false);$('#cgo').disabled=false;
+   const v=[val('ca'),val('cb')],r=v.map(j=>`${names[j]}：${j?`約 ${lim[j]} 秒熄滅`:'36 秒後仍在燃燒'}`);if(!n)$('#ct').innerHTML='';n++;$('#ct').insertAdjacentHTML('beforeend',`<tr><td>${n}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`);
+   let all=false;if(v.includes(1)&&v.includes(2))all=mark(0);if(v.includes(0)&&(v[0]||v[1]))all=mark(1);if(all)found();
+   $('#cr').textContent=all?'證據蒐集完成，按「推論」看看。':'已記到下面的表格。換一種條件，再比一次。'}},100)};
+ idle();
+ sorter($('#v1'),['操縱','控制','應變'],[{t:'杯子的大小',a:0,w:'這是我們故意改變的條件。',h:'它是我們故意改變的，還是保持一樣的？'},{t:'蠟燭的粗細和長短',a:1,w:'兩支要一樣，比較才公平。',h:'如果兩支蠟燭不一樣，還能公平比較嗎？'},{t:'蠟燭燒了幾秒才熄滅',a:2,w:'這是我們要測量的結果。',h:'這是實驗前決定的，還是實驗後才知道的？'},{t:'罩上杯子的時間點',a:1,w:'同時罩上，才不會多出另一個變因。',h:'如果一支先罩、一支後罩，會公平嗎？'}])}},
+
+know:{n:'再罩一次',st:1,q:'杯子裡明明還有空氣，為什麼火還是熄了？',tag:'進一步追問',c:'#6fc0f0',html:()=>`${head('know','蠟燭熄了以後，杯子並不是空的，裡面還有滿滿的氣體。拿這個燒過的杯子，馬上再罩一支新蠟燭看看。')}
+${predict('一個杯子裝著新鮮空氣，一個杯子剛剛燒過蠟燭。同時罩住兩支新蠟燭，會怎樣？',['兩支燒得一樣久','燒過的杯子裡先熄滅','燒過的杯子裡一直燒'],1,'燒過的杯子裡，新蠟燭幾乎一罩就熄滅。')}
+<div class="gate" hidden><div class="stage">${evid(['同時罩上兩個杯子，比較熄滅的時間'])}<svg id="ks" viewBox="0 0 600 280" role="img" aria-label="新鮮空氣和燒過的空氣的比較"></svg><p class="read" id="kr" aria-live="polite">兩支新蠟燭都點燃了，杯子還沒有罩上。</p><div class="opts"><button class="btn" id="kg">同時罩上</button></div></div>
+${infer('兩支蠟燭都是新的，杯子也一樣大，杯子裡也都有氣體。可以推論出什麼？',['燃燒用掉了空氣中的某個物質','燒過的杯子裡沒有任何氣體','新的蠟燭壞掉了'],0,'杯子裡還有氣體，蠟燭也是新的。那是少了什麼？','這個物質叫什麼名字？看看科學家怎麼找到它。')}</div>
+${more('科學家的疑問：金屬燒過以後，會變輕嗎？',`<p>三百年前，許多科學家相信：東西能燃燒，是因為裡面藏著「燃素」，燒的時候燃素會跑掉。如果真是這樣，金屬燒過以後應該怎麼變？先選，再加熱看看。</p><div class="seg" id="wp" role="group" aria-label="燒過以後的重量"><button aria-pressed="false" data-v="0">變輕</button><button aria-pressed="false" data-v="1">不變</button><button aria-pressed="false" data-v="2">變重</button></div><div class="stage"><svg id="ws" viewBox="0 0 600 230" role="img" aria-label="加熱前後的天平"></svg><div class="opts"><button class="btn" id="wg" disabled>加熱左邊的金屬</button></div><p class="read" id="wr" aria-live="polite"></p></div><div id="wx" hidden><p>金屬變重了，表示不是有東西跑掉，而是有東西加進來。法國科學家拉瓦節在密閉的容器裡反覆秤重，發現燃燒會用掉大約五分之一的空氣。他把這種氣體命名為<strong>氧氣（O₂）</strong>。</p><p>想看故事版：LIS《燃燒東西軍》<a href="https://www.youtube.com/watch?v=FSBZn6e5GqI" target="_blank" rel="noopener">上集</a>、<a href="https://www.youtube.com/watch?v=Dh-51zPyFRc" target="_blank" rel="noopener">下集</a></p></div>`)}
+${line('know')}`,
+init(){let t=0,run=null,on=false;const end=[8,1.5];
+ const draw=()=>{$('#ks').innerHTML=[160,440].map((x,i)=>{const live=!on||t<end[i],left=on?Math.max(.4,1-t/end[i]):1,y=on?0:-72;return `<path d="M${x-120} 252h240" stroke="#8ba0a9" stroke-width="4"/><rect x="${x-14}" y="188" width="28" height="62" rx="3" fill="#e9eef0"/><path d="M${x} 188v-9" stroke="#8ba0a9" stroke-width="3"/>${live?flame(x,183,.8*left):smoke(x,174)}<path transform="translate(0 ${y})" d="M${x-62} 250V122q0-20 20-20h84q20 0 20 20V250" fill="${i?'#b9c7cd':'#6fc0f0'}" fill-opacity=".2" stroke="#d7edf9" stroke-width="3"/><text x="${x}" y="276" fill="#fff" font-size="18" text-anchor="middle">${i?'剛燒過蠟燭的杯子':'裝新鮮空氣的杯子'}</text>`}).join('')};draw();
+ $('#kg').onclick=()=>{if(on&&t>=10){on=false;t=0;draw();$('#kg').textContent='同時罩上';$('#kr').textContent='換上兩支新蠟燭，可以再做一次。';return}
+  on=true;t=0;$('#kg').disabled=true;clearInterval(run);run=every(()=>{t+=.25;draw();$('#kr').textContent=`經過 ${Math.floor(t)} 秒`;if(t>=10){clearInterval(run);$('#kg').disabled=false;$('#kg').textContent='再做一次';$('#kr').textContent='新鮮空氣：約 8 秒熄滅。燒過的空氣：不到 2 秒就熄滅。';if(mark(0))found()}},100)};
+ let h=0;const bal=a=>{$('#ws').innerHTML=`<path d="M300 200V60M250 204h100" stroke="#d7edf9" stroke-width="8" stroke-linecap="round"/><g transform="rotate(${a} 300 60)"><path d="M140 60h320" stroke="#d7edf9" stroke-width="7" stroke-linecap="round"/>${[140,460].map((x,i)=>`<g transform="rotate(${-a} ${x} 60)"><path d="M${x} 60 ${x-46} 120h92Z" fill="none" stroke="#8ba0a9" stroke-width="3"/><path d="M${x-54} 120h108q-10 22-54 22t-54-22Z" fill="#8ba0a9"/><path d="M${x-28} 120l8-24h40l8 24Z" fill="${!i&&h?'#e4dccb':'#b4c0c6'}"/></g>`).join('')}</g><text x="140" y="222" fill="#fff" font-size="17" text-anchor="middle">${h?'燒過的金屬':'金屬'}</text><text x="460" y="222" fill="#fff" font-size="17" text-anchor="middle">沒燒過的金屬</text>`};bal(0);
+ $('#wp').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#wp button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#wg').disabled=false};
+ $('#wg').onclick=()=>{h=1;bal(-9);$('#wr').textContent='左邊沉下去了：燒過的金屬變重！';$('#wx').hidden=false}}},
+
+make:{n:'製造氣體',st:1,r:2,q:'看不見的氣體，要怎麼製造出來？',tag:'進一步追問',c:'#6fc0f0',html:()=>`${head('make','雙氧水看起來和水差不多，倒進瓶子裡，只冒出很少的泡泡。如果加進切碎的食材呢？')}
+${predict('在雙氧水裡加入碎金針菇，會看到什麼？',['冒出很多泡泡','雙氧水變成黑色','沒有變化'],0,'泡泡一下子變多，那些泡泡就是要收集的氣體。')}
+<div class="gate" hidden><div class="stage">${evid(['什麼都不加，做一次','加入食材，做一次','把氣體留在瓶子裡'])}<div class="two stack">${seg('mf','加入',['什麼都不加','碎金針菇','碎胡蘿蔔'],0)}${seg('ml','瓶口',['打開','輕輕蓋上玻璃片'],0)}</div><svg id="ms" viewBox="0 0 600 300" role="img" aria-label="雙氧水冒泡和收集氣體"></svg><p class="read" id="mt" aria-live="polite">選好條件，再倒入雙氧水。</p><div class="opts"><button class="btn" id="mg">倒入雙氧水</button></div></div>
+${infer('什麼都不加時，也有一點點泡泡；加了碎食材，泡泡就變得很多。食材做了什麼？',['讓氣體產生得更快','把氣體吸走','只是讓水變混濁'],0,'比一比加和不加的時候，泡泡的多少。','這種能加快作用的東西叫作催化劑。填進板書。')}</div>
+${board([`＊ 製造（${bl('O₂')}）：雙氧水＋（${bl('金針菇')}），食材在這裡是（${bl('催化劑')}）`])}
+<p class="note">雙氧水會刺激皮膚，要由老師帶著操作；碰到皮膚就用大量清水沖洗。玻璃片只要輕輕蓋著，不可以把瓶口塞緊。</p>`,
+init(){let t=0,run=null,gas=0,wet=false;const rate=[.04,1,.8];
+ const draw=()=>{const f=val('mf'),l=val('ml'),b=wet&&t<10?Math.round(26*rate[f])+1:0;let s='';for(let i=0;i<b;i++){const y=250-((i*37+t*40)%84);s+=`<circle cx="${212+(i*53)%136}" cy="${y}" r="${3+i%4}" fill="#fff" fill-opacity=".75"/>`}
+  const bits=f?Array.from({length:22},(_,i)=>`<path d="M${206+(i*29)%146} ${252-(i%3)*7}l12-7" stroke="${f===1?'#efe2bd':'#f0853a'}" stroke-width="5" stroke-linecap="round"/>`).join(''):'';
+  $('#ms').innerHTML=`<path d="M190 166V252q0 12 12 12h156q12 0 12-12V166Z" fill="#6fc0f0" fill-opacity="${wet?.35:0}"/>${bits}${s}<path d="M238 60h84v34q48 14 48 56v102q0 12-12 12H202q-12 0-12-12V150q0-42 48-56Z" fill="#6fc0f0" fill-opacity="${.06+gas*.004}" stroke="#d7edf9" stroke-width="4"/>${l?'<path d="M218 55h124" stroke="#ffd978" stroke-width="8" stroke-linecap="round"/>':wet&&f&&t<10?'<path d="M262 48q-8-12 0-22M298 48q8-12 0-22" stroke="#b9c7cd" stroke-width="3" fill="none"/>':''}<text x="455" y="52" fill="#fff" font-size="17" text-anchor="middle">收集到的氣體</text><rect x="435" y="66" width="40" height="198" fill="none" stroke="#8ba0a9" stroke-width="3"/><rect x="438" y="${261-1.92*gas}" width="34" height="${1.92*gas}" fill="#6fc0f0"/>`};
+ const idle=()=>{clearInterval(run);t=0;gas=0;wet=false;draw();$('#mg').disabled=false;$('#mt').textContent='選好條件，再倒入雙氧水。'};onSeg('mf',idle);onSeg('ml',idle);draw();
+ $('#mg').onclick=()=>{idle();wet=true;const f=val('mf'),l=val('ml');$$('#mf button,#ml button').forEach(b=>b.disabled=true);$('#mg').disabled=true;run=every(()=>{t+=.25;gas=Math.min(100,t*10*rate[f])*(l?1:.12);draw();$('#mt').textContent=f?'泡泡不停地冒出來！':'只有零星幾個泡泡。';if(t>=10){clearInterval(run);$$('#mf button,#ml button').forEach(b=>b.disabled=false);$('#mg').disabled=false;
+   $('#mt').textContent=!f?'泡泡很少，幾乎收集不到氣體。':l?'瓶子裡收集到很多氣體了。':'泡泡很多，但瓶口開著，氣體都跑掉了。';let a=mark(f?1:0);if(f&&l)a=mark(2);if(a)found()}},90)}}},
+
+oxy:{n:'檢測氣體',st:1,r:2,q:'怎麼證明瓶子裡就是它？',tag:'歸納收斂',c:'#6fc0f0',html:()=>`${head('oxy','收集到的氣體看不見，也聞不出來，和普通空氣放在一起完全分不出來。這時候，一支點燃的線香可以幫忙。')}
+${predict('把點燃的線香放進剛才收集到的氣體，會發生什麼事？',['變亮，燒得更旺','和原來一樣','馬上熄滅'],0,'線香在收集到的氣體裡變亮，燒得更旺。')}
+<div class="gate" hidden><div class="stage">${evid(['線香放入普通空氣','線香放入收集到的氣體'])}<div class="two" id="tb">${['普通空氣','收集到的氣體'].map((x,i)=>`<div class="cell" style="text-align:center"><div class="pic" style="max-width:190px;margin:auto"></div><p class="r">${x}</p><button class="btn t" data-i="${i}">放入線香</button><p style="margin-top:.6rem"><label class="note" for="sr${i}">火光有多亮？<output id="so${i}">0</output> 分</label><input id="sr${i}" type="range" min="0" max="5" step="1" value="0" disabled></p></div>`).join('')}</div><p class="note">觀察後，自己替兩瓶的火光打 0～5 分。</p></div>
+${infer('用的是同樣的線香，只有瓶子裡的氣體不同。這種氣體有什麼特性？',['能幫助燃燒','會讓火熄滅','和普通空氣完全一樣'],0,'比較你替兩個瓶子打的分數，哪一瓶的火光比較亮？','所以它又叫作「助燃物」。填進板書。')}</div>
+${line('oxy',[`如何檢測？放入點燃的線香，會（${bl('變亮並劇烈燃燒')}）`,`約占空氣的（${bl('21%')}）`])}
+${more('挑戰：三個沒有標籤的瓶子','<div class="stage"><p class="note">一瓶是氧氣，一瓶是普通空氣，一瓶是不助燃的氣體。用線香測試，再選出你的判斷。</p><div class="three" id="mb"></div><div class="opts"><button class="btn" id="mc">檢查判斷</button><button class="btn" id="mr">換一組瓶子</button></div><p class="read" id="mm" aria-live="polite"></p></div>')}
+${more('它在空氣裡有多少？',`<p>把空氣想成 100 顆小球，先猜猜看有幾顆，再點名稱。</p><div class="stage"><div class="dots" id="dots" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i<78?'n':i<99?'o':'x'}"></i>`).join('')}</div><div class="seg" id="gas" role="group" aria-label="氣體種類"><button data-v="n" aria-pressed="false">氮氣</button><button data-v="o" aria-pressed="false">氧氣</button><button data-v="x" aria-pressed="false">其他氣體</button></div><p id="gt" class="read" aria-live="polite">總共 100 顆。</p></div>`)}`,init(){const info={n:'氮氣約 78 顆，數量最多。',o:'氧氣約 21 顆，大約是五分之一。',x:'其他氣體合起來約 1 顆，包含二氧化碳等。'};
+ $('#gas').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#gas button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#dots').dataset.on=b.dataset.v;$('#gt').textContent=info[b.dataset.v]};
+ const res={o:'燒得更旺！',a:'維持原樣，慢慢燒',n:'很快就熄滅'};let k,seen;
+ const pic=(g,s)=>`<svg viewBox="0 0 160 200" aria-hidden="true"><path d="M52 22h56v24q30 12 30 40v88q0 14-14 14H36q-14 0-14-14V86q0-28 30-40Z" fill="#6fc0f0" fill-opacity=".14" stroke="#d7edf9" stroke-width="3"/>${s?`<path d="M80 6v104" stroke="#c9a06a" stroke-width="5"/>${g==='o'?flame(80,138,.95):g==='a'?`<circle cx="80" cy="112" r="6" fill="#f0701a"/>${smoke(96,112)}`:`<circle cx="80" cy="112" r="5" fill="#4a5f69"/>`}`:''}</svg>`;
+ const deal=()=>{k=['o','a','n'];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[k[i],k[j]]=[k[j],k[i]]}seen=[0,0,0];$('#mm').textContent='';
+  $('#mb').innerHTML=k.map((g,i)=>`<div class="cell" data-i="${i}"><div class="pic">${pic(g,0)}</div><p class="r">第 ${i+1} 瓶</p><button class="btn t">伸入線香</button><p><label><span class="note">我判斷是</span><br><select><option value="">請選擇</option><option value="o">氧氣</option><option value="a">普通空氣</option><option value="n">不助燃的氣體</option></select></label></p></div>`).join('')};
+ $('#mb').onclick=e=>{const b=e.target.closest('.t');if(!b)return;const c=b.closest('.cell'),i=c.dataset.i;seen[i]=1;$('.pic',c).innerHTML=pic(k[i],1);$('.r',c).textContent=res[k[i]];};
+ $('#mc').onclick=()=>{const v=$$('#mb select').map(s=>s.value),ok=v.every((x,i)=>x===k[i]);$('#mm').innerHTML=seen.includes(0)?'還有瓶子沒測試，先蒐集完證據。':v.includes('')?'每一瓶都要選出判斷。':ok?'<span class="good">判斷正確，你的證據站得住腳。</span>':'<span class="bad">有瓶子判斷錯了。</span>比較線香的三種反應再試一次。';};
+ $('#mr').onclick=deal;deal();
+ $$('#tb .pic').forEach(x=>x.innerHTML=pic('a',0));$('#tb').onclick=e=>{const b=e.target.closest('.t');if(!b)return;const i=+b.dataset.i,c=b.closest('.cell');$('.pic',c).innerHTML=pic(i?'o':'a',1);$('input',c).disabled=false;if(mark(i))found()};
+ [0,1].forEach(i=>$('#sr'+i).oninput=e=>$('#so'+i).value=e.target.value)}},
+
+fire:{n:'生火與滅火',st:2,q:'有了氧氣，東西就會自己燒起來嗎？',tag:'換一個現象',c:'#ff9a4d',html:()=>`${head('fire','教室裡到處都有氧氣，桌上的紙卻沒有燒起來。用打火機一碰，紙馬上著火；換成木炭，卻點不著。')}
+${predict('把木炭放在空氣中，加熱到 250°C，會燒起來嗎？',['會','不會'],1,'250°C 時木炭還燒不起來，大約要到 350°C。紙大約 230°C 就能點燃，所以紙比較容易起火。')}
+<div class="gate" hidden><div class="stage">${evid(['讓一種材料燒起來','拿掉氧氣，再加熱到很燙','換一種怎麼加熱都不燒的材料'])}<div class="two stack">${seg('fu','材料',['紙張','木炭','石頭'],1)}${seg('ox','氧氣',['有','拿掉'],0)}</div><div><label class="lab" for="tp">溫度 <output id="to">25</output>°C</label><input type="range" id="tp" min="25" max="500" step="5" value="25"></div><svg id="fs" viewBox="0 0 600 290" role="img" aria-label="生火條件的模擬"></svg><p class="read" id="fr" aria-live="polite"></p></div>
+${infer('溫度不夠、拿掉氧氣、換成石頭，都燒不起來。可以推論出什麼？',['三個條件要同時具備才會燃燒','只要有其中一個條件就會燃燒','只要溫度夠高，什麼都會燃燒'],0,'石頭加熱到 500°C，有燒起來嗎？','這三個條件叫什麼？回「實驗」看看三角形的三個邊，再填板書。')}</div>
+${line('fire',[`開始燃燒所需要的溫度，叫作（${bl('燃點')}）`])}
+
+${more('如何滅火？這些方法拿掉了哪一邊？','<div id="ex"></div>')}
+${more('火災的種類：每種火都能用水滅嗎？',`<p>選一種火，再選一種方法，看看會發生什麼事。</p><div class="stage"><div class="two stack">${seg('k1','起火的東西',['紙箱','油鍋','插著電的延長線'],0)}${seg('k2','使用的方法',['噴水','蓋住，隔絕空氣','用乾粉滅火器'],0)}</div><p class="read" id="kd" aria-live="polite"></p></div>${board([`紙張、木材、布料起火：（${bl('A 類：普通火災')}）`,`汽油、食用油起火：（${bl('B 類：油類火災')}）`,`電線、電器起火：（${bl('C 類：電氣火災')}），要先（${bl('切斷電源')}）`])}`)}
+${more('油鍋起火怎麼辦？',`<p>火還很小，旁邊有鍋蓋。請依正確順序點選三個動作。</p><div class="opts" id="pan">${['端起鍋子往外跑','關掉爐火','潑一杯水','從側面蓋上鍋蓋','靜置，等鍋子完全冷卻'].map((x,i)=>`<button aria-pressed="false" data-i="${i}">${x}</button>`).join('')}</div><p id="pm" class="read" aria-live="polite"></p><p class="note">火勢變大或蓋不住時，不要逗留：立刻離開，並撥打 119。</p>`)}`,
+init(){const ig=[230,350,Infinity];let all=false;
+ const f=()=>{const m=val('fu'),o=val('ox')===0,t=+$('#tp').value,hot=t>=ig[m],fuel=m<2,on=fuel&&o&&hot;$('#to').value=t;
+  if(on)all=mark(0);if(!o&&fuel&&hot)all=mark(1);if(!fuel&&o&&t>=400)all=mark(2);if(all)found();
+  const obj=['<path d="M105 226 150 196l90 12-34 34Z" fill="#f8fafa"/>','<g fill="#3b4a51" stroke="#71868f" stroke-width="2"><path d="m100 238 14-34 40-6 18 24-14 20Z"/><path d="m160 240 8-36 44-4 20 28-18 14Z"/></g>','<path d="M96 240q2-42 50-44 60-6 82 44Z" fill="#8f9da4"/>'][m];
+  const side=(p,ok,tx,x,y,a='middle')=>`<path d="${p}" stroke="${all?(ok?'#ffb45c':'#50666f'):on?'#ffb45c':'#50666f'}" stroke-width="12" stroke-linecap="round"/><text x="${x}" y="${y}" fill="#ffd978" font-size="19" font-weight="700" text-anchor="${a}">${all?(ok?'✓ ':'✕ ')+tx:'？'}</text>`;
+  $('#fs').innerHTML=`<path d="M70 246h200" stroke="#8ba0a9" stroke-width="4"/>${obj}${on?flame(135,212,1.7)+flame(172,206,2.3)+flame(208,214,1.5):''}${side('M350 222 430 84',o,'助燃物',362,130,'end')}${side('M450 84 530 222',hot&&fuel,'達到燃點',500,130,'start')}${side('M356 240h168',fuel,'可燃物',440,276)}${on?flame(440,218,1.3):''}`;
+  $('#fr').innerHTML=on?`<span class="good">${t}°C，燒起來了！</span>`:`${['紙張','木炭','石頭'][m]}，${o?'有氧氣':'沒有氧氣'}，${t}°C：沒有燒起來。`};
+ onSeg('fu',f);onSeg('ox',f);$('#tp').oninput=f;f();
+ sorter($('#ex'),['可燃物','助燃物','溫度'],[{t:'用防火毯包住起火的小垃圾桶',a:1,w:'防火毯把火和空氣隔開。',h:'毯子蓋上後，什麼東西進不去？'},{t:'瓦斯管線起火，消防員先關掉總開關',a:0,w:'沒有瓦斯繼續流出，就沒有東西可以燒。',h:'瓦斯在這場火裡扮演什麼角色？'},{t:'營火結束後反覆澆水，直到不再冒煙',a:2,w:'水把溫度降到燃點以下。',h:'水碰到熱的木頭，最主要改變了什麼？'},{t:'用燈蓋蓋熄酒精燈',a:1,w:'蓋上後空氣進不去，火就熄了。',h:'酒精還在燈裡，那是什麼被擋住了？'},{t:'乾季前清掉山屋周圍的枯草',a:0,w:'先移走能燒的東西，火就不容易蔓延。',h:'枯草容易燃燒，所以它是……？'}]);
+ const K=[[[1,'水降低了溫度，火熄了。先確認旁邊沒有通電的電器。'],[1,'火很小時，用防火毯蓋住，空氣進不去就會熄。'],[1,'乾粉能撲滅這種火。之後要確認沒有悶燒。']],[[0,'熱油噴得到處都是，火一下子變大！油鍋起火絕對不能潑水。'],[1,'蓋上鍋蓋，隔絕氧氣，火就熄了。記得關掉爐火。'],[1,'乾粉能撲滅油類的火。要保持距離，別把油噴散。']],[[0,'水會導電，救火的人可能觸電！'],[0,'還在通電，靠近很危險，也會繼續發熱。先切斷電源。'],[1,'乾粉不導電，可以使用。能切斷電源的話，要先切斷。']]];
+ const kf=()=>{const x=K[val('k1')][val('k2')];$('#kd').innerHTML=`<span class="${x[0]?'good':'bad'}">${x[0]?'可以。':'危險！'}</span>${x[1]}`};onSeg('k1',kf);onSeg('k2',kf);kf();
+ const ord=[3,1,4],bad={0:'移動鍋子會讓熱油灑出來，更危險。',2:'水碰到熱油會瞬間變成水蒸氣，把著火的油噴得到處都是！'};let s=0;
+ $('#pan').onclick=e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;const i=+b.dataset.i,m=$('#pm');if(bad[i]){m.innerHTML=`<span class="bad">危險！</span>${bad[i]}`;return}
+  if(i!==ord[s]){m.innerHTML='<span class="bad">順序不對。</span>'+(s===0?'先想想怎樣最快讓火缺少氧氣。':'熱源還開著，溫度降得下來嗎？');return}
+  b.setAttribute('aria-pressed','true');s++;m.innerHTML=['','第一步正確：先隔絕氧氣。','第二步正確：關掉熱源。','<span class="good">完成！等冷卻再開蓋，才不會又燒起來。</span>'][s]}}},
+
+rust:{n:'滴水比較',st:4,q:'鐵生鏽，只有氧氣就夠了嗎？',tag:'反過來想',c:'#e08a5c',cls:'rustt',html:()=>`${head('rust','教室裡到處都有氧氣，可是包裝裡剩下的鋼絲絨，放在桌上好幾天還是亮亮的。它少了什麼？')}
+${predict('兩團鋼絲絨都放在教室裡，四周都有氧氣。一團什麼都不滴，一團滴清水。三天後會怎樣？',['兩團都變紅褐色','只有滴清水的變紅褐色','兩團都沒變'],1,'滴清水的變成紅褐色，什麼都不滴的幾乎沒變。')}
+<div class="gate" hidden><div class="stage">${evid(['不滴和清水，放三天以上','清水和白醋，放三天以上'])}<div class="two stack">${['甲','乙'].map((x,i)=>`<div>${seg('l'+i,`${x}杯：滴入`,['不滴','清水','白醋','鹽水'],i)}<br>${seg('a'+i,`${x}杯：放在`,['教室','冰箱'],0)}</div>`).join('')}</div><p id="fair" class="read" aria-live="polite"></p><svg id="rs" viewBox="0 0 600 250" role="img" aria-label="兩杯鋼絲絨的顏色變化"></svg><div><label class="lab" for="dy">經過 <output id="do">0</output> 天</label><input id="dy" type="range" min="0" max="7" step="0.05" value="0"></div><p id="rr" aria-live="polite"></p><div class="opts"><button class="btn" id="dp">開始放置</button><button class="btn" id="rec">記錄這次結果</button></div></div>
+<div class="tbl"><table><caption class="lab" style="text-align:left">觀察紀錄</caption><thead><tr><th>天數</th><th>甲杯</th><th>乙杯</th><th>比較公平嗎</th></tr></thead><tbody id="rt"><tr><td colspan="4">按「記錄這次結果」就會加到這裡</td></tr></tbody></table></div>
+${infer('鋼絲絨一樣、放的地方和天數也一樣，只有滴了水的變成紅褐色。可以推論出什麼？',['只有氧氣還不夠，還要有水','只要有氧氣，鐵就會很快生鏽','鐵要加熱才會生鏽'],0,'什麼都不滴的那一杯，放了幾天有變嗎？','那換成白醋，差別又在哪裡？一起填進板書。')}</div>
+${line('rust',[`滴白醋的鏽得更（${bl('嚴重')}），因為醋是（${bl('酸性')}）水溶液`])}`,
+init(){let dyRun=null;const L=['不滴','清水','白醋','鹽水'],P=['教室','冰箱'],rate=[.004,.25,.62,.4];
+ const amt=i=>1-Math.exp(-rate[val('l'+i)]*(val('a'+i)?.35:1)*$('#dy').value);
+ const word=t=>t<.06?'幾乎沒有變':t<.4?'有一些紅褐色斑點':t<.78?'大半變成紅褐色':'幾乎全變成紅褐色';
+ const diff=()=>(val('l0')!==val('l1'))+(val('a0')!==val('a1'));
+ const f=()=>{const t=[amt(0),amt(1)],d=diff(),dy=+$('#dy').value;$('#do').value=Math.floor(dy);$('#dp').textContent=dyRun?'暫停':dy>=7?'從頭再放一次':dy?'繼續放置':'開始放置';
+  $('#rs').innerHTML=[160,440].map((x,i)=>`${wool(x,160,54,t[i])}<path d="M${x-84} 40h168l-20 178h-128Z" fill="#d7edf9" fill-opacity=".09" stroke="#d7edf9" stroke-width="3"/><text x="${x}" y="244" text-anchor="middle" fill="#fff" font-size="18">${i?'乙':'甲'}：${L[val('l'+i)]}，${P[val('a'+i)]}</text>`).join('');
+  $('#fair').innerHTML=d===1?'<span class="good">公平：只有一個條件不同。</span>':d?'<span class="bad">有兩個條件不同，會分不清是誰造成的。</span>':'兩杯完全相同，看不出差別。';
+  $('#rr').textContent=`甲杯${word(t[0])}；乙杯${word(t[1])}。`;
+  if(d===1&&dy>=3){const s=[val('l0'),val('l1')].sort().join('');if(s==='01'&&mark(0)||s==='12'&&mark(1))found()}};
+ ['l0','l1','a0','a1'].forEach(k=>onSeg(k,f));const stop=()=>{clearInterval(dyRun);dyRun=null};$('#dy').oninput=()=>{stop();f()};$('#dp').onclick=()=>{if(dyRun){stop();f();return}if(+$('#dy').value>=7)$('#dy').value=0;dyRun=every(()=>{$('#dy').value=+$('#dy').value+.1;if(+$('#dy').value>=7)stop();f()},85);f()};f();let n=0;
+ $('#rec').onclick=()=>{if(!n++)$('#rt').innerHTML='';const c=i=>`${L[val('l'+i)]}、${P[val('a'+i)]}：${word(amt(i))}`;$('#rt').insertAdjacentHTML('beforeend',`<tr><td>${($('#rec').textContent='已記錄 '+n+' 次（到推論看）',Math.floor($('#dy').value))}</td><td>${c(0)}</td><td>${c(1)}</td><td>${diff()===1?'公平':'不公平'}</td></tr>`)}}},
+
+tube:{n:'鋼絲絨泡醋',st:3,q:'沒有火，鐵怎麼也變了？',tag:'進一步追問',c:'#e08a5c',cls:'rustt',html:()=>`${head('tube','兩團一樣的鋼絲絨，一團先泡過醋，一團沒有泡。分別塞在瓶底，再把兩個瓶子一起倒蓋在水裡，靜置一段時間。')}
+${predict('靜置以後，兩個瓶子裡的水面會怎樣？',['兩瓶都沒有變化','泡過醋的那瓶上升','沒泡醋的那瓶上升'],1,'泡過醋的那瓶水面上升了，沒泡醋的那瓶幾乎沒變。')}
+<div class="gate" hidden><div class="stage">${evid(['靜置後，比較兩瓶的水面','用點燃的蠟燭檢驗兩瓶'])}<svg id="ts" viewBox="0 0 600 300" role="img" aria-label="泡過醋和沒泡醋的兩個瓶子"></svg><div><label class="lab" for="td">靜置：<output id="tdo"></output></label><input id="td" type="range" min="0" max="4" step="0.02" value="0"></div><p id="tr" class="read" aria-live="polite"></p><p class="note">黃色刻度每一格，是瓶內空氣的五分之一。</p><div class="opts"><button class="btn" id="tc"></button><button class="btn" id="ta" hidden>從頭再看一次</button></div></div>
+${infer('泡過醋的那瓶，水面上升，蠟燭又很快熄滅；沒泡醋的那瓶，兩種情形都沒有。可以推論出什麼？',['瓶子裡的空氣全部被用完了','鋼絲絨生鏽時，用掉了能幫助燃燒的氣體','上升的水把蠟燭弄熄了'],1,'水只升高大約一格，也沒有碰到火焰。回想「再罩一次」：蠟燭在怎樣的空氣裡會很快熄滅？','這種氣體叫什麼名字？填進板書。')}</div>
+${line('tube',[`泡過醋的瓶子，水面會（${bl('上升')}），大約（${bl('五分之一')}）`,`放入點燃的蠟燭，火會（${bl('很快熄滅')}）`])}
+<p class="note">沒泡醋的鋼絲絨不是不會生鏽，只是慢很多，短時間內看不出變化。</p>`,
+init(){const L=['剛放好','過了一會兒','再久一點','更久','水面不再變化'];let out=0,lit=0,t=0,run=null;
+ const jar=(x,i,d)=>{const r=i?.01*d:.2*(1-Math.exp(-1.1*d)),h=200*r,w=i?.01*d:Math.min(1,d/3.4),name=i?'沒泡醋':'泡過醋',tx=`<text x="${x}" y="18" text-anchor="middle" fill="#fff" font-size="18">${name}</text>`;
+  if(!out)return `<rect x="${x-52}" y="${240-h}" width="104" height="${h+20}" fill="#3f9bd3"/>${wool(x,70,30,w)}<path d="M${x-54} 260V56q0-18 18-18h72q18 0 18 18V260" fill="none" stroke="#d7edf9" stroke-width="4"/>${i?'':[1,2,3,4].map(n=>`<path d="M${x-58} ${240-40*n}h-14" stroke="#ffd978" stroke-width="3"/>`).join('')}${tx}`;
+  const on=lit&&(i||t<1);
+  return `${wool(x,246,30,w)}<rect x="${x-52}" y="${280-h}" width="104" height="${h}" fill="#3f9bd3" fill-opacity=".6"/><path d="M${x-54} 72V262q0 18 18 18h72q18 0 18-18V72" fill="none" stroke="#d7edf9" stroke-width="4"/>${lit?`<path d="M${x+30} 34V200H${x-16}" fill="none" stroke="#8ba0a9" stroke-width="4"/><rect x="${x-11}" y="158" width="22" height="40" rx="3" fill="#e9eef0"/><path d="M${x} 158v-8" stroke="#8ba0a9" stroke-width="3"/>${on?flame(x,154,.7):smoke(x,146)}`:`<path d="M${x-66} 68h132" stroke="#ffd978" stroke-width="7" stroke-linecap="round"/>`}${tx}`};
+ const g=()=>{const d=+$('#td').value;$('#tdo').value=L[Math.floor(d)];
+  $('#ts').innerHTML=(out?'':'<path d="M70 240h460v50H70Z" fill="#3f9bd3" fill-opacity=".55"/>')+jar(190,0,d)+jar(410,1,d)+(out?'<path d="M70 284h460" stroke="#8ba0a9" stroke-width="5"/>':'<path d="M70 214v76h460v-76" fill="none" stroke="#d7edf9" stroke-width="4"/>')};
+ const say=m=>{if($('#tr').textContent!==m)$('#tr').textContent=m},btn=(m,x)=>{$('#tc').textContent=m;$('#tc').disabled=x};
+ let play=false;
+ const upd=()=>{out=lit=t=0;const d=+$('#td').value;g();$('#ta').hidden=d===0;
+  say(d===0?'兩瓶的水面一樣高。':d<4?'注意看兩瓶的水面。':'泡過醋的那瓶升高大約一格，沒泡醋的幾乎沒變。瓶裡少了什麼？');btn(d>=4?'蓋上玻璃片，取出瓶子':play?'暫停':d?'繼續靜置':'開始靜置',false);if(d>=4&&mark(0))found()};
+ const go=()=>{clearInterval(run);play=true;upd();run=every(()=>{const d=Math.min(4,+$('#td').value+.04);if(d>=3.99){clearInterval(run);play=false;$('#td').value=4}else $('#td').value=d;upd()},70)};
+ $('#td').oninput=()=>{clearInterval(run);play=false;upd()};
+ $('#ta').onclick=()=>{$('#td').value=0;go()};
+ $('#tc').onclick=()=>{if(+$('#td').value<4){if(play){clearInterval(run);play=false;upd()}else go();return}
+  if(!out){out=1;g();say('兩瓶都蓋著玻璃片轉正，外面的空氣先不要跑進去。');btn('同時放入點燃的蠟燭',false);return}
+  lit=1;t=0;g();btn('同時放入點燃的蠟燭',true);say('蠟燭放進去了，注意看火焰。');clearInterval(run);
+  run=every(()=>{t+=.25;g();if(t>=3){clearInterval(run);say('泡過醋的那瓶：很快就熄滅。沒泡醋的那瓶：正常燃燒。');btn('再放一次蠟燭',false);if(mark(1))found()}},200)};
+ $('#td').oninput()}},
+
+save:{n:'防鏽',st:5,q:'怎樣才能讓鐵不再生鏽？',tag:'歸納收斂',c:'#e08a5c',cls:'rustt',html:()=>`${head('save','塗了油漆的鐵欄杆，淋了好幾年的雨都沒事。有一天被刮傷了，過不久那裡就長出紅褐色的斑。')}
+${predict('刮傷油漆後再淋雨一個月，鏽會從哪裡開始長？',['刮傷的地方','整片一起長','不會長'],0,'鏽從刮傷的地方開始，還會往油漆底下擴散。')}
+<div class="gate" hidden><div class="stage">${evid(['油漆完整時淋雨','刮傷後淋雨'])}<svg id="ps" viewBox="0 0 600 190" role="img" aria-label="鐵板和表面的油漆"></svg><div class="opts"><button class="btn" id="sc">刮一下油漆</button><button class="btn" id="ra">淋雨一個月</button><button class="btn" id="fx">磨掉鏽再補漆</button></div><p id="pr" class="read" aria-live="polite"></p></div>
+${infer('油漆完整就不生鏽，破了才生鏽。油漆原本替鐵擋住了什麼？',['讓鐵生鏽的那兩樣東西','太陽的光','鐵本身的重量'],0,'回想前兩階：鐵生鏽需要哪些東西？','是哪兩樣？填進板書。')}</div>
+${line('save',[`用電流鍍上另一層金屬，叫作（${bl('電鍍')}）`,`不鏽鋼加入了鉻等成分，是一種（${bl('合金')}）`])}
+${more('如何防鏽？替它們選方法','<div id="cl"></div>')}`,
+init(){sorter($('#cl'),['塗油漆','上油','包塑膠','擦乾收好','換成不鏽鋼'],[{t:'校園的大型鐵欄杆，整年在戶外',a:0,w:'面積大又不常摩擦，油漆能長時間隔絕水和空氣。',h:'它很大、不會動，又要長期淋雨。'},{t:'單車鏈條，每天都在轉動',a:1,w:'油能隔絕水和空氣，還能讓鏈條轉得順。',h:'鏈條會不斷摩擦，硬的保護層容易掉。'},{t:'綁植物用的細鐵線，需要彎來彎去',a:2,w:'塑膠能跟著彎曲，把鐵線包得很完整。',h:'哪一種保護層能跟著彎曲？'},{t:'剛剪完濕紙的鐵剪刀',a:3,w:'水分馬上擦掉，再放在乾燥的地方最簡單有效。',h:'刀口要保持銳利，最快能去掉的是什麼？'},{t:'每餐都要洗、會放進嘴裡的湯匙',a:4,w:'常碰水又接觸食物，直接選不容易生鏽的材料最適合。',h:'它會接觸食物，外層塗東西適合嗎？'}]);
+ let sc=[],rs=0;const f=()=>{$('#ps').innerHTML=`<rect x="50" y="60" width="500" height="100" fill="#8f9da4"/><rect x="50" y="42" width="500" height="22" fill="#2f8f83"/>${sc.map(x=>`<path d="M${x} 40h30l-8 26h-14Z" fill="#132730"/><path d="M${x+6} 64h20" stroke="#e9eef0" stroke-width="3"/>${rs?`<ellipse cx="${x+15}" cy="70" rx="34" ry="24" fill="#ba5422"/>`:''}`).join('')}<text x="300" y="122" text-anchor="middle" fill="#132730" font-size="20" font-weight="700">鐵板</text><text x="300" y="30" text-anchor="middle" fill="#fff" font-size="17">油漆層</text>`};
+ const m=t=>$('#pr').textContent=t;
+ $('#sc').onclick=()=>{if(sc.length<4)sc.push([120,420,210,480][sc.length]);rs=0;f();m('油漆破了，底下的鐵露出來。')};
+ $('#ra').onclick=()=>{rs=sc.length?1:0;f();m(rs?'破洞的地方長出紅褐色的鏽，還往油漆底下擴散。':'一個月後，鐵板沒有變化。');if(mark(rs))found()};
+ $('#fx').onclick=()=>{sc=[];rs=0;f();m('鏽清乾淨、油漆補好了。')};f();m('現在油漆層是完整的。')}},
+
+both:{n:'火與鏽比一比',st:6,q:'火和鏽，真的沒有關係嗎？',tag:'換個情境',c:'#6fc0f0',html:()=>`${head('both','火燒得又快又亮，鏽長得又慢又安靜。把前面找到的證據放在一起，看看它們有沒有相同的地方。')}
+<div class="step"><p>目前的線索：<span class="chip" id="vc"></span></p><p id="vm" class="read" aria-live="polite">點選線索該放的區域。</p><div class="venn" id="vn"><button class="a" data-z="0"><strong>只有燃燒</strong></button><button class="m" data-z="1"><strong>兩個都有</strong></button><button class="b" data-z="2"><strong>只有鐵生鏽</strong></button></div></div>
+${line('both')}
+${more('鐵生鏽後，會變重還是變輕？','<p>先回想「再罩一次」那一站，科學家秤金屬時的發現，再打開答案。</p><details><summary class="btn" style="display:inline-block;font-size:1rem">看解釋</summary><p style="margin-top:.8rem">會變重。鐵和空氣中的氧結合成了鐵鏽，多出來的就是氧的重量。如果鏽屑掉下來，剩下的鐵塊才會變輕。</p></details>')}`,
+init(){const c=[['會消耗氧氣',1,'罩住的蠟燭會熄滅，泡醋鋼絲絨的瓶裡水面會上升，都是證據。'],['看得到火光',0,'生鏽不會發光。'],['水會讓它更容易發生',2,'水反而常用來滅火。'],['需要達到燃點',0,'鋼絲絨放在教室裡就會生鏽。'],['會放出熱',1,'生鏽也會放熱，只是太慢，平常感覺不到。'],['產生紅褐色、易碎的物質',2,'那就是鐵鏽。'],['隔絕空氣就能阻止',1,'蓋鍋蓋滅火、塗油漆防鏽，道理相通。']];let i=0;
+ const f=()=>$('#vc').textContent=i<c.length?c[i][0]:'全部完成';
+ $('#vn').onclick=e=>{const b=e.target.closest('button');if(!b||i>=c.length)return;if(+b.dataset.z===c[i][1]){b.insertAdjacentHTML('beforeend',`<span>${c[i][0]}</span>`);$('#vm').innerHTML=`<span class="good">放對了。</span>${c[i][2]}`;i++;f();if(i===c.length)finish('both')}else $('#vm').innerHTML='<span class="bad">不是這一區。</span>回想前面的實驗再選一次。'};f()}},
+quiz:{n:'情境挑戰',q:'換個情境，還會判斷嗎？',d:'八個生活情境，檢查自己學會了多少。',c:'#ffd978',html:()=>`<div><h2>情境挑戰</h2><p class="lead">每題只能選一次，選完會看到解釋。</p><p class="read" id="sco" aria-live="polite"></p></div><div id="qs"></div>`,
+init(){const Q=[
+['露營時炭火快熄了，阿哲拿扇子對著它搧風，火又旺了起來。主要原因是？',['風把木炭吹乾了','風帶來更多氧氣','風讓木炭的燃點變高'],1,'搧風讓空氣流通，補充燃燒需要的氧氣。'],
+['小組想知道「醋的多寡會不會影響生鏽」。哪一種做法最公平？',['一團滴 5 滴醋，一團滴 20 滴醋，其他都相同','一團滴醋放戶外，一團滴水放室內','一團用新的，一團用已經生鏽的'],0,'只有醋的量不同，結果的差別才能說是醋的量造成的。'],
+['某瓶氣體讓點燃的線香立刻熄滅。可以確定什麼？',['它是純氧氣','它不能幫助線香燃燒','它是普通空氣'],1,'熄滅表示它不助燃。但光靠這個還不能確定是氮氣或二氧化碳。'],
+['同一個打火機，很快就能點燃紙，卻很難點燃木炭。為什麼？',['木炭不是可燃物','木炭周圍沒有氧氣','木炭的燃點比紙高'],2,'木炭要更高的溫度才會開始燃燒，需要加熱久一點。'],
+['炒菜時鍋中的油起火，第一個動作應該是？',['蓋上鍋蓋','倒水進去','打開抽油煙機'],0,'鍋蓋能隔絕氧氣。倒水會讓熱油噴濺，火勢更大。'],
+['沉在深海、氧氣很少的鐵船，常比擱淺在沙灘上的鐵船鏽得慢。主要原因是？',['深海沒有水','深海的氧氣比較少','深海的鐵不會和任何東西作用'],1,'生鏽同時需要水和氧氣，缺少氧氣就會變慢。'],
+['爺爺的鐵鋤頭用完後，怎麼收最不容易生鏽？',['泡在水桶裡','沾著濕泥土靠牆放','洗淨擦乾，抹一層薄油'],2,'擦乾去掉水分，薄油再隔絕水和空氣。'],
+['下面哪一個是燃燒和生鏽的共同點？',['都會冒出火焰','都會和氧氣作用','都要達到燃點'],1,'兩者都和氧氣作用，一個快、一個慢。']];let done=0,ok=0;
+ const sc=()=>$('#sco').textContent=done<Q.length?`已作答 ${done}／${Q.length} 題，答對 ${ok} 題`:`完成！${Q.length} 題答對 ${ok} 題。${ok===8?'全部答對！':'看看答錯那幾題的解釋，再回去做一次實驗。'}`;
+ $('#qs').innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="ex" aria-live="polite" hidden></p></div>`).join('');
+ $('#qs').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const el=b.closest('.q'),q=Q[el.dataset.i],r=+b.dataset.j===q[2];done++;ok+=r;$$('button',el).forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('y')});if(!r)b.classList.add('n');const p=$('.ex',el);p.hidden=false;p.innerHTML=`<span class="${r?'good':'bad'}">${r?'答對了。':'答錯了。'}</span>${q[3]}`;sc();if(done===Q.length)finish('quiz')};sc()}}
+};
+const ORDER=['home','air','know','make','oxy','fire','tube','rust','save','both','quiz'];
+/* 課程地圖：沿用「燃燒與氧氣：防災實驗手冊」的板書推導寫法
+   s 板書句子、p 頁碼、h [問題, 做法, [站點, 位置]]、n 到下一階的推論 */
+const B=a=>`<button class="blank" data-a="${a}" aria-label="點開答案">？</button>`;
+const MAP=[
+{s:`燃燒需要（${B('空氣')}）`,p:'課本 108–111 頁｜習作 50–51 頁',n:'進一步追問',h:[
+ ['實驗：蠟燭罩杯','罩住後，火焰會如何變化？',['air','']],
+ ['換成大杯子呢？','怎樣比較才公平？',['air','v1']]]},
+{s:`燃燒需要空氣中的（${B('某個物質：O₂ 氧氣')}）`,p:'課本 112–113、128–129 頁｜習作 52 頁',n:'歸納收斂',h:[
+ ['如何知道？','再罩一次／燃素之爭',['know','']],
+ ['如何製造？','金針菇＋雙氧水',['make','']],
+ ['如何檢測？','線香放入前後比較',['oxy','']],
+ ['哪一瓶才是它？','三個沒有標籤的瓶子',['oxy','mb']]]},
+{s:`燃燒的條件（${B('可燃物、助燃物 O₂、達到燃點')}）`,p:'課本 114–117 頁｜習作 53 頁',n:'換一個現象：沒有火，鐵也會變',h:[
+ ['紙點得著，木炭為什麼點不著？','調整材料和溫度',['fire','']],
+ ['如何滅火？','拿掉三個條件的其中一個',['fire','ex']],
+ ['火災的種類？','每種火都能用水滅嗎？',['fire','kd']],
+ ['油鍋起火怎麼辦？','排出正確的處理順序',['fire','pan']]]},
+{s:`鐵生鏽會用掉空氣中的（${B('O₂ 氧氣')}）`,p:'課本 124–125 頁｜習作 56 頁',n:'進一步追問',h:[
+ ['泡醋和沒泡醋？','倒蓋在水裡，比水位',['tube','']],
+ ['瓶裡少了什麼？','用燭火檢驗',['tube','']]]},
+{s:`鐵生鏽還需要（${B('水')}）`,p:'課本 118–123 頁｜習作 54–55 頁',n:'反過來想',h:[
+ ['只有氧氣就夠嗎？','滴水和不滴水',['rust','']],
+ ['換成醋或鹽水呢？','只改變一個條件',['rust','']]]},
+{s:`防鏽就是隔絕（${B('水和氧氣')}）`,p:'課本 126–127 頁｜習作 57 頁',n:'歸納收斂',h:[
+ ['油漆刮傷了會怎樣？','刮一下，再淋雨',['save','']],
+ ['如何防鏽？','欄杆、鏈條、剪刀各用什麼方法？',['save','cl']]]},
+{s:`燃燒和生鏽都是物質和（${B('氧氣')}）的作用，一個（${B('快')}）、一個（${B('慢')}）`,p:'課本 130–131 頁｜習作 58–59 頁',h:[
+ ['火與鏽，哪裡一樣？','把線索分類',['both','']],
+ ['換個情境，還會判斷嗎？','八題生活情境',['quiz','']]]}];
+let at='';
+let DONE=new Set();try{DONE=new Set(JSON.parse(localStorage.getItem('fire-rust-done')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('fire-rust-done',JSON.stringify([...DONE]))}catch(e){}};
+const finish=k=>{DONE.add(k);save();tick()};
+const tick=()=>$$('#tabs button').forEach(b=>b.textContent=(DONE.has(b.dataset.go)?'✓ ':'')+S[b.dataset.go].n);
+
+/* ---------- 導覽 ---------- */
+$('#tabs').innerHTML=ORDER.slice(1).map(k=>`<button data-go="${k}" style="--c:${S[k].c}">${S[k].n}</button>`).join('');
+tick();
+function show(k,focus){if(!S[k])k='home';timers.forEach(clearInterval);timers=[];const i=ORDER.indexOf(k),p=ORDER[i-1],n=ORDER[i+1];
+ main.innerHTML=`<section class="st ${S[k].cls||''}">${S[k].html()}</section>`;S[k].init();paginate(k,p,n);if(!i)$('#tabs').scrollLeft=0;$$('#tabs button').forEach(b=>{const on=b.dataset.go===k;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(on)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-40});
+ $('#revealAll').textContent='揭曉板書';$('#resetAll').textContent=k==='home'?'全部重設':'重設本站';$('#revealAll').hidden=!$('.blank');if(focus){scrollTo(0,0);main.focus({preventScroll:true});if(at){const x=$('#'+at),j=PS.findIndex(q=>q[1].contains(x));if(j>=0)pane(j);at=''}}}
+const cur=()=>location.hash.slice(1)||'home';
+addEventListener('hashchange',()=>show(cur(),true));
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){at=g.dataset.at||'';if(cur()===g.dataset.go)show(cur(),true);else location.hash=g.dataset.go;return}
+ const b=e.target.closest('.blank');if(b){setBlank(b,!b.classList.contains('open'));return}
+ const o=e.target.closest('.pred .opts button');if(o){const p=o.closest('.pred');$$('.opts button',p).forEach(x=>x.setAttribute('aria-pressed',x===o));$('.msg',p).className='msg note';$('.msg',p).textContent='已記下你的預測，按「下一步」做實驗找證據。';$('.locked').hidden=true;$('.gate').hidden=false;hint('實驗');return}
+ const f=e.target.closest('.inf .opts button');if(f){const d=f.closest('.inf'),r=f.dataset.i===d.dataset.ans,p=$('.pred'),g=$('.opts [aria-pressed=true]',p);$$('.opts button',d).forEach(x=>x.setAttribute('aria-pressed',x===f));if(r)finish(cur());
+  $('.out',d).innerHTML=r?`<span class="good">推論成立。</span>${d.dataset.ok}<br><span class="note">你原本預測「${g.textContent}」，和結果${g.dataset.i===p.dataset.ans?'相符':'不同'}。${p.dataset.why}</span>`:`<span class="bad">證據不支持這個說法。</span>${d.dataset.hint}`}
+});
+function setBlank(b,on){b.classList.toggle('open',on);b.textContent=on?b.dataset.a:'？';b.setAttribute('aria-label',on?b.dataset.a:'點開答案')}
+$('#revealAll').onclick=e=>{const all=$$('.blank'),on=all.some(b=>!b.classList.contains('open'));all.forEach(b=>setBlank(b,on));e.target.textContent=on?'遮住板書':'揭曉板書'};
+$('#resetAll').onclick=()=>{if(cur()==='home')DONE.clear();else DONE.delete(cur());save();tick();show(cur(),true)};
+show(cur());
+</script>
+</body>
+</html>

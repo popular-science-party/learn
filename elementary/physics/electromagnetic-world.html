@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>奇妙的電磁世界課程流程</title>
-<meta name="claude:search" content="國小六年級自然課的課程流程互動網頁，主題是指北針與地磁、電磁鐵、電磁作用與生活的關係。打開先看到課程地圖，列出 14 站的問題和課本、習作頁碼，點卡片進站。每站有可以操作的動畫、點開才出現的重點，部分實驗要先預測；還有三次紀錄算平均和折線圖、科學家的發現、無線充電。最後有概念圖填空、概念接龍和小測驗。畫面是米色底、紅藍黃三原色和粗黑框的幾何海報風。">
+<meta name="claude:search" content="國小六年級自然課的課程流程互動網頁，主題是指北針與地磁、電磁鐵、電磁作用與生活的關係。打開先看到課程地圖，列出 14 站的問題和課本、習作頁碼，點卡片進站；每個活動附科學史卡片，從吉爾伯特、奧斯特、安培到法拉第，可連到 LIS 影片。每站有可以操作的動畫、點開才出現的重點，部分實驗要先預測；還有三次紀錄算平均和折線圖、科學家的發現和 LIS 影片連結、無線充電。最後有概念圖填空、概念接龍和小測驗。畫面是米色底、紅藍黃三原色和粗黑框的幾何海報風。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -44,6 +44,17 @@ button:hover{background:var(--yel)}button:disabled{opacity:.4;cursor:default}
 .cards .done i{background:var(--ink);color:#fff}.cards strong{line-height:1.35}.cards span{font-size:max(14px,.86em);line-height:1.45}.cards small{grid-column:2;font-size:14px;color:var(--soft)}
 .join{margin:0 0 0 28px;padding:16px 0 16px 34px;border-left:8px solid var(--ink);position:relative;font-weight:700;max-width:none}
 .join::after{content:"";position:absolute;left:-18px;bottom:-1px;border:14px solid transparent;border-bottom:0;border-top:16px solid var(--ink)}
+/* history lane (LIS) */
+.his{grid-column:1/-1;border-top:4px solid var(--ink);background:var(--ink);color:#fff;padding:14px 16px 16px}
+.his>p{margin:0 0 12px;max-width:none;line-height:1.5}.his>p b{color:var(--yel);margin-right:.6em}
+.his>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;align-items:start}
+.his details{background:#fff;color:var(--ink);border:3px solid #fff}.his details[open]{border-color:var(--yel)}
+.his summary{cursor:pointer;padding:10px 12px;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;line-height:1.45}.his summary::-webkit-details-marker{display:none}
+.his summary::after{content:"＋";font-weight:900;grid-column:2;grid-row:1}.his [open] summary::after{content:"－"}
+.his summary:hover{background:var(--yel)}.his summary span{grid-column:1/-1}.his summary small{font-size:14px;font-weight:500;margin-left:.5em}
+.his details>div{padding:10px 12px 12px;border-top:3px solid var(--ink)}.his details p{margin:0 0 8px;line-height:1.55}.his .con{font-weight:700;color:#a3211a}
+.his details a{display:inline-block;color:var(--blue,#1f4ea3);font-weight:700;padding:6px 0;margin-right:16px}
+.his summary:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
 .home #map{display:none}
 @media(max-width:860px){.act{grid-template-columns:minmax(0,1fr)}.act>header{border-right:0;border-bottom:4px solid var(--ink);padding:10px 14px}.act>header h3{margin-bottom:.2em}.secs{padding:12px}.join{margin-left:18px;padding-left:24px}}
 /* station */
@@ -133,6 +144,8 @@ const WV=[['無線電波','廣播、無線通訊。'],['微波','微波爐、無
 const WC=['#c9d8f2','#9fbbe8','#f3a59f','#ffe58a','#c9b1e6','#d9d9d9'];
 const CH=['地磁讓指北針指向南北','通電的電線能讓指針偏轉','線圈裡放鐵棒，通電變成電磁鐵','改變電流方向，磁極會對調','增加圈數或串聯電池，磁力變強','電磁鐵用在起重機和馬達','生活中也常用到電磁波'],CO=[4,1,6,0,3,5,2];
 const HS=[['奧斯特發現，通電的電線會讓磁針偏轉','1820 年'],['安培研究通電的線圈，發現磁性更集中','接續奧斯特的研究'],['斯特金把導線繞在鐵棒上通電，發明電磁鐵','1825 年前後'],['法拉第反過來利用磁產生電，做出發電裝置','1831 年']],HO=[2,0,3,1];
+/* scientist path: name, puzzle, what he tried, finding, LIS page */
+const LS=[['奧斯特','電和磁有沒有關係？','把通電的電線放在指北針旁邊，仔細看指針。','電流會產生磁','https://lis.org.tw/posts/127','指針動得很小時，他接著做了什麼？'],['安培','指針偏轉有沒有規律？','一次改變一個條件，比較電流方向和指針偏轉方向。','知道電流方向，就能判斷磁的方向','https://lis.org.tw/posts/128','他怎麼用右手記住這個規律？'],['法拉第','電能產生磁，磁能不能產生電？','用線圈反覆試，注意指針在什麼時候才動。','磁在改變時，會產生電流','https://lis.org.tw/posts/272','磁鐵停著不動時，有沒有電流？']];
 /* concept map: group, before, after, answer */
 const MG=[['地磁','#1f4ea3'],['指北針','#1f4ea3'],['通電的電線','#d42e24'],['電磁鐵','#d42e24']],
 MP=[[0,'靠近地理北極的是地磁','極。','S'],[0,'靠近地理南極的是地磁','極。','N'],[1,'指針是用','做成的。','磁鐵'],[2,'通電後，能讓指北針的指針','。','偏轉'],[2,'漆包線圈裡加入鐵棒，會變成','。','電磁鐵'],[3,'繞線圈時，要保持','。','同一方向'],[3,'磁力變強：增加線圈的','。','圈數'],[3,'磁力變強：增加電池的','數量。','串聯'],[3,'磁極對調：改變','。','電流方向']],
@@ -146,11 +159,27 @@ const stage=id=>`<div class="stage"><svg id="sv-${id}" viewBox="0 0 520 330" rol
 const sorter=id=>`<div class="sort">${SORT[id][2].map((x,i)=>`<div><span>${x[0]}</span><div class="o">${SORT[id][0].map((o,j)=>`<button data-so="${id}" data-i="${i}" data-j="${j}" aria-label="${x[0]}：${SORT[id][1][j]}">${o}</button>`).join('')}</div><small id="so-${id}-${i}" aria-live="polite"></small></div>`).join('')}</div>`;
 const body={compass:stage('compass'),earth:stage('earth'),coil:stage('coil'),
 record:`<div class="row"><button data-rk="coil">實驗一：線圈圈數</button><button data-rk="batt">實驗二：串聯電池數</button></div><h3>這些是哪一種變因？</h3><div id="vr-coil">${sorter('varc')}</div><div id="vr-batt">${sorter('varb')}</div><div id="tb"></div><div class="stage"><svg id="sv-record" viewBox="0 0 520 330" role="img"></svg></div><p class="say" id="say-record" aria-live="polite"></p>`,
-story:`<div class="chain">${HO.map(k=>`<button data-hs="${k}"><i></i><span>${HS[k][0]}<small></small></span></button>`).join('')}</div><p class="say" id="say-hs" aria-live="polite"></p><h3>無線充電</h3>`+stage('story'),current:stage('current')+`<h3 id="sd-t"></h3><div class="stage"><svg id="sv-side" viewBox="0 0 520 400" role="img" aria-label="電線側面剖視圖"></svg></div><p class="say" id="say-side" aria-live="polite"></p><p class="h">綠色箭頭表示磁場方向，不是真的有東西在流動。地磁也會影響指針，所以指針不會完全轉到磁場箭頭的方向。</p>`,make:stage('make'),pole:stage('pole'),force:stage('force')+'<div id="log"></div>',compare:sorter('compare'),use:stage('use')+'<h3>有沒有用到電磁鐵？</h3>'+sorter('use'),safe:sorter('safe'),
+story:`<div class="chain">${HO.map(k=>`<button data-hs="${k}"><i></i><span>${HS[k][0]}<small></small></span></button>`).join('')}</div><p class="say" id="say-hs" aria-live="polite"></p><h3>跟著三位科學家想一想</h3><div class="mp" style="--c:#1f4ea3">${LS.map((x,i)=>`<div><h3>${i+1}　${x[0]}</h3><p style="line-height:1.6"><b>難題：</b>${x[1]}</p><p style="line-height:1.6"><b>做法：</b>${x[2]}</p><p style="line-height:1.6"><b>發現：</b>${x[3]}</p><p style="line-height:1.6"><b>看影片找答案：</b>${x[5]}</p><a href="${x[4]}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 0;font-weight:700">看 LIS 影片：${x[0]}</a></div>`).join('')}</div><p class="h">影片由 LIS 情境科學教材製作，點連結會前往 LIS 網站。影片原本以國中程度為主，可以挑片段看。</p><h3>無線充電</h3>`+stage('story'),current:stage('current')+`<h3 id="sd-t"></h3><div class="stage"><svg id="sv-side" viewBox="0 0 520 400" role="img" aria-label="電線側面剖視圖"></svg></div><p class="say" id="say-side" aria-live="polite"></p><p class="h">綠色箭頭表示磁場方向，不是真的有東西在流動。地磁也會影響指針，所以指針不會完全轉到磁場箭頭的方向。</p>`,make:stage('make'),pole:stage('pole'),force:stage('force')+'<div id="log"></div>',compare:sorter('compare'),use:stage('use')+'<h3>有沒有用到電磁鐵？</h3>'+sorter('use'),safe:sorter('safe'),
 wave:`<div class="stage"><svg id="sv-wave" viewBox="0 0 520 200" role="img" aria-label="電磁波波長由長到短"></svg><div class="wave">${WV.map((w,i)=>`<button data-w="${i}" style="background:${WC[i]}">${w[0]}</button>`).join('')}</div><div class="row"><p class="say" id="say-wave" aria-live="polite"></p></div></div>`};
 $('#map').innerHTML=Z.map((z,k)=>`<div class="zone ${z[1]}"><b>${z[0]}<small>${z[3]}</small></b><div class="nodes">${ST.map((s,i)=>s[1]===k?`<a href="#${s[0]}"><i>${i+1}</i>${s[2]}</a>`:'').join('')}</div></div>`).join('');
 const sno=id=>ST.findIndex(s=>s[0]===id);
-const home=`<section data-st="home" class="band"><div class="wrap"><div class="top"><div><h2>課程地圖</h2><p>從上往下就是上課的順序。每張卡片是一站，寫著那一站要解決的問題，點卡片就能進去。</p></div><div class="row"><p class="say" id="prog" style="margin:0"></p><button class="go" id="cont"></button></div></div>${CM.map((g,k)=>`<div class="act"><header class="${Z[k][1]}"><h3>${Z[k][0].split('　').map((t,j)=>j?t:Z[k][0].includes('　')?`<span>${t}</span>`:t).join('')}</h3><small>${Z[k][3]}</small></header><div class="secs">${g.map(([t,ids])=>`<div class="sec" style="--n:${ids.length}"><b>${t}</b><div class="cards">${ids.map(id=>{const n=sno(id),s=ST[n];return `<a href="#${id}"><i>${n+1}</i><strong>${s[2]}</strong><span>${s[3]}</span><small>${PG[id].replace('｜','<br>')}</small></a>`}).join('')}</div></div>`).join('')}</div></div>${k<CM.length-1?`<p class="join">${ST[sno(CM[k+1][0][1][0])-1][6]}</p>`:''}`).join('')}</div></section>`;
+/* history lane: one per activity. [name, year, question, what they did, concept, station, YouTube id of the LIS episode] */
+const LH=[
+['1820 年以前，多數科學家認為電和磁是兩回事。',[
+ ['吉爾伯特','1600 年','摩擦過的琥珀會吸東西，它和磁鐵一樣嗎？','他比較琥珀和磁鐵，發現兩者吸東西的情形不同。他也提出，地球本身就像一塊大磁鐵。','電和磁的表現不同；地球有磁性','earth','Jal7irC3Gcw'],
+ ['格雷','1729 年','電只能待在摩擦過的東西上嗎？','他讓帶電的東西接觸別的物體，發現電可以傳過去，而且金屬比較容易讓電通過。','有些材料容易導電，有些不容易','coil','YO7Png0sE7o'],
+ ['杜菲','1733 年','帶電的東西，為什麼有時相吸、有時相斥？','他摩擦玻璃和琥珀等物體來比較，發現電有兩種。','同種電相斥，異種電相吸','', 'Yt542UWAk0k'],
+ ['庫侖','1785 年','電的吸力和斥力有多大，能測量嗎？','他用細線吊起橫桿做成扭秤，從扭轉的角度測出微小的力。','帶電愈多，力愈大；距離愈遠，力愈小','','cG2-tifycnQ']]],
+['1820 年，一根轉動的磁針把電和磁連在一起。',[
+ ['奧斯特','1820 年','電能不能變成磁？','他多年來替金屬通電，再檢查金屬有沒有磁性，都沒有成功。後來他發現，電線正在通電時，旁邊的磁針轉動了。','電流會產生磁性（電流磁效應）','current','pw8L33IQAYk','LIS 影片譯作「厄斯特」'],
+ ['安培','1820 年','磁針偏轉的方向有沒有規律？','他反覆改變電流方向，找出用右手判斷的方法。他又掛起兩條通電的電線，看到它們像磁鐵一樣相吸或相斥。','電流方向決定磁針偏轉的方向；兩線電流同向相吸，反向相斥','pole','oFrjvhFR71s'],
+ ['歐姆','1827 年','電流的大小由什麼決定？','他用實驗和數學找出電流的規律，起初不受重視，後來才得到肯定。','同一條電路，電池串聯愈多，電流愈大','force','UUBnXXMLnqg']]],
+['知道電能生磁以後，法拉第想讓它動起來。',[
+ ['法拉第：馬達','1821 年','電線的磁和磁鐵的磁，能不能讓東西一直轉？','他讓通電的電線繞著磁鐵轉動，做出馬達的原型。他也不完全同意安培的解釋，決定用實驗找答案。','電流的磁和磁鐵互相作用，能產生轉動','use','y7QxI0503-8']]],
+['最後，法拉第把問題反過來問。',[
+ ['法拉第：電磁感應','1831 年','電能生磁，那麼磁能不能生電？','他發現磁鐵放著不動沒有電流，靠近或遠離線圈時才有。他還撒上鐵粉，讓看不見的磁力現出一條條的線。','磁的變化能讓線圈產生電流（電磁感應），發電機和無線充電都用到它','story','8HFwX_TTYK4']]]];
+const lane=k=>`<div class="his"><p><b>科學史</b>${LH[k][0]}</p><div>${LH[k][1].map(h=>`<details><summary><strong>${h[0]}<small>${h[1]}</small></strong><span>${h[2]}</span></summary><div><p>${h[3]}</p><p class="con">${h[4]}</p>${h[5]?`<a href="#${h[5]}">到第 ${sno(h[5])+1} 站做做看</a>`:''}<a href="https://www.youtube.com/watch?v=${h[6]}" target="_blank" rel="noopener">看 LIS 影片</a>${h[7]?`<br><small>${h[7]}</small>`:''}</div></details>`).join('')}</div></div>`;
+const home=`<section data-st="home" class="band"><div class="wrap"><div class="top"><div><h2>課程地圖</h2><p>從上往下就是上課的順序。每張卡片是一站，寫著那一站要解決的問題，點卡片就能進去。黑色的「科學史」是當時科學家的疑問，先想想看，再點開看他們的發現。</p></div><div class="row"><p class="say" id="prog" style="margin:0"></p><button class="go" id="cont"></button></div></div>${CM.map((g,k)=>`<div class="act"><header class="${Z[k][1]}"><h3>${Z[k][0].split('　').map((t,j)=>j?t:Z[k][0].includes('　')?`<span>${t}</span>`:t).join('')}</h3><small>${Z[k][3]}</small></header><div class="secs">${g.map(([t,ids])=>`<div class="sec" style="--n:${ids.length}"><b>${t}</b><div class="cards">${ids.map(id=>{const n=sno(id),s=ST[n];return `<a href="#${id}"><i>${n+1}</i><strong>${s[2]}</strong><span>${s[3]}</span><small>${PG[id].replace('｜','<br>')}</small></a>`}).join('')}</div></div>`).join('')}</div>${lane(k)}</div>${k<CM.length-1?`<p class="join">${ST[sno(CM[k+1][0][1][0])-1][6]}</p>`:''}`).join('')}</div></section>`;
 $('#main').innerHTML=home+ST.map((s,i)=>{
  const P=PRE[s[0]],lab=P?`<div class="pre"><p>先預測：${P[0]}</p><div class="row">${P[1].map((o,j)=>`<button data-p="${s[0]}" data-j="${j}">${o}</button>`).join('')}<button data-p="${s[0]}" data-j="-1">先不預測</button></div><small id="pr-${s[0]}" aria-live="polite"></small></div><div id="lab-${s[0]}">${body[s[0]]}</div>`:body[s[0]];
  const head=`<h2>${s[3]}</h2><span class="pg">${PG[s[0]]}</span><p>${s[4]}</p>`,prev=(i?`<button data-go="${ST[i-1][0]}">上一站</button>`:'')+'<button data-go="home">課程地圖</button>';
@@ -298,7 +327,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.w){S.w=+d.w;D.wave()}
  else if(d.ch){const k=+d.ch;if(S.ch.includes(k))return;if(k===S.ch.length)S.ch.push(k);else{b.classList.add('wrong');$('#say-ch').textContent='還沒輪到這一個，想想上課先學了什麼。';setTimeout(()=>b.classList.remove('wrong'),700);return}}
  else if(b.id==='all')S.open=[...new Set([...S.open,...$$(`[data-st="${S.at}"] [data-key]`).map(x=>x.dataset.key)])];
- else if(b.id==='reset'){if(b.dataset.sure){S=fresh();delete b.dataset.sure;b.textContent='全部重設';b.classList.remove('go');Object.values(D).forEach(f=>f());location.hash='home';go('home')}else{b.dataset.sure=1;b.textContent='再按一次，清除全部作答';b.classList.add('go');setTimeout(()=>{delete b.dataset.sure;b.textContent='全部重設';b.classList.remove('go')},4000)}return}
+ else if(b.id==='reset'){if(b.dataset.sure){S=fresh();delete b.dataset.sure;b.textContent='全部重設';b.classList.remove('go');Object.values(D).forEach(f=>f());$$('.his details').forEach(d=>d.open=false);location.hash='home';go('home')}else{b.dataset.sure=1;b.textContent='再按一次，清除全部作答';b.classList.add('go');setTimeout(()=>{delete b.dataset.sure;b.textContent='全部重設';b.classList.remove('go')},4000)}return}
  else return;
  save();paint()});
 document.addEventListener('change',e=>{const n=e.target.dataset.mp;if(n==null)return;S.mp[n]=e.target.value;save();paint()});

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山上的水</title>
+<meta name="claude:search" content="六年級自然互動上課頁，對應南一六上第 1 單元活動 1「大氣中的水」，課本 14 到 23 頁。內容有雲和霧、錐形瓶造霧、雨雪雹、露和霜、水循環，每一段都是先猜、再操作、再填重點，最後有測驗。畫面是國家公園復古海報風。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body,h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+svg,canvas{display:block;max-width:100%}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.blank{display:inline;border:0;padding:.05em .3em;margin:0 .12em;background:var(--blank-bg);color:transparent;border-bottom:.14em solid var(--blank-line);font-weight:inherit;line-height:1.3;border-radius:0}
+.blank.on{background:none;color:var(--blank-ink);border-color:transparent;font-weight:700}
+[data-lock].locked{opacity:.38;pointer-events:none}
+input[type=range]{--p:50%;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:var(--tr,8px);border-radius:var(--trr,0);background:linear-gradient(to right,var(--fill) var(--p),var(--rail) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--th,26px);height:var(--th,26px);margin-top:calc((var(--tr,8px) - var(--th,26px))/2);border-radius:var(--thr,50%);background:var(--thumb);border:var(--thb,0)}
+input[type=range]::-moz-range-track{height:var(--tr,8px);border-radius:var(--trr,0);background:var(--rail)}
+input[type=range]::-moz-range-progress{height:var(--tr,8px);border-radius:var(--trr,0);background:var(--fill)}
+input[type=range]::-moz-range-thumb{width:var(--th,26px);height:var(--th,26px);border-radius:var(--thr,50%);background:var(--thumb);border:var(--thb,0)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.nb{white-space:nowrap}
+p,li{text-wrap:pretty}
+
+:root{--night:#0d2e33;--deep:#165058;--teal:#1f737b;--mint:#86bfa8;--straw:#f4dc93;--sun:#ea5a2c;--snow:#fdf6e0;--focus:#ea5a2c;
+--blank-bg:#0d2e3322;--blank-line:#0d2e33;--blank-ink:#b23a12;--fill:#ea5a2c;--rail:#0d2e3355;--thumb:#ea5a2c;--thb:4px solid #fdf6e0;--th:32px;--tr:6px}
+html{font-size:clamp(17px,11px + .52vw,25px);background:var(--night)}
+body{font-family:"Noto Sans TC",sans-serif;font-weight:500;line-height:1.75;color:var(--night);overflow-x:hidden}
+h1,h2{font-family:"WDXL Lubrifont TC","Noto Sans TC",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+strong{font-weight:900}
+/* 海報 */
+.poster{position:relative;height:min(100svh,62rem);min-height:36rem;background:#1f737b;color:var(--snow);display:flex;flex-direction:column}
+.poster>svg{position:absolute;inset:0;width:100%;height:100%}
+.poster h1{position:relative;font-size:clamp(5rem,13.5vw,14rem);padding:.28em .32em 0;letter-spacing:.01em}
+.poster .sub{position:relative;padding:.2rem 0 0 clamp(1.7rem,4.6vw,4.7rem);font-weight:700;font-size:1.1rem}
+.deck{position:relative;margin-top:auto;background:var(--night);display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:1rem 2.6rem;padding:1.1rem clamp(1.2rem,4.4vw,4.5rem) 1.3rem;align-items:start;--rail:#fdf6e055;--blank-line:var(--snow)}
+.deck label{font-weight:700;display:flex;justify-content:space-between;gap:1rem}
+.deck output{font-weight:900;color:var(--straw)}
+.view{font-weight:700;line-height:1.55;min-height:4.7em}
+.view b{display:block;font-family:"WDXL Lubrifont TC";font-weight:400;font-size:2rem;line-height:1.15;color:var(--straw)}
+#fog{transition:opacity .5s}#cl{transition:transform .6s cubic-bezier(.3,.8,.3,1)}#hiker{transition:transform .25s}
+/* 每一段 */
+section{position:relative;padding:5.5rem clamp(1.2rem,4.4vw,4.5rem) 8.5rem}
+.ridge{position:absolute;left:0;bottom:-1px;width:100%;height:6.5rem}
+.wrap{max-width:92rem;margin:auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem clamp(1.6rem,4vw,4.5rem);align-items:start}
+.wrap>header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.6rem}
+h2{font-size:clamp(2.7rem,5.8vw,5.6rem)}
+.pg{font-weight:700}
+.lead{grid-column:1/-1;max-width:36em}
+.fig{border:.6rem solid var(--snow);background:var(--mint);position:relative}
+.fig svg,.fig canvas{width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.ctl label{width:100%;font-weight:700;display:flex;justify-content:space-between}
+.ctl button,.pre-o button,.q-o button,.tools button{min-height:46px;padding:.35rem 1rem;border:3px solid currentColor;background:transparent;font-weight:700;line-height:1.35;text-align:left}
+.ctl button[aria-pressed=true],.pre-o button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:var(--snow)}
+.ctl .go{background:var(--sun);border-color:var(--sun);color:#200a02}
+.say{margin-top:.8rem;font-weight:700;min-height:3.4em}
+.pre-q{font-weight:900;font-size:1.22rem;line-height:1.5}
+.pre-o{display:grid;gap:.5rem;margin:.8rem 0}
+.pre-o .right,.q-o .right{background:var(--straw)!important;color:var(--night)!important;border-color:var(--night)!important}
+.txt{border:0;background:none;text-decoration:underline;text-underline-offset:.25em;font-weight:900;min-height:44px;padding:0 .4em}
+.keys{margin-top:1.8rem;border-top:4px solid currentColor}
+.keys li{padding:.75rem 0;border-bottom:1.5px solid color-mix(in srgb,currentColor 40%,transparent)}
+table{border-collapse:collapse;width:100%;margin-top:1rem;font-size:.94rem}
+th,td{border-bottom:1.5px solid color-mix(in srgb,currentColor 45%,transparent);padding:.5rem .4rem;text-align:left;vertical-align:top}th{font-weight:900}
+.dark{color:var(--snow);--blank-bg:#fdf6e022;--blank-line:#fdf6e0;--blank-ink:#f4dc93;--rail:#fdf6e055;--focus:#f4dc93}
+.dark .ctl button[aria-pressed=true],.dark .pre-o button[aria-pressed=true]{background:var(--snow);border-color:var(--snow);color:var(--night)}
+.dark .ctl .go{background:var(--sun);border-color:var(--sun);color:#200a02}
+#s2{background:var(--straw)}#s3{background:var(--mint)}#s4{background:var(--deep)}#s5{background:var(--night)}
+#quiz{background:var(--sun);color:#200a02;padding-bottom:3rem;--focus:#0d2e33}
+#quizbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:2.4rem clamp(1.6rem,4vw,4.5rem);max-width:92rem;margin:2rem auto 0}
+.q-t{font-weight:900;font-size:1.12rem;line-height:1.5}.q-o{display:grid;gap:.45rem;margin:.7rem 0}.q-o button:disabled{cursor:default;opacity:1}.q-o .wrong{text-decoration:line-through}
+.tools{max-width:92rem;margin:3rem auto 0;border-top:4px solid;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center}
+.tools p{flex:1 1 16em;font-weight:700}
+#drop{transition:transform 1.1s cubic-bezier(.4,.1,.3,1)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.wrap .side{display:contents}.wrap .pre{order:1}.wrap .main{order:2}.wrap .keys{order:3;margin-top:0}
+.poster{height:auto;min-height:100svh}.deck{grid-template-columns:1fr;gap:.2rem;margin-top:54svh}.view{min-height:6.4em;padding-top:.5rem}section{padding-top:3.5rem}.ridge{height:4.5rem}section{padding-bottom:6.5rem}}
+</style>
+</head>
+<body>
+<header class="poster" id="s1">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="高山海報：登山者沿山稜往上走，雲在山腰">
+    <rect width="1600" height="900" fill="#1f737b"/><path d="M0 230H1600V900H0z" fill="#4b9a92"/><path d="M0 360H1600V900H0z" fill="#86bfa8"/><path d="M0 480H1600V900H0z" fill="#c9d79c"/><path d="M0 590H1600V900H0z" fill="#f4dc93"/>
+    <circle cx="1210" cy="330" r="128" fill="#ea5a2c"/>
+    <path d="M0 640 150 560 260 600 420 480 560 590 700 520 1000 640 1180 500 1330 590 1450 520 1600 610V900H0z" fill="#5fa39a"/>
+    <path d="M330 900 470 760 540 720 610 640 690 520 740 470 800 340 850 250 890 300 930 330 985 450 1050 520 1110 640 1200 700 1300 810 1420 900z" fill="#165058"/>
+    <path d="M850 250 890 300 930 330 985 450 1050 520 1110 640 1200 700 1300 810 1420 900H900L940 760 880 640 920 520 860 400z" fill="#0d3a41"/>
+    <path d="M850 250 800 340 772 402 800 390 820 420 842 380 862 412 884 372 912 398 948 376 930 330 890 300z" fill="#fdf6e0"/><path d="M850 250 890 300 930 330 948 376 912 398 884 372 862 412 860 400z" fill="#bcd5c4"/>
+    <g id="cl"></g>
+    <g id="hiker"><circle cx="0" cy="-49" r="8.5" fill="#f3b98a"/><path d="M-10-52a10 10 0 0 1 19-3l7 2v3h-26z" fill="#ea5a2c"/><path d="M-8-40H8L10-16H-7z" fill="#ea5a2c"/><path d="M-19-41h12v22h-12z" fill="#f4dc93"/><path d="M-6-17H3L0 0h-8zM3-17h7l6 17H8z" fill="#fdf6e0"/><path d="M7-35 21-24M21-34V1" stroke="#fdf6e0" stroke-width="3.4" fill="none"/></g>
+    <g id="pines" fill="#0d2e33"></g>
+    <rect id="fog" width="1600" height="900" fill="#fdf6e0" opacity="0"/>
+  </svg>
+  <h1>山上的水</h1>
+  <p class="sub">六上第 1 單元・大氣中的水　<span style="white-space:nowrap">課本 14–23 頁</span></p>
+  <div class="deck">
+    <div><label for="alt">登山者走到多高 <output id="altv"></output></label><input id="alt" type="range" min="0" max="3400" step="50" value="600"></div>
+    <div><label for="hum">山腳的空氣 <output id="humv"></output></label><input id="hum" type="range" min="0" max="2" step="1" value="1"></div>
+    <p class="view" id="view" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+<section id="s2">
+  <div class="wrap">
+    <header><h2>霧，在瓶子裡也做得出來嗎？</h2><p class="pg">課本 14–17 頁・習作 2–3 頁</p></header>
+    <p class="lead">從山腳看是雲，走進去就變成霧。它們其實是同一種東西。用錐形瓶做一團看看，缺了哪一樣就做不出來？</p>
+    <div class="main"><div class="fig"><svg id="flask" viewBox="0 0 700 460" role="img" aria-label="錐形瓶造霧實驗"></svg></div>
+      <div class="ctl" data-lock="fog"><button type="button" id="fh" aria-pressed="false">倒入 70℃ 熱水</button><button type="button" id="fs" aria-pressed="false">放進點燃的線香</button><button type="button" id="fi" aria-pressed="false">瓶口蓋上冰袋</button><button type="button" class="go" id="fgo">等一下，再看瓶口</button></div>
+      <p class="say" id="fsay" aria-live="polite"></p>
+      <table><thead><tr><th>熱水</th><th>線香的煙</th><th>冰袋</th><th>瓶口內的霧</th></tr></thead><tbody id="frec"><tr><td colspan="4">做一次就會記一列</td></tr></tbody></table></div>
+    <div class="side"><div data-pre="fog"></div>
+      <ul class="keys"><li>空氣裡的水大部分是看不見的<span class="nb"><button type="button" class="blank" data-a="水蒸氣" aria-label="填空，按一下看答案"><span>　　　</span></button>。</span></li><li>水蒸氣遇冷，附著在灰塵、煙這些小顆粒上，<span class="nb"><button type="button" class="blank" data-a="凝結" aria-label="填空，按一下看答案"><span>　　</span></button></span>成小水滴；這種小顆粒叫做<span class="nb"><button type="button" class="blank" data-a="凝結核" aria-label="填空，按一下看答案"><span>　　　</span></button>。</span></li><li>飄浮在高空的叫做<span class="nb"><button type="button" class="blank" data-a="雲" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>飄浮在地面附近的叫做<span class="nb"><button type="button" class="blank" data-a="霧" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>雲和霧看得見，所以它們是<span class="nb"><button type="button" class="blank" data-a="小水滴或冰晶" aria-label="填空，按一下看答案"><span>　　　　　　</span></button>，</span>不是水蒸氣。</li></ul></div>
+  </div>
+  <svg class="ridge" data-c="#86bfa8" preserveAspectRatio="none"></svg>
+</section>
+<section id="s3">
+  <div class="wrap">
+    <header><h2>從雲裡掉下來，會變成什麼？</h2><p class="pg">課本 18 頁</p></header>
+    <p class="lead">雲裡的小水滴和冰晶愈聚愈大，重到飄不住就往下掉。掉下來的路上經過多冷、多暖的空氣，決定了我們在地面看到什麼。</p>
+    <div class="main"><div class="fig"><canvas id="rain" width="1200" height="760" role="img" aria-label="雲中冰晶落下的模擬"></canvas></div>
+      <div class="ctl" data-lock="rain"><label for="gt">地面的氣溫 <output id="gtv"></output></label><input id="gt" type="range" min="-6" max="32" value="22"><button type="button" id="conv" aria-pressed="false">空氣上下對流很旺盛</button></div>
+      <p class="say" id="rsay" aria-live="polite"></p></div>
+    <div class="side"><div data-pre="rain"></div>
+      <ul class="keys"><li>小水滴直接落下，或冰晶在半路<span class="nb"><button type="button" class="blank" data-a="融化成水" aria-label="填空，按一下看答案"><span>　　　　</span></button>，</span>落到地面是<span class="nb"><button type="button" class="blank" data-a="雨" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>冰晶一路都沒有融化，直接落到地面是<span class="nb"><button type="button" class="blank" data-a="雪" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>小水滴在空中凝固成冰粒落下來是<span class="nb"><button type="button" class="blank" data-a="冰雹" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>偶爾出現在<span class="nb"><button type="button" class="blank" data-a="春、夏季" aria-label="填空，按一下看答案"><span>　　　　</span></button></span>對流旺盛的時候。</li></ul></div>
+  </div>
+  <svg class="ridge" data-c="#165058" preserveAspectRatio="none"></svg>
+</section>
+<section id="s4" class="dark">
+  <div class="wrap">
+    <header><h2>杯子外面的水，從哪裡來？</h2><p class="pg">課本 19–21 頁・習作 4–5 頁</p></header>
+    <p class="lead">三個一樣的鋼杯，裝一樣多的水，放在同一間教室。只改變杯子裡的溫度，看看外壁有什麼變化。</p>
+    <div class="main"><div class="fig"><svg id="cup" viewBox="0 0 700 440" role="img" aria-label="鋼杯外壁觀察"></svg></div>
+      <div class="ctl" data-lock="cup"><button type="button" id="ci" aria-pressed="false">加冰塊</button><button type="button" id="cs" aria-pressed="false">加食鹽</button><button type="button" class="go" id="cgo">靜置幾分鐘再看</button></div>
+      <p class="say" id="csay" aria-live="polite"></p>
+      <table><thead><tr><th>杯子裡</th><th>杯中溫度</th><th>外壁</th></tr></thead><tbody id="crec"></tbody></table></div>
+    <div class="side"><div data-pre="cup"></div>
+      <ul class="keys"><li>這個實驗的操縱變因是<span class="nb"><button type="button" class="blank" data-a="溫度" aria-label="填空，按一下看答案"><span>　　</span></button>。</span>杯子大小、水量、靜置時間都要<span class="nb"><button type="button" class="blank" data-a="相同" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>水蒸氣碰到比較冷的物體表面，凝結成小水滴，叫做<span class="nb"><button type="button" class="blank" data-a="露" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>物體表面低於<span class="nb"><button type="button" class="blank" data-a="0℃" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>水蒸氣會變成冰晶，叫做<span class="nb"><button type="button" class="blank" data-a="霜" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>水蒸氣沒有經過液態，直接變成固態，叫做<span class="nb"><button type="button" class="blank" data-a="凝華" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li></ul></div>
+  </div>
+  <svg class="ridge" data-c="#0d2e33" preserveAspectRatio="none"></svg>
+</section>
+<section id="s5" class="dark">
+  <div class="wrap">
+    <header><h2>帶一滴水，走一圈回到海裡</h2><p class="pg">課本 22–23 頁・習作 6–7 頁</p></header>
+    <div class="main"><div class="fig"><svg id="cyc" viewBox="0 0 1000 560" role="img" aria-label="水循環風景：海、雲、高山積雪、河流、地下水和森林"></svg></div>
+      <p class="say" id="wsay" aria-live="polite"></p>
+      <div class="ctl" id="wbtn" data-lock="cyc"></div></div>
+    <div class="side"><div data-pre="cyc"></div>
+      <ul class="keys"><li>地表的水受熱<span class="nb"><button type="button" class="blank" data-a="蒸發" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>植物的水從葉子<span class="nb"><button type="button" class="blank" data-a="蒸散" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>都變成水蒸氣。</li><li>水蒸氣上升遇冷，<span class="nb"><button type="button" class="blank" data-a="凝結" aria-label="填空，按一下看答案"><span>　　</span></button></span>或<span class="nb"><button type="button" class="blank" data-a="凝華" aria-label="填空，按一下看答案"><span>　　</span></button></span>成雲。</li><li>雨、雪、雹落回地面，匯集成河流，或<span class="nb"><button type="button" class="blank" data-a="滲入" aria-label="填空，按一下看答案"><span>　　</span></button></span>地下。</li><li>水就這樣在空氣和地表之間不停<span class="nb"><button type="button" class="blank" data-a="循環" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>也帶來各種天氣。</li></ul></div>
+  </div>
+  <svg class="ridge" data-c="#ea5a2c" preserveAspectRatio="none"></svg>
+</section>
+<section id="quiz">
+  <div class="wrap"><header><h2>下山前，考考自己</h2><p class="pg" id="score" aria-live="polite"></p></header></div>
+  <ol id="quizbox"></ol>
+  <div class="tools"><p>換下一個班上課時，按「全部重來」就會清空猜想、填空和測驗。畫面裡的數字是模擬值，實際結果以你們的實驗為準。</p><button type="button" id="showall">填空全部揭曉</button><button type="button" id="reset">全部重來</button></div>
+</section>
+</main>
+<script>
+const PAGE='water';
+const PRE={
+fog:{q:'只有熱水和冰袋，沒有放線香，瓶口會怎樣？',o:['霧一樣濃','只有淡淡一點','什麼都沒有'],a:1,w:'水蒸氣有遇冷，但少了煙的小顆粒可以附著，很難聚成明顯的霧。'},
+rain:{q:'地面 22℃ 時，雲裡的冰晶掉到地面會是什麼？',o:['雪','雨','冰雹'],a:1,w:'冰晶掉進 0℃ 以上的空氣就融化了，到地面已經是雨。'},
+cup:{q:'鋼杯外壁的小水滴是哪裡來的？',o:['杯子裡的水滲出來','空氣裡的水蒸氣','冰塊融化流下來'],a:1,w:'鋼杯不會漏水。是杯子外面空氣中的水蒸氣，碰到冷杯壁才變成水滴。'},
+cyc:{q:'一滴水要回到海裡，是不是只有一條路？',o:['只有一條','有好幾條'],a:1,w:'可以下雨後流進河，可以變成雪再融化，也可以滲入地下或被植物吸收再蒸散。'}};
+const QUIZ=[
+{q:'爬山時走進一片白茫茫，頭髮上有小水珠。這片白茫茫是什麼？',o:['水蒸氣','小水滴聚成的霧','煙'],a:1,w:'水蒸氣看不見。看得見、會沾溼頭髮的是小水滴。'},
+{q:'實驗時在瓶裡放線香，目的是什麼？',o:['讓水更熱','提供水蒸氣附著的小顆粒','讓瓶子有香味'],a:1,w:'煙的小顆粒就是凝結核。'},
+{q:'想在鋼杯外壁做出霜，杯子裡要放什麼？',o:['室溫水','水加冰塊','水加冰塊再加食鹽'],a:2,w:'加食鹽可以讓杯中溫度降到 0℃ 以下。'},
+{q:'雪和雨最大的差別是什麼？',o:['雪的冰晶落地前沒有融化','雪不是從雲來的','雪比較重'],a:0,w:'兩種都來自雲，差別在路上有沒有融化。'},
+{q:'冬天清晨車窗上的霜，是怎麼變出來的？',o:['雨水結冰','水蒸氣直接變成冰晶','雪飄到車窗上'],a:1,w:'氣態直接變固態，就是凝華。'},
+{q:'植物把水送回空氣中，叫做什麼？',o:['蒸散','降水','匯集'],a:0,w:'水從葉子變成水蒸氣離開植物，叫做蒸散。'}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,a={},h='')=>{const n=document.createElement(t);for(const k in a)n.setAttribute(k,a[k]);n.innerHTML=h;return n};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const KEY='psp-'+PAGE;
+let S={pre:{},open:[],quiz:{}};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* 只有看得到的時候才跑動畫 */
+function loop(node,fn){
+  let on=false,last=0;
+  const f=t=>{if(!on)return;fn(clamp((t-last)/1000,0,.05),t/1000);last=t;requestAnimationFrame(f)};
+  new IntersectionObserver(e=>{
+    const v=e[e.length-1].isIntersecting;
+    if(v&&!on){on=true;last=performance.now();requestAnimationFrame(f)}else if(!v)on=false;
+  }).observe(node);
+}
+function rangeFill(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+document.addEventListener('input',e=>{if(e.target.type==='range')rangeFill(e.target)});
+
+/* 一組按鈕選一個 */
+function pick(box,cb){
+  const bs=$$('button',box);
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)});
+}
+function toggle(b,cb){b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);cb(v)}}
+const isOn=b=>b.getAttribute('aria-pressed')==='true';
+
+/* 填空 */
+function setBlank(b,on){
+  b.classList.toggle('on',on);
+  b.firstChild.textContent=on?b.dataset.a:'　'.repeat(clamp(b.dataset.a.length,2,9));
+  b.setAttribute('aria-label',on?b.dataset.a:'填空，按一下看答案');
+}
+const blanks=$$('.blank');
+blanks.forEach((b,i)=>{
+  setBlank(b,S.open.includes(i));
+  b.onclick=()=>{
+    const on=!b.classList.contains('on');
+    setBlank(b,on);
+    S.open=S.open.filter(x=>x!==i);
+    if(on)S.open.push(i);
+    save();
+  };
+});
+
+/* 猜想：選了才打開實驗，做完再對 */
+function drawPre(box){
+  const id=box.dataset.pre,c=PRE[id],v=S.pre[id];
+  box.innerHTML='';
+  box.className='pre'+(v!=null?' done':'');
+  box.append(el('p',{class:'pre-q'},c.q));
+  const o=el('div',{class:'pre-o',role:'group','aria-label':'你的猜想'});
+  c.o.forEach((t,i)=>{
+    const b=el('button',{type:'button','aria-pressed':v===i},t);
+    b.onclick=()=>{S.pre[id]=i;S['see_'+id]=0;save();drawPre(box)};
+    o.append(b);
+  });
+  box.append(o);
+  const m=el('p',{class:'pre-m','aria-live':'polite'});
+  if(v==null)m.textContent='先選一個猜想，實驗就會打開。';
+  else if(!S['see_'+id]){
+    m.textContent='記住你的猜想，動手試完再回來對。';
+    const b=el('button',{type:'button',class:'txt'},'我做完了，對答案');
+    b.onclick=()=>{S['see_'+id]=1;save();drawPre(box)};
+    m.append(b);
+  }else{
+    m.innerHTML=`<strong>${v===c.a?'猜對了。':'和猜的不一樣，答案是「'+c.o[c.a]+'」。'}</strong>${c.w}`;
+    $$('button',o)[c.a].classList.add('right');
+  }
+  box.append(m);
+  $$(`[data-lock="${id}"]`).forEach(n=>{n.classList.toggle('locked',v==null);n.inert=v==null});
+}
+const drawAllPre=()=>$$('[data-pre]').forEach(drawPre);
+
+/* 測驗 */
+function drawQuiz(){
+  const box=$('#quizbox');
+  if(!box)return;
+  box.innerHTML='';
+  let n=0,r=0;
+  QUIZ.forEach((q,i)=>{
+    const v=S.quiz[i],li=el('li',{class:'q'+(v!=null?' done':'')});
+    li.append(el('p',{class:'q-t'},q.q));
+    const o=el('div',{class:'q-o'});
+    q.o.forEach((t,j)=>{
+      const b=el('button',{type:'button'},t);
+      if(v!=null){b.disabled=true;if(j===q.a)b.className='right';else if(j===v)b.className='wrong'}
+      b.onclick=()=>{S.quiz[i]=j;save();drawQuiz()};
+      o.append(b);
+    });
+    li.append(o);
+    if(v!=null){n++;if(v===q.a)r++;li.append(el('p',{class:'q-w'},(v===q.a?'答對了。':'再想想：')+q.w))}
+    box.append(li);
+  });
+  $('#score').textContent=n<QUIZ.length?`做了 ${n} 題，還有 ${QUIZ.length-n} 題`:`${QUIZ.length} 題答對 ${r} 題`;
+}
+
+/* 給下一個班用 */
+function wireTools(){
+  const a=$('#showall'),z=$('#reset');
+  a.onclick=()=>{
+    const on=blanks.some(b=>!b.classList.contains('on'));
+    blanks.forEach(b=>setBlank(b,on));
+    S.open=on?blanks.map((_,i)=>i):[];
+    save();
+    a.textContent=on?'填空全部蓋回':'填空全部揭曉';
+  };
+  let t;
+  z.onclick=()=>{
+    if(z.dataset.sure){
+      clearTimeout(t);
+      z.removeAttribute('data-sure');
+      z.textContent='全部重來';
+      S={pre:{},open:[],quiz:{}};
+      save();
+      blanks.forEach(b=>setBlank(b,false));
+      a.textContent='填空全部揭曉';
+      drawAllPre();
+      drawQuiz();
+      if(window.onReset)onReset();
+      scrollTo({top:0});
+    }else{
+      z.dataset.sure=1;
+      z.textContent='再按一次就清空';
+      t=setTimeout(()=>{z.removeAttribute('data-sure');z.textContent='全部重來'},3000);
+    }
+  };
+}
+addEventListener('DOMContentLoaded',()=>{$$('input[type=range]').forEach(rangeFill);drawAllPre();drawQuiz();wireTools()});
+
+/* 松樹與山稜 */
+const pine=(x,y,h)=>`<path d="M${x} ${y-h}l${h*.17} ${h*.34}h-${h*.07}l${h*.15} ${h*.28}h-${h*.08}l${h*.17} ${h*.38}h-${h*.68}l${h*.17}-${h*.38}h-${h*.08}l${h*.15}-${h*.28}h-${h*.07}z"/>`;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+$('#pines').innerHTML=Array.from({length:46},(_,i)=>{const x=i*36-10,d=Math.abs(x-800)/800;return pine(x,915,70+rnd()*55+d*d*170)}).join('');
+$$('.ridge').forEach((s,k)=>{s.setAttribute('viewBox','0 0 1600 120');const c=s.dataset.c;let d='M0 120V'+(60+k*6),x=0,up=k%2;while(x<1600){x+=70+rnd()*110;d+=`L${Math.min(1600,x)} ${up?14+rnd()*30:62+rnd()*34}`;up=!up}
+ s.innerHTML=`<g fill="${c}"><path d="${d}V120z"/></g>`});
+/* 1 雲和霧 */
+const puff=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/>`;
+$('#cl').innerHTML=`<g fill="#bcd5c4">${puff(-60,-60,560,56)}${puff(1000,-74,700,58)}${puff(420,-44,420,46)}</g><g fill="#fdf6e0">${puff(-120,-100,430,54)}${puff(160,-126,330,50)}${puff(390,-84,360,52)}${puff(700,-104,330,46)}${puff(930,-124,420,56)}${puff(1220,-92,470,56)}${puff(620,-40,470,42)}</g>`;
+const ridgePts=[[0,470,772],[500,560,705],[1000,625,618],[1500,682,533],[2000,735,475],[2500,776,392],[3000,817,310],[3400,848,253]];
+const HUM=[['很乾',2500],['普通',1500],['很潮溼',500]];
+function hill(){const a=+$('#alt').value,h=HUM[+$('#hum').value],base=h[1];let i=0;while(i<ridgePts.length-2&&ridgePts[i+1][0]<a)i++;const p=ridgePts[i],q=ridgePts[i+1],t=(a-p[0])/(q[0]-p[0]);
+ const yOf=m=>{let j=0;while(j<ridgePts.length-2&&ridgePts[j+1][0]<m)j++;const u=ridgePts[j],v=ridgePts[j+1];return lerp(u[2],v[2],(m-u[0])/(v[0]-u[0]))};
+ $('#hiker').setAttribute('transform',`translate(${lerp(p[1],q[1],t)+15} ${lerp(p[2],q[2],t)+3}) scale(1.15)`);
+ $('#cl').style.transform=`translateY(${yOf(base)}px)`;$('#altv').textContent=a+' 公尺';$('#humv').textContent=h[0];
+ const T=(26-a*.006).toFixed(0),inn=a>=base&&a<=base+650;$('#fog').style.opacity=inn?.5:0;
+ $('#view').innerHTML=a<base?`<b>抬頭看，是雲</b>這裡 ${T}℃。水蒸氣升到大約 ${base} 公尺才冷到變成小水滴，雲在你的頭上。`:inn?`<b>你走進霧裡了</b>這裡 ${T}℃。同一片白，山腳的人說是雲，你在裡面說是霧。`:`<b>雲在腳下</b>這裡 ${T}℃。你已經走出那一層，低頭看到的是雲海。`}
+$('#alt').oninput=$('#hum').oninput=hill;hill();
+/* 2 錐形瓶 */
+const fk=$('#flask');
+fk.innerHTML=`<rect width="700" height="460" fill="#165058"/><rect y="395" width="700" height="65" fill="#ea5a2c"/><clipPath id="fc"><path d="M308 78h84v92l118 208q8 20-16 20H206q-24 0-16-20l118-208z"/></clipPath>
+<path d="M308 78h84v92l118 208q8 20-16 20H206q-24 0-16-20l118-208z" fill="#1f737b"/><g clip-path="url(#fc)"><rect id="fw" x="150" y="318" width="400" height="90" fill="#86bfa8"/><g id="fv" fill="#fdf6e0"></g></g>
+<path d="M298 72h104M308 78v92L190 378q-8 20 16 20h288q24 0 16-20L392 170V78" fill="none" stroke="#fdf6e0" stroke-width="7" stroke-linejoin="round"/>
+<g id="fst" opacity="0"><path d="M356 30v150" stroke="#f4dc93" stroke-width="6"/><circle cx="356" cy="182" r="6" fill="#ea5a2c"/><path d="M356 176c-24-22 20-36 0-60" stroke="#c9d79c" stroke-width="4" fill="none"/></g>
+<g id="fic" opacity="0"><path d="M246 62q0-44 50-44h108q50 0 50 44 0 34-54 32-50 16-100 0-54 2-54-32z" fill="#bcd5c4"/><path d="m284 42 24-10 16 20-22 14zM340 32l28 4-4 24-26-2zM386 38l24 6-8 22-22-8z" fill="#fdf6e0"/></g>`;
+$('#fv').innerHTML=Array.from({length:44},()=>`<circle cx="${280+rnd()*140}" cy="${90+rnd()*200}" r="${10+rnd()*24}"/>`).join('');$('#fv').style.cssText='opacity:0;transition:opacity 1.6s';
+let frows=[];
+function fset(){const h=isOn($('#fh'));$('#fst').setAttribute('opacity',+isOn($('#fs')));$('#fic').setAttribute('opacity',+isOn($('#fi')));$('#fw').setAttribute('fill',h?'#f4a261':'#86bfa8');$('#fv').style.opacity=0;$('#fsay').textContent=(h?'瓶裡是 70℃ 的熱水，水蒸氣很多。':'瓶裡是冷水，水蒸氣很少。')+'調好之後按「等一下，再看瓶口」。'}
+['#fh','#fs','#fi'].forEach(i=>toggle($(i),fset));
+$('#fgo').onclick=()=>{const h=isOn($('#fh')),s=isOn($('#fs')),i=isOn($('#fi'));const v=h&&i?(s?2:1):h&&s?1:0,n=['幾乎沒有','淡淡的','濃濃的'][v];$('#fv').style.opacity=[.02,.16,.62][v];
+ $('#fsay').textContent=v===2?'瓶口內出現濃濃的白霧：水蒸氣多、有冷的地方、又有小顆粒可以附著。':!h?'冷水的水蒸氣太少，看不到霧。':!i?'沒有冰袋降溫，水蒸氣很難變成小水滴。':'少了線香的煙，水蒸氣沒有東西可以附著，霧很淡。';
+ const k=[h,s,i].join();if(!frows.some(r=>r.k===k))frows.push({k,h,s,i,n});drawF()};
+const yn=v=>v?'有':'沒有';function drawF(){$('#frec').innerHTML=frows.length?frows.map(r=>`<tr><td>${yn(r.h)}</td><td>${yn(r.s)}</td><td>${yn(r.i)}</td><td><strong>${r.n}</strong></td></tr>`).join(''):'<tr><td colspan="4">做一次就會記一列</td></tr>'}fset();
+/* 3 雨雪雹 */
+const rc=$('#rain'),g=rc.getContext('2d'),GY=690,CY=150,TOP=6000,drops=Array.from({length:120},()=>({x:rnd()*1200,y:CY+rnd()*(GY-CY),r:.7+rnd()*.7,p:rnd()*6}));
+let gT=22,hail=false;const yM=m=>GY-m/TOP*(GY-CY);
+function kind(){return gT<=0?'snow':hail&&gT>=15?'hail':'rain'}
+function rsay(){$('#gtv').textContent=gT+'℃';const m=Math.max(0,Math.round(gT/.6)*100);const k=kind();
+ $('#rsay').textContent=k==='snow'?'從雲到地面都在 0℃ 以下，冰晶一路沒有融化：下雪了。':k==='hail'?'強烈的上升氣流把冰粒一再往上推，愈長愈大，還來不及融化就掉到地面：下冰雹。':`大約 ${m} 公尺以下的空氣高於 0℃，冰晶掉到這裡就融化：下雨。`+(hail?'天氣不夠暖，對流長不出冰雹。':'')}
+function rdraw(dt,t){const k=kind(),zy=gT>0?yM(gT*1000/6):GY;g.fillStyle='#1f737b';g.fillRect(0,0,1200,760);g.fillStyle='#4b9a92';g.fillRect(0,300,1200,460);if(gT>0){g.fillStyle='#c9d79c';g.fillRect(0,zy,1200,760)}
+ g.fillStyle=gT<=0?'#bcd5c4':'#5fa39a';g.beginPath();g.moveTo(0,640);[[180,520],[300,590],[520,440],[700,600],[880,500],[1040,590],[1200,520]].forEach(p=>g.lineTo(...p));g.lineTo(1200,760);g.lineTo(0,760);g.fill();
+ g.fillStyle=gT<=0?'#fdf6e0':'#165058';g.fillRect(0,GY,1200,70);
+ for(const d of drops){const ice=d.y<zy;let v=k==='hail'?(260+140*d.r)*(Math.sin(t*1.4+d.p)>.25&&d.y<470?-.6:1.25):ice?70*d.r:430*d.r;d.y+=v*dt;if(d.y>GY){d.y=CY-10;d.x=rnd()*1200}if(d.y<CY-20)d.y=CY-20;
+  const x=d.x+(ice&&k!=='hail'?Math.sin(t+d.p)*16:0);
+  if(k==='hail'){g.fillStyle='#fdf6e0';g.beginPath();g.arc(x,d.y,6+8*d.r*(d.y-CY)/(GY-CY)+2,0,7);g.fill()}
+  else if(ice){g.strokeStyle='#fdf6e0';g.lineWidth=2.6;const s=8*d.r;g.beginPath();for(let i=0;i<3;i++){const a=i*Math.PI/3+d.p;g.moveTo(x-Math.cos(a)*s,d.y-Math.sin(a)*s);g.lineTo(x+Math.cos(a)*s,d.y+Math.sin(a)*s)}g.stroke()}
+  else{g.strokeStyle='#165058';g.lineWidth=4;g.beginPath();g.moveTo(x,d.y);g.lineTo(x-3,d.y+20*d.r);g.stroke()}}
+ g.fillStyle='#fdf6e0';[[-60,60,420],[250,30,380],[520,70,460],[860,40,420]].forEach(([x,y,w])=>{g.beginPath();g.roundRect(x,y,w,86,43);g.fill()});g.fillStyle='#bcd5c4';[[60,110,420],[600,120,520]].forEach(([x,y,w])=>{g.beginPath();g.roundRect(x,y,w,54,27);g.fill()});
+ if(gT>0){g.strokeStyle='#ea5a2c';g.lineWidth=5;g.beginPath();g.moveTo(0,zy);g.lineTo(1200,zy);g.stroke();g.fillStyle='#ea5a2c';g.fillRect(28,zy-26,196,52);g.fillStyle='#200a02';g.font='900 30px "Noto Sans TC"';g.textBaseline='middle';g.fillText('0℃ 的高度',44,zy+1)}}
+$('#gt').oninput=e=>{gT=+e.target.value;rsay();if(CALM)rdraw(0,1)};toggle($('#conv'),v=>{hail=v;rsay();if(CALM)rdraw(0,1)});rsay();if(CALM)rdraw(0,1);else loop(rc,rdraw);
+/* 4 鋼杯 */
+const cp=$('#cup');let dews='',fros='';for(let i=0;i<70;i++){const a=rnd()*7,r=Math.sqrt(rnd())*118,x=520+Math.cos(a)*r,y=210+Math.sin(a)*r;dews+=`<ellipse cx="${x}" cy="${y}" rx="${3+rnd()*7}" ry="${4+rnd()*9}"/>`}for(let i=0;i<120;i++){const a=rnd()*7,r=Math.sqrt(rnd())*126,x=520+Math.cos(a)*r,y=210+Math.sin(a)*r,s=6+rnd()*9;fros+=`<path d="M${x-s} ${y}h${2*s}M${x-s/2} ${y-s*.87}l${s} ${s*1.74}M${x+s/2} ${y-s*.87}l${-s} ${s*1.74}"/>`}
+cp.innerHTML=`<rect width="700" height="440" fill="#86bfa8"/><rect y="352" width="700" height="88" fill="#f4dc93"/><path d="M96 150h216l-10 210q-2 16-20 16H126q-18 0-20-16z" fill="#bcd5c4"/><path d="M250 150h62l-10 210q-2 16-20 16h-46z" fill="#7da79c"/><path d="M312 190h40q18 0 18 18v64q0 18-18 18h-44" fill="none" stroke="#7da79c" stroke-width="14"/><ellipse cx="204" cy="150" rx="108" ry="22" fill="#165058"/><ellipse cx="204" cy="154" rx="94" ry="15" fill="#4b9a92"/>
+<g id="cice" fill="#fdf6e0" opacity="0"><path d="m130 146 26-16 22 14-24 16zM186 150l28-20 24 16-26 18zM246 146l20-12 16 14-20 10z"/></g><g id="csal" fill="#ea5a2c" opacity="0"><circle cx="150" cy="158" r="3"/><circle cx="182" cy="164" r="3"/><circle cx="214" cy="162" r="3"/><circle cx="244" cy="162" r="3"/><circle cx="198" cy="144" r="3"/></g>
+<rect x="196" y="24" width="18" height="140" rx="9" fill="#fdf6e0"/><rect id="cth" x="202" width="6" fill="#ea5a2c"/><path d="M268 262 420 114M268 282 420 306" stroke="#0d2e33" stroke-width="3"/><circle cx="520" cy="210" r="140" fill="#0d2e33"/><circle cx="520" cy="210" r="130" fill="#bcd5c4"/><path d="M520 80a130 130 0 0 1 0 260q50-130 0-260z" fill="#9cc0b1"/><g id="cdew" fill="#1f737b" style="opacity:0;transition:opacity 1.4s">${dews}</g><g id="cfro" stroke="#fdf6e0" stroke-width="3" style="opacity:0;transition:opacity 1.4s">${fros}</g><text id="ctx" x="224" y="60" font-size="34" font-weight="900" fill="#0d2e33" font-family="Noto Sans TC"></text>`;
+const cups=[['室溫水',25,'沒有變化'],['加冰塊',4,'小水滴（像露）'],['加冰塊和食鹽',-8,'冰晶（像霜）']],seen=new Set();
+const cidx=()=>isOn($('#ci'))?(isOn($('#cs'))?2:1):0;
+function cset(){const T=cups[cidx()][1];$('#cice').setAttribute('opacity',+isOn($('#ci')));$('#csal').setAttribute('opacity',+isOn($('#cs')));$('#ctx').textContent=T+'℃';const h=(T+15)*2.6;$('#cth').setAttribute('y',158-h);$('#cth').setAttribute('height',h);$('#cdew').style.opacity=$('#cfro').style.opacity=0;$('#csay').textContent=isOn($('#cs'))&&!isOn($('#ci'))?'只加食鹽，溫度幾乎沒變，要有冰塊才會明顯降溫。':`杯中溫度 ${T}℃。按「靜置幾分鐘再看」，用放大鏡觀察外壁。`}
+toggle($('#ci'),cset);toggle($('#cs'),cset);
+$('#cgo').onclick=()=>{const i=cidx();$('#cdew').style.opacity=+(i===1);$('#cfro').style.opacity=+(i===2);seen.add(i);$('#csay').textContent=['外壁乾乾的。杯子和教室一樣溫，水蒸氣沒有遇冷。','外壁出現小水滴。杯壁比室溫低，但是高於 0℃。','外壁出現白色冰晶。杯壁低於 0℃，水蒸氣直接變成冰。'][i];drawC()};
+function drawC(){$('#crec').innerHTML=cups.map((c,i)=>`<tr><td>${c[0]}</td><td>${seen.has(i)?c[1]+'℃':'？'}</td><td><strong>${seen.has(i)?c[2]:'？'}</strong></td></tr>`).join('')}cset();drawC();
+/* 5 水循環 */
+$('#cyc').innerHTML=`<rect width="1000" height="560" fill="#1f737b"/><path d="M0 130h1000v430H0z" fill="#4b9a92"/><path d="M0 230h1000v330H0z" fill="#86bfa8"/><circle cx="150" cy="120" r="58" fill="#ea5a2c"/>
+<path d="M330 420 470 330 560 360 700 200 790 110 850 180 1000 260V560H330z" fill="#165058"/><path d="M790 110 740 158l28-4 18 24 22-26 26 20 16 8z" fill="#fdf6e0"/><path d="M790 110 850 180 1000 260V560H820L800 380 830 280z" fill="#0d3a41"/>
+<path d="M280 440Q420 400 520 420T1000 380V560H280z" fill="#c9d79c"/><path d="M280 500H1000V560H280z" fill="#d99a4e"/><path d="M330 530q70-16 140 0t140 0 140 0 140 0 110 0" stroke="#1f737b" stroke-width="12" fill="none"/>
+<path d="M812 330Q740 372 690 384T520 418 340 446L300 462 560 444Q700 420 760 396T840 336z" fill="#86bfa8"/><path d="M0 430H270Q330 440 350 470L330 560H0z" fill="#0d2e33"/><path d="M0 452q40-12 80 0t80 0 80 0 80 0" stroke="#86bfa8" stroke-width="5" fill="none"/>
+<g fill="#0d2e33">${[600,636,672,650,618].map((x,i)=>pine(x,496-(i%2)*8,74+i*6)).join('')}</g><g fill="#fdf6e0"><rect x="420" y="70" width="240" height="46" rx="23"/><rect x="480" y="42" width="150" height="46" rx="23"/><rect x="540" y="92" width="200" height="38" rx="19"/></g>
+<g id="drop"><path d="M0-30C10-12 18-4 18 8A18 18 0 0 1-18 8C-18-4-10-12 0-30z" fill="#ea5a2c" stroke="#fdf6e0" stroke-width="4"/></g>`;
+const ST={sea:['大海',150,470],vap:['水蒸氣（看不見）',330,250],cld:['雲',560,96],gnd:['下雨後的地面',480,425],snw:['高山積雪',790,160],riv:['河流',690,392],und:['地下水',560,530],tre:['森林裡的樹',650,440]};
+const ACT=['蒸發','蒸散','凝結或凝華','下雨','下雪','融化','匯集成河','滲入地下','植物吸收','流回大海'];
+const GO={sea:{蒸發:'vap'},vap:{凝結或凝華:'cld'},cld:{下雨:'gnd',下雪:'snw'},gnd:{匯集成河:'riv',滲入地下:'und',蒸發:'vap',植物吸收:'tre'},snw:{融化:'riv'},riv:{流回大海:'sea',蒸發:'vap',滲入地下:'und'},und:{植物吸收:'tre',流回大海:'sea'},tre:{蒸散:'vap'}};
+let at='sea',path=['大海'];
+function wat(msg){const s=ST[at];$('#drop').style.transform=`translate(${s[1]}px,${s[2]}px)`;$('#wsay').innerHTML=msg||`現在在<strong>${s[0]}</strong>。接下來會發生什麼事？<br>走過：${path.slice(-7).join(' → ')}`}
+ACT.forEach(a=>{const b=el('button',{type:'button'},a);b.onclick=()=>{const n=GO[at][a];if(!n){wat(`現在在<strong>${ST[at][0]}</strong>，這時候沒辦法「${a}」。再想想看。`);return}at=n;path.push(ST[n][0].replace('（看不見）',''));if(at==='sea'){const k=path.length-1;wat(`回到大海了，這一圈走了 <strong>${k}</strong> 步：${path.join(' → ')}。還有別條路嗎？`);path=['大海']}else wat()};$('#wbtn').append(b)});wat();
+function onReset(){frows=[];drawF();seen.clear();drawC();at='sea';path=['大海'];wat();$$('.ctl button[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',false));fset();cset();hail=false;rsay()}
+</script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讀天氣圖</title>
+<meta name="claude:search" content="六年級自然互動上課頁，對應南一六上第 1 單元活動 2、3「天氣圖與天氣變化」「認識颱風」，課本 24 到 37 頁。整頁是一張海圖，可以拖動高低氣壓看等壓線、推動冷暖氣團看鋒面、疊合衛星雲圖、播放凱米颱風路徑，還有防颱準備分類和測驗。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body,h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+svg,canvas{display:block;max-width:100%}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.blank{display:inline;border:0;padding:.05em .3em;margin:0 .12em;background:var(--blank-bg);color:transparent;border-bottom:.14em solid var(--blank-line);font-weight:inherit;line-height:1.3;border-radius:0}
+.blank.on{background:none;color:var(--blank-ink);border-color:transparent;font-weight:700}
+[data-lock].locked{opacity:.38;pointer-events:none}
+input[type=range]{--p:50%;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:var(--tr,8px);border-radius:var(--trr,0);background:linear-gradient(to right,var(--fill) var(--p),var(--rail) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--th,26px);height:var(--th,26px);margin-top:calc((var(--tr,8px) - var(--th,26px))/2);border-radius:var(--thr,50%);background:var(--thumb);border:var(--thb,0)}
+input[type=range]::-moz-range-track{height:var(--tr,8px);border-radius:var(--trr,0);background:var(--rail)}
+input[type=range]::-moz-range-progress{height:var(--tr,8px);border-radius:var(--trr,0);background:var(--fill)}
+input[type=range]::-moz-range-thumb{width:var(--th,26px);height:var(--th,26px);border-radius:var(--thr,50%);background:var(--thumb);border:var(--thb,0)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.nb{white-space:nowrap}
+p,li{text-wrap:pretty}
+
+:root{--sea:#cfe3e8;--shoal:#b4d3dc;--land:#eed9a0;--ink:#1c2b36;--mag:#a81f6e;--blue:#1659a5;--red:#c32c23;--paper:#f4f8f7;--focus:#a81f6e;
+--blank-bg:#a81f6e1c;--blank-line:#a81f6e;--blank-ink:#a81f6e;--fill:#a81f6e;--rail:#8fb0ba;--thumb:#fff;--thb:7px solid #a81f6e;--th:30px;--tr:4px}
+html{font-size:clamp(17px,11px + .46vw,24px);background:var(--sea)}
+body{font-family:"Noto Sans TC",sans-serif;font-weight:500;line-height:1.75;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) clamp(24rem,36vw,42rem);min-height:100svh}
+h1,h2,.hand{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-weight:700}
+strong{font-weight:900}
+/* 圖面 */
+#sheet{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--sea)}
+#chart{position:relative;width:min(100%,calc(100svh*1000/860));aspect-ratio:1000/860}
+#chart>*{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-weight:700}
+.grab{cursor:grab;touch-action:none}.grab:active{cursor:grabbing}
+.iso{fill:none;stroke:#33505f;stroke-width:1.7}
+.iso.big{stroke-width:3}
+#chart.sat .iso{stroke:#e6f3f6;stroke-width:2.4}#chart.ty .iso{stroke:#33505f}
+.probe{pointer-events:none}
+/* 圖邊的筆記 */
+#notes{background:var(--paper);border-left:6px double var(--ink);padding:1.4rem clamp(1.1rem,2.2vw,2.4rem) 3rem;min-width:0}
+h1{font-size:clamp(3rem,4.7vw,5.6rem);line-height:1.05}
+.src{font-weight:700;margin:.4rem 0 1.1rem}
+nav{display:flex;flex-wrap:wrap;gap:0 1.1rem;border-block:2px solid var(--ink)}
+nav a{color:inherit;text-decoration:none;font-weight:700;min-height:46px;display:grid;place-items:center;border-bottom:5px solid transparent}
+nav a[aria-current]{border-color:var(--mag);color:var(--mag);font-weight:900}
+.st{padding-top:1.5rem}
+h2{font-size:clamp(1.9rem,2.6vw,3rem);line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.pg{font-weight:700;color:#48606d}
+.lead{margin:.7rem 0 1.2rem}
+.pre-q{font-weight:900;font-size:1.12rem;line-height:1.5}
+.pre-o{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+.pre-o button,.ctl button,.q-o button,.tools button,.sort button{min-height:46px;padding:.3rem 1rem;border:2px solid var(--ink);border-radius:2px;background:#fff;font-weight:700;line-height:1.35;text-align:left}
+button[aria-pressed=true]{background:var(--ink)!important;color:#fff}
+.pre-o .right,.q-o .right{background:var(--mag)!important;color:#fff!important;border-color:var(--mag)!important}
+.txt{border:0;background:none;color:var(--mag);text-decoration:underline;text-underline-offset:.25em;font-weight:900;min-height:44px;padding:0 .4em}
+.ctl{margin:1.2rem 0;padding:.9rem 0 .4rem;border-top:2px solid var(--ink)}
+.ctl label{display:flex;justify-content:space-between;gap:1rem;font-weight:700}.ctl output{font-weight:900;color:var(--mag)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.say{font-weight:700;min-height:3.5em;padding:.4rem 0}
+.say b{font-size:1.3em;color:var(--mag);font-weight:900}
+.keys{border-top:2px solid var(--ink);counter-reset:k}
+.keys li{padding:.65rem 0;border-bottom:1px solid #8fb0ba}
+table{width:100%;border-collapse:collapse;font-size:.94rem;margin:.6rem 0}th,td{text-align:left;padding:.4rem .3rem;border-bottom:1px solid #8fb0ba}tr.now td{background:#a81f6e1c;font-weight:900}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em}
+.sort li{padding:.8rem 0;border-bottom:1px solid #8fb0ba}.sort p{font-weight:700}.sort .row{margin:.4rem 0 0}.sort .ok{color:var(--mag);font-weight:900}
+.q{padding:1.1rem 0;border-bottom:1px solid #8fb0ba}.q-t{font-weight:900;line-height:1.5}.q-o{display:grid;gap:.45rem;margin:.6rem 0}.q-o button:disabled{cursor:default}.q-o .wrong{text-decoration:line-through;opacity:.65}
+.next{margin-top:1.4rem;display:flex;justify-content:flex-end}.next a{color:var(--mag);font-weight:900;min-height:46px;display:grid;place-items:center;text-underline-offset:.25em}
+.tools{margin-top:2rem;padding-top:1rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.94rem}.tools p{flex:1 1 100%}
+@media(max-width:900px){body{grid-template-columns:minmax(0,1fr);align-content:start}#sheet{height:auto;z-index:2;border-bottom:4px double var(--ink)}#chart{width:min(100%,calc(46svh*1000/860))}#notes{border:0}h1{font-size:3.2rem}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#wx text[font-size="22"]{font-size:28px}nav a{flex:none}}
+</style>
+</head>
+<body>
+<div id="sheet"><div id="chart"><svg id="base" viewBox="0 0 1000 860" aria-hidden="true"></svg><canvas id="sky" width="500" height="430" aria-hidden="true"></canvas><svg id="wx" viewBox="0 0 1000 860" role="img" aria-label="臺灣附近的示意天氣圖"></svg></div></div>
+<main id="notes">
+<h1>讀天氣圖</h1>
+<p class="src">六上第 1 單元・天氣圖與颱風　<span style="white-space:nowrap">課本 24–37 頁</span></p>
+<nav id="nav" aria-label="單元小站"></nav>
+
+<section class="st" id="st-cloud"><h2>從太空往下看，雲告訴我們什麼？</h2><p class="pg">課本 24–25 頁・習作 8 頁</p>
+<p class="lead">這是一張示意的衛星雲圖：綠色是陸地，藍色是海洋，白色是雲。把洋紅色的觀測圈拖到不同地方，讀讀看那裡的雲有多厚。</p>
+<div data-pre="cloud"></div>
+<div class="ctl" data-lock="cloud"><p class="say" id="cloudsay" aria-live="polite"></p><p><strong>衛星雲圖怎麼來？</strong>照順序按：</p><div class="row" id="steps"></div><p class="say" id="stepsay" aria-live="polite"></p></div>
+<ul class="keys"><li>衛星雲圖顯示天空中雲的<span class="nb"><button type="button" class="blank" data-a="分布" aria-label="填空，按一下看答案"><span>　　</span></button></span>和厚薄。</li><li>氣象衛星從<span class="nb"><button type="button" class="blank" data-a="太空" aria-label="填空，按一下看答案"><span>　　</span></button></span>拍攝，資料傳回地面接收站，再用<span class="nb"><button type="button" class="blank" data-a="電腦" aria-label="填空，按一下看答案"><span>　　</span></button></span>處理。</li><li>雲層又厚又密的地方，比較可能是<span class="nb"><button type="button" class="blank" data-a="陰雨" aria-label="填空，按一下看答案"><span>　　</span></button></span>天氣。</li></ul></section>
+
+<section class="st" id="st-iso" hidden><h2>彎彎曲曲的線，怎麼有的地方特別擠？</h2><p class="pg">課本 26–27 頁・習作 9 頁</p>
+<p class="lead">拖動圖上的 H 和 L，等壓線會重畫。注意臺灣附近的線變密或變疏時，風有什麼不同。</p>
+<div data-pre="iso"></div>
+<div class="ctl" data-lock="iso"><div class="row"><button type="button" id="isoA">兩個靠近一點</button><button type="button" id="isoB">兩個離遠一點</button></div><p class="say" id="isosay" aria-live="polite"></p></div>
+<ul class="keys"><li>同一條等壓線經過的地方，<span class="nb"><button type="button" class="blank" data-a="氣壓" aria-label="填空，按一下看答案"><span>　　</span></button></span>都相同，單位是<span class="nb"><button type="button" class="blank" data-a="百帕" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>H 是<span class="nb"><button type="button" class="blank" data-a="高氣壓" aria-label="填空，按一下看答案"><span>　　　</span></button></span>中心，常帶來晴朗的天氣；L 是<span class="nb"><button type="button" class="blank" data-a="低氣壓" aria-label="填空，按一下看答案"><span>　　　</span></button></span>中心，常伴隨陰雨。</li><li>等壓線愈密，氣壓差距愈大，<span class="nb"><button type="button" class="blank" data-a="風" aria-label="填空，按一下看答案"><span>　　</span></button></span>愈強。</li></ul></section>
+
+<section class="st" id="st-front" hidden><h2>冷空氣遇上暖空氣，誰會退？</h2><p class="pg">課本 28–29 頁・習作 10 頁</p>
+<p class="lead">大陸的冷氣團在西北，太平洋的暖氣團在東南，交界的地方就是鋒面。調整兩邊的勢力，再讓時間往前走。</p>
+<div data-pre="front"></div>
+<div class="ctl" data-lock="front"><label for="fc">冷氣團勢力 <output id="fcv"></output></label><input type="range" id="fc" min="1" max="5" value="4"><label for="fw">暖氣團勢力 <output id="fwv"></output></label><input type="range" id="fw" min="1" max="5" value="2"><div class="row"><button type="button" id="fgo">過 6 小時</button><button type="button" id="fre">鋒面放回原位</button></div><p class="say" id="frontsay" aria-live="polite"></p></div>
+<ul class="keys"><li>性質相近的一大團空氣叫做<span class="nb"><button type="button" class="blank" data-a="氣團" aria-label="填空，按一下看答案"><span>　　</span></button>；</span>冷、暖氣團的交界叫做<span class="nb"><button type="button" class="blank" data-a="鋒面" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>冷氣團比較強，形成<span class="nb"><button type="button" class="blank" data-a="冷鋒" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>通過後氣溫<span class="nb"><button type="button" class="blank" data-a="下降" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>暖氣團比較強，形成<span class="nb"><button type="button" class="blank" data-a="暖鋒" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>通過後氣溫<span class="nb"><button type="button" class="blank" data-a="上升" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>勢力差不多，形成<span class="nb"><button type="button" class="blank" data-a="滯留鋒" aria-label="填空，按一下看答案"><span>　　　</span></button>。</span>臺灣<span class="nb"><button type="button" class="blank" data-a="5、6 月" aria-label="填空，按一下看答案"><span>　　　　　</span></button></span>的梅雨就是它帶來的。</li><li>三角形或半圓形突出的那一邊，就是鋒面<span class="nb"><button type="button" class="blank" data-a="移動" aria-label="填空，按一下看答案"><span>　　</span></button></span>的方向。</li></ul></section>
+
+<section class="st" id="st-over" hidden><h2>兩張圖疊起來，多看懂什麼？</h2><p class="pg">課本 30–31 頁・習作 11 頁</p>
+<p class="lead">同一個時間、同一個地方的衛星雲圖和地面天氣圖。用滑桿讓雲慢慢浮出來，看看鋒面和雲的位置。</p>
+<div data-pre="over"></div>
+<div class="ctl" data-lock="over"><label for="ov">衛星雲圖 <output id="ovv"></output></label><input type="range" id="ov" min="0" max="100" value="0"><p class="say" id="oversay" aria-live="polite"></p></div>
+<ul class="keys"><li>只看衛星雲圖，看不出<span class="nb"><button type="button" class="blank" data-a="氣壓" aria-label="填空，按一下看答案"><span>　　</span></button></span>高低和<span class="nb"><button type="button" class="blank" data-a="鋒面" aria-label="填空，按一下看答案"><span>　　</span></button></span>的位置。</li><li>只看地面天氣圖，不知道<span class="nb"><button type="button" class="blank" data-a="雲量" aria-label="填空，按一下看答案"><span>　　</span></button></span>多少、分布在哪裡。</li><li>鋒面附近的雲量比較<span class="nb"><button type="button" class="blank" data-a="多" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>容易下雨。</li></ul></section>
+
+<section class="st" id="st-ty" hidden><h2>跟著凱米颱風走一趟</h2><p class="pg">課本 32–34 頁・習作 12–15 頁</p>
+<p class="lead">民國 113 年 7 月的凱米颱風，從菲律賓東方海面生成，在宜蘭登陸。拖動日期，看位置和強度怎麼變。</p>
+<div data-pre="ty"></div>
+<div class="ctl" data-lock="ty"><label for="td">日期 <output id="tdv"></output></label><input type="range" id="td" min="0" max="28" value="0"><div class="row"><button type="button" id="tplay">播放路徑</button></div><p class="say" id="tysay" aria-live="polite"></p>
+<label for="tw">近中心最大風速 <output id="twv"></output></label><input type="range" id="tw" min="8" max="65" value="16"><table><thead><tr><th>分級</th><th>公尺／秒</th><th>公里／小時</th></tr></thead><tbody id="twt"></tbody></table></div>
+<ul class="keys"><li>颱風由熱帶海洋上的<span class="nb"><button type="button" class="blank" data-a="低氣壓" aria-label="填空，按一下看答案"><span>　　　</span></button></span>發展而成。</li><li>近中心最大風速達到每秒<span class="nb"><button type="button" class="blank" data-a="17.2" aria-label="填空，按一下看答案"><span>　　　　</span></button></span>公尺，就稱為颱風。</li><li>颱風的等壓線又圓又<span class="nb"><button type="button" class="blank" data-a="密集" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>雲層濃密，會帶來強風和豪雨。</li><li>影響臺灣的颱風，大多在臺灣<span class="nb"><button type="button" class="blank" data-a="東部" aria-label="填空，按一下看答案"><span>　　</span></button></span>海面形成，再往西行進。</li></ul></section>
+
+<section class="st" id="st-ready" hidden><h2>什麼時候該做什麼準備？</h2><p class="pg">課本 36–37 頁・習作 16 頁</p>
+<p class="lead">把每一件事放到正確的時間。</p>
+<div data-pre="ready"></div>
+<ul class="sort" id="sort" data-lock="ready"></ul><p class="say" id="sortsay" aria-live="polite"></p>
+<ul class="keys"><li>想知道最新颱風動態，可以上氣象署網站，或撥打<span class="nb"><button type="button" class="blank" data-a="166" aria-label="填空，按一下看答案"><span>　　　</span></button>、</span><span class="nb"><button type="button" class="blank" data-a="167" aria-label="填空，按一下看答案"><span>　　　</span></button>。</span></li><li>強風會吹倒路樹，豪雨可能造成<span class="nb"><button type="button" class="blank" data-a="山崩" aria-label="填空，按一下看答案"><span>　　</span></button></span>和<span class="nb"><button type="button" class="blank" data-a="土石流" aria-label="填空，按一下看答案"><span>　　　</span></button>。</span></li><li>颱風也有好處：讓<span class="nb"><button type="button" class="blank" data-a="水庫" aria-label="填空，按一下看答案"><span>　　</span></button></span>增加蓄水量。</li></ul></section>
+
+<section class="st" id="st-quiz" hidden><h2>你可以播報天氣了嗎？</h2><p class="pg" id="score" aria-live="polite"></p><ol id="quizbox"></ol></section>
+<p class="next"><a id="nxt" href="#iso"></a></p>
+<div class="tools"><p>這是教學用的示意圖。海岸線經過簡化，雲、氣壓和颱風位置只供理解，不能當作實際氣象資料。</p><button type="button" id="showall">填空全部揭曉</button><button type="button" id="reset">全部重來</button></div>
+</main>
+<script>
+const PAGE='map';
+const PRE={
+cloud:{q:'圖上雲最厚的地方，地面最可能是什麼天氣？',o:['晴朗','陰天或下雨','一定有颱風'],a:1,w:'雲層又厚又密，陽光被擋住，也比較容易下雨。不過厚雲不一定就是颱風。'},
+iso:{q:'等壓線擠在一起的地方，風會怎樣？',o:['比較強','比較弱','沒有差別'],a:0,w:'線愈擠，代表短短距離內氣壓差很多，空氣流動就愈快。'},
+front:{q:'冷氣團比較強的時候，鋒面會往哪裡移動？',o:['往冷氣團那邊','往暖氣團那邊','留在原地'],a:1,w:'冷氣團把暖氣團往後推，這就是冷鋒。'},
+over:{q:'雲最多的地方，會在鋒面的哪裡？',o:['離鋒面很遠','鋒面附近','和鋒面沒有關係'],a:1,w:'冷暖空氣在鋒面交會，暖空氣上升冷卻，水蒸氣變成雲。'},
+ty:{q:'凱米颱風什麼時候最強？',o:['剛生成的時候','快到臺灣的時候','進入中國大陸之後'],a:1,w:'颱風在溫暖的海面上增強，登陸後會逐漸減弱。'},
+ready:{q:'警報解除了，馬上可以去海邊看浪嗎？',o:['可以','還不行'],a:1,w:'警報解除後風浪可能還很大，山區也可能崩塌，要避免登山和觀浪。'}};
+const QUIZ=[
+{q:'想知道臺灣上空的雲多不多，看哪一種圖最快？',o:['地面天氣圖','衛星雲圖','颱風路徑圖'],a:1,w:'衛星雲圖直接顯示雲的分布。'},
+{q:'天氣圖上，臺灣被大大的 H 籠罩，天氣可能如何？',o:['晴朗','連續下雨','下冰雹'],a:0,w:'高氣壓中心附近常是晴朗的天氣。'},
+{q:'預報說「冷鋒今晚通過臺灣」，明天會怎樣？',o:['變熱','氣溫下降','沒有變化'],a:1,w:'冷鋒通過後，冷空氣接管，氣溫下降。'},
+{q:'5、6 月連續好幾天下雨，天氣圖上最可能有什麼？',o:['滯留鋒','暖鋒','高氣壓中心'],a:0,w:'冷、暖氣團勢力相當，鋒面停留徘徊，就是梅雨。'},
+{q:'近中心最大風速每秒 40 公尺的颱風，是哪一級？',o:['輕度','中度','強烈'],a:1,w:'每秒 32.7 到 50.9 公尺是中度颱風。'},
+{q:'颱風中心的氣壓和外圍相比？',o:['比較高','比較低','一樣'],a:1,w:'颱風是劇烈的低氣壓，中心氣壓最低。'}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,a={},h='')=>{const n=document.createElement(t);for(const k in a)n.setAttribute(k,a[k]);n.innerHTML=h;return n};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const KEY='psp-'+PAGE;
+let S={pre:{},open:[],quiz:{}};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* 只有看得到的時候才跑動畫 */
+function loop(node,fn){
+  let on=false,last=0;
+  const f=t=>{if(!on)return;fn(clamp((t-last)/1000,0,.05),t/1000);last=t;requestAnimationFrame(f)};
+  new IntersectionObserver(e=>{
+    const v=e[e.length-1].isIntersecting;
+    if(v&&!on){on=true;last=performance.now();requestAnimationFrame(f)}else if(!v)on=false;
+  }).observe(node);
+}
+function rangeFill(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+document.addEventListener('input',e=>{if(e.target.type==='range')rangeFill(e.target)});
+
+/* 一組按鈕選一個 */
+function pick(box,cb){
+  const bs=$$('button',box);
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)});
+}
+function toggle(b,cb){b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);cb(v)}}
+const isOn=b=>b.getAttribute('aria-pressed')==='true';
+
+/* 填空 */
+function setBlank(b,on){
+  b.classList.toggle('on',on);
+  b.firstChild.textContent=on?b.dataset.a:'　'.repeat(clamp(b.dataset.a.length,2,9));
+  b.setAttribute('aria-label',on?b.dataset.a:'填空，按一下看答案');
+}
+const blanks=$$('.blank');
+blanks.forEach((b,i)=>{
+  setBlank(b,S.open.includes(i));
+  b.onclick=()=>{
+    const on=!b.classList.contains('on');
+    setBlank(b,on);
+    S.open=S.open.filter(x=>x!==i);
+    if(on)S.open.push(i);
+    save();
+  };
+});
+
+/* 猜想：選了才打開實驗，做完再對 */
+function drawPre(box){
+  const id=box.dataset.pre,c=PRE[id],v=S.pre[id];
+  box.innerHTML='';
+  box.className='pre'+(v!=null?' done':'');
+  box.append(el('p',{class:'pre-q'},c.q));
+  const o=el('div',{class:'pre-o',role:'group','aria-label':'你的猜想'});
+  c.o.forEach((t,i)=>{
+    const b=el('button',{type:'button','aria-pressed':v===i},t);
+    b.onclick=()=>{S.pre[id]=i;S['see_'+id]=0;save();drawPre(box)};
+    o.append(b);
+  });
+  box.append(o);
+  const m=el('p',{class:'pre-m','aria-live':'polite'});
+  if(v==null)m.textContent='先選一個猜想，實驗就會打開。';
+  else if(!S['see_'+id]){
+    m.textContent='記住你的猜想，動手試完再回來對。';
+    const b=el('button',{type:'button',class:'txt'},'我做完了，對答案');
+    b.onclick=()=>{S['see_'+id]=1;save();drawPre(box)};
+    m.append(b);
+  }else{
+    m.innerHTML=`<strong>${v===c.a?'猜對了。':'和猜的不一樣，答案是「'+c.o[c.a]+'」。'}</strong>${c.w}`;
+    $$('button',o)[c.a].classList.add('right');
+  }
+  box.append(m);
+  $$(`[data-lock="${id}"]`).forEach(n=>{n.classList.toggle('locked',v==null);n.inert=v==null});
+}
+const drawAllPre=()=>$$('[data-pre]').forEach(drawPre);
+
+/* 測驗 */
+function drawQuiz(){
+  const box=$('#quizbox');
+  if(!box)return;
+  box.innerHTML='';
+  let n=0,r=0;
+  QUIZ.forEach((q,i)=>{
+    const v=S.quiz[i],li=el('li',{class:'q'+(v!=null?' done':'')});
+    li.append(el('p',{class:'q-t'},q.q));
+    const o=el('div',{class:'q-o'});
+    q.o.forEach((t,j)=>{
+      const b=el('button',{type:'button'},t);
+      if(v!=null){b.disabled=true;if(j===q.a)b.className='right';else if(j===v)b.className='wrong'}
+      b.onclick=()=>{S.quiz[i]=j;save();drawQuiz()};
+      o.append(b);
+    });
+    li.append(o);
+    if(v!=null){n++;if(v===q.a)r++;li.append(el('p',{class:'q-w'},(v===q.a?'答對了。':'再想想：')+q.w))}
+    box.append(li);
+  });
+  $('#score').textContent=n<QUIZ.length?`做了 ${n} 題，還有 ${QUIZ.length-n} 題`:`${QUIZ.length} 題答對 ${r} 題`;
+}
+
+/* 給下一個班用 */
+function wireTools(){
+  const a=$('#showall'),z=$('#reset');
+  a.onclick=()=>{
+    const on=blanks.some(b=>!b.classList.contains('on'));
+    blanks.forEach(b=>setBlank(b,on));
+    S.open=on?blanks.map((_,i)=>i):[];
+    save();
+    a.textContent=on?'填空全部蓋回':'填空全部揭曉';
+  };
+  let t;
+  z.onclick=()=>{
+    if(z.dataset.sure){
+      clearTimeout(t);
+      z.removeAttribute('data-sure');
+      z.textContent='全部重來';
+      S={pre:{},open:[],quiz:{}};
+      save();
+      blanks.forEach(b=>setBlank(b,false));
+      a.textContent='填空全部揭曉';
+      drawAllPre();
+      drawQuiz();
+      if(window.onReset)onReset();
+      scrollTo({top:0});
+    }else{
+      z.dataset.sure=1;
+      z.textContent='再按一次就清空';
+      t=setTimeout(()=>{z.removeAttribute('data-sure');z.textContent='全部重來'},3000);
+    }
+  };
+}
+addEventListener('DOMContentLoaded',()=>{$$('input[type=range]').forEach(rangeFill);drawAllPre();drawQuiz();wireTools()});
+
+/* ---------- 投影與海岸線（簡化） ---------- */
+const W=1000,H=860,L0=104,L1=146,B1=42.4,X=l=>(l-L0)/(L1-L0)*W,Y=b=>(B1-b)*26.6,lonOf=x=>L0+x/W*(L1-L0),latOf=y=>B1-y/26.6;
+const LANDS=[
+[104,8.5,105.2,8.7,106.7,10.3,109,11.4,109.3,12.5,109.2,13.8,108.9,15.3,108.2,16.1,107,17,106.4,18,105.7,19,106.6,20.2,107.5,21.2,108.3,21.6,109.1,21.5,109.8,21.4,109.7,20.6,110.2,20.3,110.5,21.1,111.8,21.6,113.2,22.1,113.6,22.8,114.2,22.4,115.3,22.8,116.7,23.3,117.9,24.1,118.7,24.6,119.3,25.3,119.8,26.4,120.5,27.3,121.2,28.3,121.8,29.2,122,29.9,121,30.4,121.9,31,121.7,31.8,120.8,32.7,120.3,34,119.2,34.9,120.2,36,122.5,37,122.2,37.5,120.8,37.8,119.3,37.2,118.9,38,117.7,38.9,119.2,39.6,121.2,40.8,122.1,40.5,121.3,39,123.4,39.7,124.4,40,125,39.5,125.1,38.2,126.4,37.6,126.5,36.5,126.4,35,127.4,34.6,128.8,35,129.4,35.6,129.4,37,128.4,38.4,127.5,39.4,129.7,41,130.6,42.3,132,43,132,45,100,45,100,8.5],
+[130.9,34.3,132.6,35.4,133.3,35.6,135.3,35.7,136,35.9,136.7,37.2,137.3,37.5,137.1,36.8,138.6,37.3,139.5,38.4,140,39.7,140,40.7,140.3,41.2,141.2,41.3,141.5,40.5,142,39.5,141.4,38.3,140.9,37,140.8,35.7,139.9,35,139.7,35.5,138.8,34.7,138.2,34.6,137,34.6,136.8,34.9,136.3,34.2,135.8,33.5,135.1,34.1,135,34.6,133.5,34.4,132.2,33.9,130.9,34],
+[132.1,33.4,133,34.1,134.5,34.2,134.7,33.8,134.2,33.3,133.3,33.4,133,32.8,132.5,33],[130.9,33.9,131.7,33.6,132,32.8,131.4,31.4,130.7,31.1,130.2,31.3,130.2,32.2,129.8,32.7,129.7,33.3,130.4,33.6],[140.1,41.5,141.2,41.8,141,42.5,143.3,42,145.5,43.2,140,44,139.8,42.3],
+[121.55,25.28,121.98,25,121.85,24.6,121.6,24,121.4,23.2,121,22.6,120.85,21.92,120.6,22.3,120.25,22.65,120.05,23.1,120.15,23.7,120.55,24.4,121,25],
+[108.7,19.3,109.3,19.9,110.5,20.1,111,19.7,110.5,18.8,109.5,18.2,108.7,18.6],[120.6,18.5,121.9,18.5,122.3,17.3,121.6,15.9,121.7,14.3,123,14,124.1,13,123.9,12.6,122.6,13.4,121.3,13.6,120.6,13.9,120.6,14.5,120.1,14.9,119.9,16.3,120.4,16.6],
+[124.3,12.5,125.3,12.4,125.7,11.1,125.2,10.2,124.7,10.1,124.5,11.4],[121.9,11.9,123.1,11.5,122.9,10.5,122,10.5],[119.5,11.3,119.4,10.4,118.6,9.4,119,10.7],[120.4,13.4,121.4,13.2,121.2,12.2,120.8,12.6],[126.2,33.3,126.9,33.5,126.7,33.2],[127.7,26.1,128.3,26.8,127.9,26.5]];
+const pathOf=a=>{const p=[];for(let i=0;i<a.length;i+=2)p.push([X(a[i]),Y(a[i+1])]);const n=p.length;let d='';for(let i=0;i<n;i++){const A=p[i],B=p[(i+1)%n],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];d+=i?`Q${A.map(v=>v.toFixed(1))} ${m.map(v=>v.toFixed(1))}`:`M${m.map(v=>v.toFixed(1))}`;if(i===n-1){const C=p[0];d+=`Q${C.map(v=>v.toFixed(1))} ${[(C[0]+p[1][0])/2,(C[1]+p[1][1])/2].map(v=>v.toFixed(1))}`}}return d+'z'};
+const landD=LANDS.map(pathOf).join('');
+/* 海圖底：淺水色、經緯線、刻度框、羅盤 */
+(()=>{let s=`<defs><clipPath id="in"><rect x="26" y="26" width="948" height="808"/></clipPath></defs><rect width="1000" height="860" fill="#f4f8f7"/><g clip-path="url(#in)"><rect id="water" width="1000" height="860" fill="#cfe3e8"/><path class="shoal" d="${landD}" fill="#b4d3dc" stroke="#b4d3dc" stroke-width="44" stroke-linejoin="round"/><path class="shoal" d="${landD}" fill="none" stroke="#9cc3cf" stroke-width="16" stroke-linejoin="round"/>`;
+for(let l=110;l<146;l+=10)s+=`<path d="M${X(l)} 0V860" stroke="#7ba0ad" stroke-width="1"/>`;for(let b=20;b<42;b+=10)s+=`<path d="M0 ${Y(b)}H1000" stroke="#7ba0ad" stroke-width="1"/>`;
+s+=`<path id="land" d="${landD}" fill="#eed9a0" stroke="#1c2b36" stroke-width="2" stroke-linejoin="round"/>`;
+let r='';for(let i=0;i<72;i++){const a=i*5*Math.PI/180,q=i%6?i%2?90:86:80;r+=`<path d="M${Math.sin(a)*96} ${-Math.cos(a)*96}L${Math.sin(a)*q} ${-Math.cos(a)*q}"/>`}
+s+=`<g id="rose" transform="translate(846 700)" stroke="#a81f6e" stroke-width="1.6" fill="none"><circle r="96"/><circle r="70"/>${r}<path d="M0-112 9-14 0 0-9-14z" fill="#a81f6e"/><path d="M0 62 6 12 0 0-6 12zM62 0 12 6 0 0 12-6zM-62 0-12 6 0 0-12-6z"/><text y="-118" text-anchor="middle" font-size="26" fill="#a81f6e" stroke="none">北</text></g></g>`;
+/* 刻度框 */
+for(let l=L0+1;l<L1-1;l++)s+=`<rect x="${X(l)}" y="14" width="${W/42}" height="12" fill="${l%2?'#1c2b36':'#fff'}"/><rect x="${X(l)}" y="834" width="${W/42}" height="12" fill="${l%2?'#1c2b36':'#fff'}"/>`;
+for(let b=12;b<41.4;b++)s+=`<rect x="14" y="${Y(b)}" width="12" height="26.6" fill="${b%2?'#1c2b36':'#fff'}"/><rect x="974" y="${Y(b)}" width="12" height="26.6" fill="${b%2?'#1c2b36':'#fff'}"/>`;
+s+=`<rect x="14" y="14" width="972" height="832" fill="none" stroke="#1c2b36" stroke-width="2"/><rect x="26" y="26" width="948" height="808" fill="none" stroke="#1c2b36" stroke-width="2"/>`;
+$('#base').innerHTML=s})();
+/* ---------- 雲 ---------- */
+const N=64,grid=Array.from({length:N*N},(()=>{let s=11;return()=>(s=(s*16807)%2147483647)/2147483647})());
+const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g),G=(a,b)=>grid[((b%N+N)%N)*N+((a%N+N)%N)];return lerp(lerp(G(i,j),G(i+1,j),u),lerp(G(i,j+1),G(i+1,j+1),u),v)};
+const fbm=(x,y)=>{let v=0,a=.5;for(let i=0;i<5;i++){v+=a*vn(x,y);a*=.52;const u=x*1.62-y*1.21+3.7;y=x*1.21+y*1.62+1.3;x=u}return v};
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+const blob=(l,b,cl,cb,rl,rb)=>Math.exp(-(((l-cl)/rl)**2+((b-cb)/rb)**2));
+const frontLat=l=>24.4+.02*(l-121)**2*.55+(l-121)*.12;
+function cloudAt(l,b,mode){const n=fbm(l*.55,b*.8);
+ if(mode==='ty'){const p=tyPos(),dx=(l-p.l)*.92,dy=b-p.b,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx),sp=.5+.5*Math.cos(2*(a+1.9*Math.log(r+.35))),pw=p.w;const body=Math.exp(-((r/(1.3+pw*.9))**2)),arm=sp**1.6*Math.exp(-((r/(3.6+pw*1.9))**2));return clamp((body*1.3+arm*1.15)*(.4+n)*smooth(.12,.55,r+(pw<1?.5:0))+smooth(.62,.85,n)*.4,0,1)}
+ if(mode==='front'){const d=b-frontLat(l);return clamp(Math.exp(-(((d-.5)/(d>0?2.6:1.3))**2))*(.35+n*1.25)*smooth(106,111,l)+smooth(.66,.85,n)*.35,0,1)}
+ const e=blob(l,b,117,33,7,4)+blob(l,b,129,14.5,6,3.4)+blob(l,b,137,37,7,4)+blob(l,b,113,13.5,5,3.2)*.8;return clamp((e*1.15)*(.2+n*1.35)+smooth(.62,.86,n)*.35,0,1)}
+const sky=$('#sky'),sg=sky.getContext('2d'),SW=250,SH=215,buf=document.createElement('canvas');buf.width=SW;buf.height=SH;const bg=buf.getContext('2d');
+function paintSky(mode){const im=bg.createImageData(SW,SH);for(let j=0;j<SH;j++)for(let i=0;i<SW;i++){const c=cloudAt(lonOf((i+.5)/SW*W),latOf((j+.5)/SH*H),mode),k=(j*SW+i)*4,v=225+30*c;im.data[k]=im.data[k+1]=im.data[k+2]=v;im.data[k+3]=255*smooth(.12,.72,c)}
+ bg.putImageData(im,0,0);sg.clearRect(0,0,500,430);sg.save();sg.beginPath();sg.rect(13,13,474,404);sg.clip();sg.imageSmoothingQuality='high';sg.drawImage(buf,0,0,500,430);sg.restore()}
+function satBase(on){$('#water').setAttribute('fill',on?'#123a63':'#cfe3e8');$('#land').setAttribute('fill',on?'#6f8f55':'#eed9a0');$$('.shoal').forEach(n=>n.style.display=on?'none':'');$('#rose').style.display=on||['front','over','quiz'].includes(cur)?'none':'';$('#chart').classList.toggle('sat',!!on);$('#chart').classList.toggle('ty',['ty','ready'].includes(cur))}
+/* ---------- 氣壓與等壓線 ---------- */
+function isolines(f,step,lo,hi){const nx=100,ny=86,v=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)v.push(f(i*10,j*10));let out='';const lab=[];
+ for(let p=lo;p<=hi;p+=step){const seg=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=v[j*(nx+1)+i],b=v[j*(nx+1)+i+1],c=v[(j+1)*(nx+1)+i+1],d=v[(j+1)*(nx+1)+i],q=[];const e=(u,w,x0,y0,x1,y1)=>{if((u<p)!==(w<p)){const t=(p-u)/(w-u);q.push([(x0+(x1-x0)*t)*10,(y0+(y1-y0)*t)*10])}};e(a,b,i,j,i+1,j);e(b,c,i+1,j,i+1,j+1);e(c,d,i+1,j+1,i,j+1);e(d,a,i,j+1,i,j);for(let k=0;k+1<q.length;k+=2)seg.push(`M${q[k][0].toFixed(1)} ${q[k][1].toFixed(1)}L${q[k+1][0].toFixed(1)} ${q[k+1][1].toFixed(1)}`);if(q.length&&p%20===0&&lab.length<99)lab.push([p,q[0]])}
+  out+=`<path class="iso${p%20?'':' big'}" d="${seg.join('')}"/>`}
+ const used=[];lab.forEach(([p,q])=>{if(used.filter(u=>u[0]===p).length<2&&q[0]>90&&q[0]<910&&q[1]>70&&q[1]<790&&used.every(u=>Math.hypot(u[1]-q[0],u[2]-q[1])>210)){used.push([p,...q]);out+=`<text x="${q[0]}" y="${q[1]+7}" text-anchor="middle" font-size="22" fill="#1c2b36" stroke="#f4f8f7" stroke-width="6" paint-order="stroke">${p}</text>`}});return out}
+const TW=[X(121),Y(23.7)],wx=$('#wx');
+const sym=(t,x,y,v)=>`<g transform="translate(${x} ${y})" text-anchor="middle" stroke="#f4f8f7" paint-order="stroke"><text y="20" font-size="66" stroke-width="10" fill="${t==='H'?'#1659a5':'#c32c23'}" style="font-family:'Noto Sans TC';font-weight:900">${t}</text><text y="48" font-size="26" stroke-width="7" fill="${t==='H'?'#1659a5':'#c32c23'}">${v}</text></g>`;
+const place=(t,l,b,c='#1c2b36',s=26)=>`<text x="${X(l)}" y="${Y(b)}" text-anchor="middle" font-size="${s}" fill="${c}" stroke="#f4f8f7" stroke-width="5" paint-order="stroke" letter-spacing="3">${t}</text>`;
+const twMark=`<circle cx="${TW[0]}" cy="${TW[1]}" r="6" fill="#a81f6e"/>`+place('臺灣',123.1,23.2,'#a81f6e',30);
+const PLACES=place('中國大陸',111.5,29)+place('日本',138,34)+place('菲律賓',118.4,15.4)+place('太平洋',134,24.4,'#1659a5',30);
+/* 鋒面符號 */
+function frontLine(fn,type,a=109,b=137){const pts=[];for(let l=a;l<=b;l+=.25)pts.push([X(l),Y(fn(l))]);const d='M'+pts.map(p=>p.map(v=>v.toFixed(1))).join('L');let s='',acc=0,k=0;
+ for(let i=1;i<pts.length;i++){const u=pts[i-1],v=pts[i],D=Math.hypot(v[0]-u[0],v[1]-u[1]);acc+=D;if(acc>46){acc=0;const an=Math.atan2(v[1]-u[1],v[0]-u[0])*180/Math.PI,cold=type==='cold'||(type==='still'&&k%2===0);
+  s+=`<g transform="translate(${v[0]} ${v[1]}) rotate(${an}) scale(1 ${cold?1:-1})">${cold?'<path d="M-14 0H14L0 24z" fill="#1659a5"/>':'<path d="M-15 0a15 15 0 0 0 30 0z" fill="#c32c23"/>'}</g>`;k++}}
+ const base=type==='still'?`<path d="${d}" fill="none" stroke="#c32c23" stroke-width="6"/><path d="${d}" fill="none" stroke="#1659a5" stroke-width="6" stroke-dasharray="46 46"/>`:`<path d="${d}" fill="none" stroke="${type==='cold'?'#1659a5':'#c32c23'}" stroke-width="6"/>`;return base+s}
+/* ---------- 拖曳 ---------- */
+function drag(node,get,set){node.classList.add('grab');node.tabIndex=0;node.setAttribute('role','button');const pt=e=>{const r=wx.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+ node.onpointerdown=e=>{if(node.closest('.locked'))return;e.preventDefault();node.setPointerCapture(e.pointerId);const p=pt(e),o=get(),dx=o[0]-p[0],dy=o[1]-p[1];node.onpointermove=m=>{const q=pt(m);set(clamp(q[0]+dx,60,940),clamp(q[1]+dy,60,800))};node.onpointerup=node.onpointercancel=()=>{node.onpointermove=null}};
+ node.onkeydown=e=>{const k={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(k){e.preventDefault();const o=get();set(clamp(o[0]+k[0],60,940),clamp(o[1]+k[1],60,800))}}}
+/* ---------- 各站 ---------- */
+let pb=[TW[0],TW[1]];
+function sCloud(){satBase(1);sky.style.opacity=1;paintSky('calm');wx.innerHTML=place('臺灣',125.4,23.2,'#1c2b36',28)+`<g id="pr" data-lock="cloud" aria-label="觀測圈，可用方向鍵移動"><circle r="46" fill="#a81f6e22" stroke="#a81f6e" stroke-width="6"/><path d="M-62 0h30M32 0h30M0-62v30M0 32v30" stroke="#a81f6e" stroke-width="5"/></g>`;
+ const g=$('#pr'),up=(x,y)=>{pb=[x,y];g.setAttribute('transform',`translate(${x} ${y})`);let c=0,n=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){c+=cloudAt(lonOf(x+a*24),latOf(y+b*24),'calm');n++}c/=n;$('#cloudsay').innerHTML=c>.42?'<b>雲很厚</b> 這裡很可能是陰天，或正在下雨。':c>.16?'<b>有一些雲</b> 這裡可能是多雲的天氣。':'<b>幾乎沒有雲</b> 這裡可能是晴朗的天氣。'};drag(g,()=>pb,up);up(...pb)}
+const STEPS=['電腦處理和修正','氣象衛星拍攝雲層','呈現在螢幕上','地面接收站接收資料'],RIGHT=[1,3,0,2];let sp=0;
+function drawSteps(){$('#steps').innerHTML='';STEPS.forEach((t,i)=>{const d=RIGHT.indexOf(i)<sp,b=el('button',{type:'button','aria-pressed':d},(d?(RIGHT.indexOf(i)+1)+'. ':'')+t);b.onclick=()=>{if(d)return;if(RIGHT[sp]===i){sp++;$('#stepsay').textContent=sp===4?'完成了，這就是氣象報告裡看到的衛星雲圖。':'對，接下來呢？'}else $('#stepsay').textContent='還沒輪到這一步，再想想看。';drawSteps()};$('#steps').append(b)})}
+let hi=[X(113),Y(35)],lo=[X(134),Y(29)];
+const pres=(x,y)=>1010+26*Math.exp(-((x-hi[0])**2+(y-hi[1])**2)/(2*165**2))-24*Math.exp(-((x-lo[0])**2+(y-lo[1])**2)/(2*135**2));
+function sIso(){satBase(0);sky.style.opacity=0;wx.innerHTML=`<g id="isoL" clip-path="url(#in)"></g>${PLACES}${twMark}<g id="arr"></g><g id="hh" data-lock="iso" aria-label="高氣壓中心，可用方向鍵移動"></g><g id="ll" data-lock="iso" aria-label="低氣壓中心，可用方向鍵移動"></g>`;$('#hh').innerHTML='<circle r="58" cy="14" fill="#fff0"/>'+sym('H',0,0,1036);$('#ll').innerHTML='<circle r="58" cy="14" fill="#fff0"/>'+sym('L',0,0,986);
+ drag($('#hh'),()=>hi,(x,y)=>{hi=[x,y];upIso()});drag($('#ll'),()=>lo,(x,y)=>{lo=[x,y];upIso()});upIso()}
+function upIso(){$('#hh').setAttribute('transform',`translate(${hi})`);$('#ll').setAttribute('transform',`translate(${lo})`);$('#isoL').innerHTML=isolines(pres,4,984,1040);
+ const [x,y]=TW,p=pres(x,y),gx=(pres(x+12,y)-pres(x-12,y))/24,gy=(pres(x,y+12)-pres(x,y-12))/24,m=Math.hypot(gx,gy)*24,w=m>1.9?'強':m>.9?'中等':'弱';
+ $('#isosay').innerHTML=`臺灣的氣壓大約 ${p.toFixed(0)} 百帕，附近的等壓線${m>1.9?'很密':m>.9?'普通':'很疏'}。<br><b>風：${w}</b> ${p>1016?'靠近高氣壓，天氣比較晴朗。':p<1003?'靠近低氣壓，容易陰雨。':''}`}
+$('#isoA').onclick=()=>{hi=[X(115.5),Y(27)],lo=[X(128),Y(21)];upIso()};$('#isoB').onclick=()=>{hi=[X(108.5),Y(38.5)],lo=[X(140),Y(27)];upIso()};
+let sh=3.6,fa=0;
+const fLat=l=>25.2+sh+(l-121)*.42+.012*(l-121)**2;
+function fType(){const d=$('#fc').value-$('#fw').value;return d>0?'cold':d<0?'warm':'still'}
+function sFront(){satBase(0);sky.style.opacity=0;upFront()}
+function upFront(){const c=+$('#fc').value,w=+$('#fw').value,t=fType(),nm=['','很弱','弱','中等','強','很強'];$('#fcv').textContent=nm[c];$('#fwv').textContent=nm[w];
+ const past=fLat(121)<23.7,near=Math.abs(fLat(121)-23.7)<1.3,ty=t;wx.innerHTML=`<g clip-path="url(#in)"><g transform="translate(${X(114)} ${Y(Math.min(38,34+sh*.6))})"><circle r="${70+c*20}" fill="#1659a5" opacity=".25"/><circle r="${46+c*15}" fill="#1659a5" opacity=".4"/></g><g transform="translate(${X(134)} ${Y(Math.max(15,18+sh*.6))})"><circle r="${70+w*20}" fill="#c32c23" opacity=".22"/><circle r="${46+w*15}" fill="#c32c23" opacity=".38"/></g>${frontLine(fLat,ty,107,140)}</g>${place('冷氣團',114,Math.min(38,34+sh*.6)-.4,'#0c3767',32)}${place('暖氣團',134,Math.max(15,18+sh*.6)-.4,'#7d150e',32)}${twMark}`;
+ $('#frontsay').innerHTML=`<b>${{cold:'冷鋒',warm:'暖鋒',still:'滯留鋒'}[t]}</b> `+{cold:'冷氣團把暖氣團往東南推。',warm:'暖氣團把冷氣團往西北推。暖鋒很少經過臺灣。',still:'兩邊勢均力敵，鋒面留在原地徘徊。'}[t]+`<br>臺灣現在：${near?'鋒面就在附近，陰雨。':past?'冷空氣籠罩，氣溫降低。':'在暖空氣這一邊，比較溫暖。'}`}
+$('#fc').oninput=$('#fw').oninput=upFront;
+$('#fgo').onclick=()=>{const to=clamp(sh-($('#fc').value-$('#fw').value)*.75,-6.5,6.5),fr=sh;cancelAnimationFrame(fa);if(CALM){sh=to;return upFront()}const t0=performance.now(),f=t=>{const k=clamp((t-t0)/900,0,1);sh=lerp(fr,to,k*k*(3-2*k));if(cur!=='front')return;upFront();if(k<1)fa=requestAnimationFrame(f)};fa=requestAnimationFrame(f)};
+$('#fre').onclick=()=>{cancelAnimationFrame(fa);sh=3.6;upFront()};
+function sOver(){satBase(0);paintSky('front');const pf=(x,y)=>1008+14*Math.exp(-((x-X(113))**2+(y-Y(37))**2)/(2*190**2))+12*Math.exp(-((x-X(139))**2+(y-Y(20))**2)/(2*200**2))-9*Math.exp(-((x-X(131))**2+(y-Y(26.5))**2)/(2*90**2));
+ wx.innerHTML=`<g clip-path="url(#in)">${isolines(pf,4,996,1032)}${frontLine(frontLat,'still',110,138)}</g>${sym('H',X(113),Y(36.4),1022)}${sym('H',X(139.6),Y(18.6),1020)}${twMark}`;upOver()}
+function upOver(){const v=+$('#ov').value;sky.style.opacity=v/100;satBase(v>55);$('#ovv').textContent=v?v+'%':'還沒疊上去';$('#oversay').innerHTML=v<15?'現在只有地面天氣圖：看得到高氣壓和一道滯留鋒，看不到雲。':v<85?'兩張圖疊在一起了。雲主要分布在哪裡？':'<b>雲沿著鋒面排成一條</b> 臺灣剛好在鋒面附近，陰雨的機會很大。'}
+$('#ov').oninput=upOver;
+/* 颱風：[日期, 經度, 緯度, 強度 0–3]，依課本路徑圖概略標示 */
+const TP=[[20,127.8,15.9,0],[21,126,16.4,1],[22,125.3,17.9,1],[23,124.9,19.8,2],[24,123.9,22.6,2],[24.75,122.3,24,3],[25,121.7,24.5,3],[25.3,120.9,25,2],[26,118.6,25.8,1],[27,115.8,29.4,1]];
+const LO={20:[34,46],21:[-56,20],22:[16,10],23:[18,8],24:[18,-6],26:[-14,-18],27:[-14,-18]};
+const TC=['#8a6fb0','#1659a5','#2c8a4b','#c32c23'],TN=['熱帶性低氣壓','輕度颱風','中度颱風','強烈颱風'],TR=[['小於 17.2','小於 62'],['17.2–32.6','62–117'],['32.7–50.9','118–183'],['51.0 以上','184 以上']];
+function tyPos(){const d=20+$('#td').value/4;let i=0;while(i<TP.length-2&&TP[i+1][0]<=d)i++;const a=TP[i],b=TP[i+1],t=clamp((d-a[0])/(b[0]-a[0]),0,1);return{d,l:lerp(a[1],b[1],t),b:lerp(a[2],b[2],t),w:t>=1?b[3]:a[3]}}
+let tl=0;
+function sTy(){satBase(1);sky.style.opacity=1;upTy()}
+function upTy(){const p=tyPos(),x=X(p.l),y=Y(p.b);if(cur==='ty'||cur==='ready')paintSky('ty');const day=Math.floor(p.d),hr=Math.round((p.d-day)*24);$('#tdv').textContent=`7 月 ${day} 日 ${hr} 時`;
+ let tr='';TP.forEach((q,i)=>{const n=TP[i+1];if(n)tr+=`<path d="M${X(q[1])} ${Y(q[2])}L${X(n[1])} ${Y(n[2])}" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M${X(q[1])} ${Y(q[2])}L${X(n[1])} ${Y(n[2])}" stroke="${TC[q[3]]}" stroke-width="5" opacity="${q[0]<=p.d?1:.35}"/>`;if(q[0]%1===0)tr+=`<circle cx="${X(q[1])}" cy="${Y(q[2])}" r="7" stroke="#fff" stroke-width="2.5" fill="${TC[q[3]]}"/>${q[0]!==25?`<text x="${X(q[1])+LO[q[0]][0]}" y="${Y(q[2])+LO[q[0]][1]}" font-size="22" fill="#1c2b36" stroke="#f4f8f7" stroke-width="6" paint-order="stroke">7/${q[0]}</text>`:''}`});
+ let rings='';for(let i=1;i<=2+p.w;i++)rings+=`<circle cx="${x}" cy="${y}" r="${26+i*(19-p.w*1.8)}" class="iso"/>`;
+ const c=TC[p.w];wx.innerHTML=`<g clip-path="url(#in)">${rings}${tr}</g><g transform="translate(${x} ${y}) scale(-1 1)"><circle r="17" fill="#fff" stroke="${c}" stroke-width="10"/><path d="M17-4C22-26 8-40-8-40M-17 4C-22 26-8 40 8 40" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/>${p.w?'':'<path d="M-9-9 9 9M9-9-9 9" stroke="#8a6fb0" stroke-width="6"/>'}</g><circle cx="${TW[0]}" cy="${TW[1]}" r="6" fill="#a81f6e"/>`+place('臺灣',118.7,22.7,'#a81f6e',28);
+ const land=p.d<24.6?(p.d<21?'在菲律賓東方的海面上形成。':'在溫暖的海面上，一路往北北西接近臺灣。'):p.d<25.35?'中心在宜蘭登陸，臺灣各地強風豪雨。':'離開臺灣，進入中國大陸後逐漸減弱。';$('#tysay').innerHTML=`<b style="color:${c}">${TN[p.w]}</b><br>${land}`}
+$('#td').oninput=()=>{clearInterval(tl);tl=0;$('#tplay').textContent='播放路徑';upTy()};
+$('#tplay').onclick=()=>{const r=$('#td'),b=$('#tplay');if(tl){clearInterval(tl);tl=0;b.textContent='播放路徑';return}if(+r.value>=28)r.value=0;b.textContent='暫停';tl=setInterval(()=>{if(cur!=='ty'||+r.value>=28){clearInterval(tl);tl=0;b.textContent='播放路徑';return}r.value=+r.value+1;rangeFill(r);upTy()},420)};
+function upTw(){const v=+$('#tw').value,k=v>=51?3:v>=32.7?2:v>=17.2?1:0;$('#twv').textContent=`每秒 ${v} 公尺`;$('#twt').innerHTML=TN.map((n,i)=>`<tr class="${i===k?'now':''}"><td><span class="dot" style="background:${TC[i]}"></span>${n}</td><td>${TR[i][0]}</td><td>${TR[i][1]}</td></tr>`).join('')}
+$('#tw').oninput=upTw;upTw();
+/* 防颱 */
+const BIN=['平時','颱風來之前','颱風期間不能做'],SO=[['做好山邊的邊坡工程',0],['準備飲用水、食物、手電筒',1],['到海邊看大浪',2],['清理疏通排水溝',0],['修剪樹枝，或加支架保護',1],['上山露營',2]];let sa={};
+function sReady(){satBase(1);sky.style.opacity=1;$('#td').value=17;rangeFill($('#td'));upTy()}
+function drawSort(){const b=$('#sort');b.innerHTML='';SO.forEach((s,i)=>{const li=el('li',{},`<p>${s[0]}</p>`),r=el('div',{class:'row'});if(sa[i]===s[1])li.append(el('p',{class:'ok'},'放對了：'+BIN[s[1]]));else{BIN.forEach((t,k)=>{const q=el('button',{type:'button'},t);if(sa[i]===k){q.disabled=true;q.style.textDecoration='line-through'}q.onclick=()=>{sa[i]=k;drawSort()};r.append(q)});li.append(r)}b.append(li)});const n=SO.filter((s,i)=>sa[i]===s[1]).length;$('#sortsay').textContent=n===SO.length?'全部放對了。平時就做好準備，災害會小很多。':`放對 ${n} 件，共 ${SO.length} 件`}
+/* ---------- 切換小站 ---------- */
+const NAV=[['cloud','衛星雲圖',sCloud],['iso','等壓線',sIso],['front','鋒面',sFront],['over','疊合',sOver],['ty','颱風',sTy],['ready','防颱',sReady],['quiz','測驗',sOver]];let cur='cloud';
+$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+function go(){const h=location.hash.slice(1),i=Math.max(0,NAV.findIndex(n=>n[0]===h)),ch=cur!==NAV[i][0];cur=NAV[i][0];NAV.forEach(n=>{$('#st-'+n[0]).hidden=n[0]!==cur});$$('#nav a').forEach((a,k)=>k===i?(a.setAttribute('aria-current','page'),a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.offsetLeft-60})):a.removeAttribute('aria-current'));
+ const n=NAV[i+1];$('#nxt').hidden=!n;if(n){$('#nxt').href='#'+n[0];$('#nxt').textContent='下一站：'+n[1]}NAV[i][2]();drawAllPre();if(ch)scrollTo({top:0,behavior:'instant'})}
+function onReset(){sp=0;drawSteps();$('#stepsay').textContent='';sa={};drawSort();sh=3.6;$('#fc').value=4;$('#fw').value=2;$('#ov').value=0;$('#td').value=0;$$('input[type=range]').forEach(rangeFill);location.hash='cloud';go()}
+drawSteps();drawSort();go();addEventListener('hashchange',go);
+</script>
+</body>
+</html>

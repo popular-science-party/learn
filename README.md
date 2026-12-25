@@ -20,7 +20,7 @@ learn/
 │  ├─ biology/          生物
 │  └─ earth/            地球科學
 │     ├─ mountain-water.html  山上的水：六年級大氣中的水
-│     └─ weather-map.html  讀天氣圖：六年級天氣圖、鋒面與颱風
+│     └─ weather-map.html  讀天氣圖：六年級天氣圖、鋒面與颱風（真實圖檔放在 weather-map-img/）
 └─ junior/              國中（學科分法同上）
    └─ biology/
       └─ bio-atlas-ch1-5.html  國中生物科學圖鑑 Ch 1–5

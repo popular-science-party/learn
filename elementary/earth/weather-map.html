@@ -75,6 +75,12 @@ table{width:100%;border-collapse:collapse;font-size:.94rem;margin:.6rem 0}th,td{
 .dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em}
 .sort li{padding:.8rem 0;border-bottom:1px solid #8fb0ba}.sort p{font-weight:700}.sort .row{margin:.4rem 0 0}.sort .ok{color:var(--mag);font-weight:900}
 .q{padding:1.1rem 0;border-bottom:1px solid #8fb0ba}.q-t{font-weight:900;line-height:1.5}.q-o{display:grid;gap:.45rem;margin:.6rem 0}.q-o button:disabled{cursor:default}.q-o .wrong{text-decoration:line-through;opacity:.65}
+#real{position:absolute;inset:0;z-index:3;margin:0;background:var(--ink);color:#fff;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#real img{width:100%;height:100%;object-fit:contain;min-height:0}
+#real figcaption{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;justify-content:space-between;padding:.4rem 1rem;font-weight:700;line-height:1.45}
+#real button{min-height:46px;padding:.3rem 1rem;border:2px solid #fff;border-radius:2px;background:transparent;font-weight:700}#real{--focus:#fff}
+.real{margin:0 0 1.3rem;padding:.9rem 0;border-top:2px solid var(--ink)}.real button{min-height:46px;padding:.3rem 1rem;border:2px solid var(--mag);border-radius:2px;background:#fff;color:var(--mag);font-weight:900;text-align:left}.real button[aria-pressed=true]{color:#fff}
+.real summary{cursor:pointer;font-weight:900;min-height:44px;padding:.4rem 0}.real a{color:inherit;overflow-wrap:anywhere}.real .by{font-size:.86rem;color:#48606d}
 .next{margin-top:1.4rem;display:flex;justify-content:flex-end}.next a{color:var(--mag);font-weight:900;min-height:46px;display:grid;place-items:center;text-underline-offset:.25em}
 .tools{margin-top:2rem;padding-top:1rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.94rem}.tools p{flex:1 1 100%}
 @media(max-width:900px){body{grid-template-columns:minmax(0,1fr);align-content:start}#sheet{height:auto;z-index:2;border-bottom:4px double var(--ink)}#chart{width:min(100%,calc(46svh*1000/860))}#notes{border:0}h1{font-size:3.2rem}
@@ -82,7 +88,7 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#wx text[font-size="22
 </style>
 </head>
 <body>
-<div id="sheet"><div id="chart"><svg id="base" viewBox="0 0 1000 860" aria-hidden="true"></svg><canvas id="sky" width="500" height="430" aria-hidden="true"></canvas><svg id="wx" viewBox="0 0 1000 860" role="img" aria-label="臺灣附近的示意天氣圖"></svg></div></div>
+<div id="sheet"><div id="chart"><svg id="base" viewBox="0 0 1000 860" aria-hidden="true"></svg><canvas id="sky" width="500" height="430" aria-hidden="true"></canvas><svg id="wx" viewBox="0 0 1000 860" role="img" aria-label="臺灣附近的示意天氣圖"></svg></div><figure id="real" hidden><img alt=""><figcaption><span></span><button type="button">回到示意圖</button></figcaption></figure></div>
 <main id="notes">
 <h1>讀天氣圖</h1>
 <p class="src">六上第 1 單元・天氣圖與颱風　<span style="white-space:nowrap">課本 24–37 頁</span></p>
@@ -92,24 +98,28 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#wx text[font-size="22
 <p class="lead">這是一張示意的衛星雲圖：綠色是陸地，藍色是海洋，白色是雲。把洋紅色的觀測圈拖到不同地方，讀讀看那裡的雲有多厚。</p>
 <div data-pre="cloud"></div>
 <div class="ctl" data-lock="cloud"><p class="say" id="cloudsay" aria-live="polite"></p><p><strong>衛星雲圖怎麼來？</strong>照順序按：</p><div class="row" id="steps"></div><p class="say" id="stepsay" aria-live="polite"></p></div>
+<div class="real" data-real="cloud"></div>
 <ul class="keys"><li>衛星雲圖顯示天空中雲的<span class="nb"><button type="button" class="blank" data-a="分布" aria-label="填空，按一下看答案"><span>　　</span></button></span>和厚薄。</li><li>氣象衛星從<span class="nb"><button type="button" class="blank" data-a="太空" aria-label="填空，按一下看答案"><span>　　</span></button></span>拍攝，資料傳回地面接收站，再用<span class="nb"><button type="button" class="blank" data-a="電腦" aria-label="填空，按一下看答案"><span>　　</span></button></span>處理。</li><li>雲層又厚又密的地方，比較可能是<span class="nb"><button type="button" class="blank" data-a="陰雨" aria-label="填空，按一下看答案"><span>　　</span></button></span>天氣。</li></ul></section>
 
 <section class="st" id="st-iso" hidden><h2>彎彎曲曲的線，怎麼有的地方特別擠？</h2><p class="pg">課本 26–27 頁・習作 9 頁</p>
 <p class="lead">拖動圖上的 H 和 L，等壓線會重畫。注意臺灣附近的線變密或變疏時，風有什麼不同。</p>
 <div data-pre="iso"></div>
 <div class="ctl" data-lock="iso"><div class="row"><button type="button" id="isoA">兩個靠近一點</button><button type="button" id="isoB">兩個離遠一點</button></div><p class="say" id="isosay" aria-live="polite"></p></div>
+<div class="real" data-real="iso"></div>
 <ul class="keys"><li>同一條等壓線經過的地方，<span class="nb"><button type="button" class="blank" data-a="氣壓" aria-label="填空，按一下看答案"><span>　　</span></button></span>都相同，單位是<span class="nb"><button type="button" class="blank" data-a="百帕" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>H 是<span class="nb"><button type="button" class="blank" data-a="高氣壓" aria-label="填空，按一下看答案"><span>　　　</span></button></span>中心，常帶來晴朗的天氣；L 是<span class="nb"><button type="button" class="blank" data-a="低氣壓" aria-label="填空，按一下看答案"><span>　　　</span></button></span>中心，常伴隨陰雨。</li><li>等壓線愈密，氣壓差距愈大，<span class="nb"><button type="button" class="blank" data-a="風" aria-label="填空，按一下看答案"><span>　　</span></button></span>愈強。</li></ul></section>
 
 <section class="st" id="st-front" hidden><h2>冷空氣遇上暖空氣，誰會退？</h2><p class="pg">課本 28–29 頁・習作 10 頁</p>
 <p class="lead">大陸的冷氣團在西北，太平洋的暖氣團在東南，交界的地方就是鋒面。調整兩邊的勢力，再讓時間往前走。</p>
 <div data-pre="front"></div>
 <div class="ctl" data-lock="front"><label for="fc">冷氣團勢力 <output id="fcv"></output></label><input type="range" id="fc" min="1" max="5" value="4"><label for="fw">暖氣團勢力 <output id="fwv"></output></label><input type="range" id="fw" min="1" max="5" value="2"><div class="row"><button type="button" id="fgo">過 6 小時</button><button type="button" id="fre">鋒面放回原位</button></div><p class="say" id="frontsay" aria-live="polite"></p></div>
+<div class="real" data-real="front"></div>
 <ul class="keys"><li>性質相近的一大團空氣叫做<span class="nb"><button type="button" class="blank" data-a="氣團" aria-label="填空，按一下看答案"><span>　　</span></button>；</span>冷、暖氣團的交界叫做<span class="nb"><button type="button" class="blank" data-a="鋒面" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>冷氣團比較強，形成<span class="nb"><button type="button" class="blank" data-a="冷鋒" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>通過後氣溫<span class="nb"><button type="button" class="blank" data-a="下降" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>暖氣團比較強，形成<span class="nb"><button type="button" class="blank" data-a="暖鋒" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>通過後氣溫<span class="nb"><button type="button" class="blank" data-a="上升" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>勢力差不多，形成<span class="nb"><button type="button" class="blank" data-a="滯留鋒" aria-label="填空，按一下看答案"><span>　　　</span></button>。</span>臺灣<span class="nb"><button type="button" class="blank" data-a="5、6 月" aria-label="填空，按一下看答案"><span>　　　　　</span></button></span>的梅雨就是它帶來的。</li><li>三角形或半圓形突出的那一邊，就是鋒面<span class="nb"><button type="button" class="blank" data-a="移動" aria-label="填空，按一下看答案"><span>　　</span></button></span>的方向。</li></ul></section>
 
 <section class="st" id="st-over" hidden><h2>兩張圖疊起來，多看懂什麼？</h2><p class="pg">課本 30–31 頁・習作 11 頁</p>
 <p class="lead">同一個時間、同一個地方的衛星雲圖和地面天氣圖。用滑桿讓雲慢慢浮出來，看看鋒面和雲的位置。</p>
 <div data-pre="over"></div>
 <div class="ctl" data-lock="over"><label for="ov">衛星雲圖 <output id="ovv"></output></label><input type="range" id="ov" min="0" max="100" value="0"><p class="say" id="oversay" aria-live="polite"></p></div>
+<div class="real" data-real="over"></div>
 <ul class="keys"><li>只看衛星雲圖，看不出<span class="nb"><button type="button" class="blank" data-a="氣壓" aria-label="填空，按一下看答案"><span>　　</span></button></span>高低和<span class="nb"><button type="button" class="blank" data-a="鋒面" aria-label="填空，按一下看答案"><span>　　</span></button></span>的位置。</li><li>只看地面天氣圖，不知道<span class="nb"><button type="button" class="blank" data-a="雲量" aria-label="填空，按一下看答案"><span>　　</span></button></span>多少、分布在哪裡。</li><li>鋒面附近的雲量比較<span class="nb"><button type="button" class="blank" data-a="多" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>容易下雨。</li></ul></section>
 
 <section class="st" id="st-ty" hidden><h2>跟著凱米颱風走一趟</h2><p class="pg">課本 32–34 頁・習作 12–15 頁</p>
@@ -117,6 +127,7 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#wx text[font-size="22
 <div data-pre="ty"></div>
 <div class="ctl" data-lock="ty"><label for="td">日期 <output id="tdv"></output></label><input type="range" id="td" min="0" max="28" value="0"><div class="row"><button type="button" id="tplay">播放路徑</button></div><p class="say" id="tysay" aria-live="polite"></p>
 <label for="tw">近中心最大風速 <output id="twv"></output></label><input type="range" id="tw" min="8" max="65" value="16"><table><thead><tr><th>分級</th><th>公尺／秒</th><th>公里／小時</th></tr></thead><tbody id="twt"></tbody></table></div>
+<div class="real" data-real="ty"></div>
 <ul class="keys"><li>颱風由熱帶海洋上的<span class="nb"><button type="button" class="blank" data-a="低氣壓" aria-label="填空，按一下看答案"><span>　　　</span></button></span>發展而成。</li><li>近中心最大風速達到每秒<span class="nb"><button type="button" class="blank" data-a="17.2" aria-label="填空，按一下看答案"><span>　　　　</span></button></span>公尺，就稱為颱風。</li><li>颱風的等壓線又圓又<span class="nb"><button type="button" class="blank" data-a="密集" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>雲層濃密，會帶來強風和豪雨。</li><li>影響臺灣的颱風，大多在臺灣<span class="nb"><button type="button" class="blank" data-a="東部" aria-label="填空，按一下看答案"><span>　　</span></button></span>海面形成，再往西行進。</li></ul></section>
 
 <section class="st" id="st-ready" hidden><h2>什麼時候該做什麼準備？</h2><p class="pg">課本 36–37 頁・習作 16 頁</p>
@@ -127,7 +138,7 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#wx text[font-size="22
 
 <section class="st" id="st-quiz" hidden><h2>你可以播報天氣了嗎？</h2><p class="pg" id="score" aria-live="polite"></p><ol id="quizbox"></ol></section>
 <p class="next"><a id="nxt" href="#iso"></a></p>
-<div class="tools"><p>這是教學用的示意圖。海岸線經過簡化，雲、氣壓和颱風位置只供理解，不能當作實際氣象資料。</p><button type="button" id="showall">填空全部揭曉</button><button type="button" id="reset">全部重來</button></div>
+<div class="tools"><p>這是教學用的示意圖。海岸線經過簡化，雲、氣壓和颱風位置只供理解，不能當作實際氣象資料。按「看真的」才是真實圖檔，來源寫在按鈕下面。</p><button type="button" id="showall">填空全部揭曉</button><button type="button" id="reset">全部重來</button></div>
 </main>
 <script>
 const PAGE='map';
@@ -381,12 +392,29 @@ $('#tw').oninput=upTw;upTw();
 const BIN=['平時','颱風來之前','颱風期間不能做'],SO=[['做好山邊的邊坡工程',0],['準備飲用水、食物、手電筒',1],['到海邊看大浪',2],['清理疏通排水溝',0],['修剪樹枝，或加支架保護',1],['上山露營',2]];let sa={};
 function sReady(){satBase(1);sky.style.opacity=1;$('#td').value=17;rangeFill($('#td'));upTy()}
 function drawSort(){const b=$('#sort');b.innerHTML='';SO.forEach((s,i)=>{const li=el('li',{},`<p>${s[0]}</p>`),r=el('div',{class:'row'});if(sa[i]===s[1])li.append(el('p',{class:'ok'},'放對了：'+BIN[s[1]]));else{BIN.forEach((t,k)=>{const q=el('button',{type:'button'},t);if(sa[i]===k){q.disabled=true;q.style.textDecoration='line-through'}q.onclick=()=>{sa[i]=k;drawSort()};r.append(q)});li.append(r)}b.append(li)});const n=SO.filter((s,i)=>sa[i]===s[1]).length;$('#sortsay').textContent=n===SO.length?'全部放對了。平時就做好準備，災害會小很多。':`放對 ${n} 件，共 ${SO.length} 件`}
+/* ---------- 真的天氣圖：蓋在示意圖的位置上 ---------- */
+const CWA='https://www.cwa.gov.tw/V8/C/W/analysis.html',IMG={
+gaemi:{f:'gaemi_photo_20240724.jpg',w:1280,h:1100,c:'凱米颱風，民國 113 年 7 月 24 日 13 時',a:'衛星照片：螺旋狀的白色雲層蓋住臺灣，中間有一個小小的颱風眼',by:'衛星照片：NOAA-20 衛星，取自 NASA Worldview、維基共享資源，公有領域，上下有裁切。',u:'https://commons.wikimedia.org/wiki/File:Gaemi_2024-07-24_0500Z.jpg'},
+jma:{f:'jma_20240724.png',w:1110,h:1143,c:'地面天氣圖，民國 113 年 7 月 24 日 8 時',a:'日本氣象廳地面天氣圖：凱米颱風在臺灣東方，等壓線一圈圈包圍；北方有一條滯留鋒',by:'取自日本氣象廳「日々の天気図」2024 年 7 月號，裁切其中一天。圖上的 9 時是日本時間。',u:'https://www.data.jma.go.jp/yoho/data/hibiten/2024/202407.pdf'},
+c24:{f:'cwa_20261224_0200.jpg',w:728,h:531,c:'地面天氣圖，民國 115 年 12 月 24 日 2 時',a:'中央氣象署地面天氣圖：日本東方有低氣壓，冷鋒往西南延伸到臺灣東方海面，低氣壓東邊有大片雲',by:'資料來源：中央氣象署，地面天氣圖。',u:CWA},
+c25:{f:'cwa_20261225_0200.jpg',w:728,h:531,c:'地面天氣圖，民國 115 年 12 月 25 日 2 時',a:'中央氣象署地面天氣圖：大陸上有 1072 百帕的高氣壓，周圍等壓線很密',by:'資料來源：中央氣象署，地面天氣圖。',u:CWA}},
+REAL={cloud:[['gaemi','看真的衛星照片','這張照片裡，臺灣在哪裡？','在颱風眼的西邊，整個被厚厚的雲蓋住了，所以看不到。']],
+iso:[['c25','看真的天氣圖','大陸和臺灣，哪裡的等壓線比較密？','大陸比較密。那裡的高氣壓中心有 1072 百帕，氣壓差距大；臺灣附近的線比較疏。']],
+front:[['c24','看真的冷鋒','日本南方那條藍色的線，三角形朝哪一邊？','朝東邊的太平洋。冷空氣正從大陸那邊往太平洋推，所以是冷鋒。'],['jma','看真的滯留鋒','經過韓國北邊的那條線，三角形和半圓形在同一邊嗎？','不在同一邊。藍色三角形朝南，紅色半圓形朝北，兩邊勢力差不多，這是滯留鋒。']],
+over:[['c24','看真的疊合圖','雲最多的那一大片，旁邊有哪些符號？','有低氣壓 L，還有冷鋒和暖鋒。氣象署這張圖已經把雲和等壓線疊在一起了。']],
+ty:[['jma','看真的颱風天氣圖','凱米的等壓線長什麼樣子？','一圈一圈，又圓又密。中心氣壓只有 945 百帕，圖上寫著颱風的英文名字 GAEMI。'],['gaemi','看真的衛星照片','颱風眼在哪裡？眼的旁邊雲多嗎？','雲的中央有一個小黑點，那就是颱風眼。眼的周圍雲層最厚。']]};
+let realBtn=null;
+function hideReal(){if(!realBtn)return;realBtn.setAttribute('aria-pressed',false);$('#'+realBtn.getAttribute('aria-controls')).hidden=true;realBtn=null;$('#real').hidden=true;$('#chart').inert=false}
+$$('[data-real]').forEach(box=>{const row=el('div',{class:'row'});box.append(row);REAL[box.dataset.real].forEach(([k,t,q,ans],i)=>{const m=IMG[k],id=`real-${box.dataset.real}-${i}`,b=el('button',{type:'button','aria-pressed':false,'aria-controls':id},t),d=el('div',{id,hidden:''},`<details><summary>${q}</summary><p>${ans}</p></details><p class="by">${m.by}<a href="${m.u}" target="_blank" rel="noopener">看原始出處</a></p>`);
+ b.onclick=()=>{const same=realBtn===b;hideReal();if(same)return;realBtn=b;b.setAttribute('aria-pressed',true);d.hidden=false;const g=$('#real img');g.width=m.w;g.height=m.h;g.alt=m.a;g.src='weather-map-img/'+m.f;$('#real figcaption span').textContent=m.c;$('#real').hidden=false;$('#chart').inert=true};row.append(b);box.append(d)})});
+$('#real button').onclick=()=>{const b=realBtn;hideReal();if(b)b.focus({preventScroll:true})};
+$$('.ctl').forEach(c=>['input','click'].forEach(e=>c.addEventListener(e,hideReal)));
 /* ---------- 切換小站 ---------- */
 const NAV=[['cloud','衛星雲圖',sCloud],['iso','等壓線',sIso],['front','鋒面',sFront],['over','疊合',sOver],['ty','颱風',sTy],['ready','防颱',sReady],['quiz','測驗',sOver]];let cur='cloud';
 $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
-function go(){const h=location.hash.slice(1),i=Math.max(0,NAV.findIndex(n=>n[0]===h)),ch=cur!==NAV[i][0];cur=NAV[i][0];NAV.forEach(n=>{$('#st-'+n[0]).hidden=n[0]!==cur});$$('#nav a').forEach((a,k)=>k===i?(a.setAttribute('aria-current','page'),a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.offsetLeft-60})):a.removeAttribute('aria-current'));
+function go(){hideReal();const h=location.hash.slice(1),i=Math.max(0,NAV.findIndex(n=>n[0]===h)),ch=cur!==NAV[i][0];cur=NAV[i][0];NAV.forEach(n=>{$('#st-'+n[0]).hidden=n[0]!==cur});$$('#nav a').forEach((a,k)=>k===i?(a.setAttribute('aria-current','page'),a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.offsetLeft-60})):a.removeAttribute('aria-current'));
  const n=NAV[i+1];$('#nxt').hidden=!n;if(n){$('#nxt').href='#'+n[0];$('#nxt').textContent='下一站：'+n[1]}NAV[i][2]();drawAllPre();if(ch)scrollTo({top:0,behavior:'instant'})}
-function onReset(){sp=0;drawSteps();$('#stepsay').textContent='';sa={};drawSort();sh=3.6;$('#fc').value=4;$('#fw').value=2;$('#ov').value=0;$('#td').value=0;$$('input[type=range]').forEach(rangeFill);location.hash='cloud';go()}
+function onReset(){hideReal();$$('.real details').forEach(d=>d.open=false);sp=0;drawSteps();$('#stepsay').textContent='';sa={};drawSort();sh=3.6;$('#fc').value=4;$('#fw').value=2;$('#ov').value=0;$('#td').value=0;$$('input[type=range]').forEach(rangeFill);location.hash='cloud';go()}
 drawSteps();drawSort();go();addEventListener('hashchange',go);
 </script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>颱風實驗室</title>
-<meta name="description" content="六年級自然延伸頁：九個可以動手玩的颱風實驗，造雲、雨滴、過冷水、霧氣漩渦、旋轉椅、會轉的大碗、地球攝影機、暴潮和造浪。">
+<meta name="description" content="六年級自然延伸頁：九個可以動手玩的颱風實驗，造雲、雨滴、過冷水、霧氣漩渦、旋轉椅、轉盤丟球、地球、暴潮和造浪與海岸地形。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -69,99 +69,92 @@ button[aria-pressed=true]{background:var(--ink)!important;color:#fff}
 .q{padding:1.1rem 0;border-bottom:1px solid #8fb0ba}.q-t{font-weight:900;line-height:1.5}.q-o{display:grid;gap:.45rem;margin:.6rem 0}.q-o button:disabled{cursor:default}.q-o .wrong{text-decoration:line-through;opacity:.65}
 .next{margin-top:1.4rem;display:flex;justify-content:flex-end}.next a{color:var(--mag);font-weight:900;min-height:46px;display:grid;place-items:center;text-underline-offset:.25em}
 .tools{margin-top:2rem;padding-top:1rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.94rem}.tools p{flex:1 1 100%}
-#lab{touch-action:none;transition:opacity .3s}#lab.hot{cursor:grab}#lab.held{cursor:grabbing}#frame{pointer-events:none}
-.tasks{margin:.4rem 0 1rem}.tasks li{display:flex;gap:.6rem;align-items:baseline;padding:.45rem 0;border-bottom:1px solid #8fb0ba;font-weight:700}.tasks li::before{content:"";flex:none;width:.85em;height:.85em;border:3px solid var(--ink);align-self:center}.tasks li.ok{color:var(--mag)}.tasks li.ok::before{background:var(--mag);border-color:var(--mag)}
+
+/* 圖下面的提示列：現在要做什麼、發生了什麼 */
+#sheet{align-content:center;gap:0}#chart{width:min(100%,calc((100svh - 9.2rem)*1000/860))}
+#cue{width:min(100%,calc((100svh - 9.2rem)*1000/860));min-height:8.6rem;padding:.5rem 1.6rem .7rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1.4rem;align-items:center;align-content:center}
+#cue-n{grid-column:1/-1;font-weight:900;color:var(--mag);line-height:1.4}#cue-t{font-weight:900;font-size:1.3rem;line-height:1.45;text-wrap:pretty}#cue-live{grid-column:1/-1;font-weight:700;min-height:1.7em;line-height:1.7}#cue-live b{color:var(--mag)}
+#cue.done{background:var(--paper)}#cue.done #cue-t{font-size:1.12rem;font-weight:700}#cue.done #cue-live{display:none}
+#cue-b{display:grid;gap:.2rem;justify-items:center}#cue-next{min-height:52px;padding:.3rem 1.5rem;border:0;border-radius:2px;background:var(--mag);color:#fff;font-weight:900;font-size:1.12rem}#cue-next:hover{background:#8a1559}#cue-next:active,.act:active,.act.down{scale:.97}
+#lab{touch-action:none;transition:opacity .3s;user-select:none;-webkit-user-select:none}#lab.hot{cursor:pointer}#lab.held{cursor:grabbing}#frame{pointer-events:none}
+.steps{counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:2.1rem minmax(0,1fr);align-items:start;border-bottom:1px solid #8fb0ba;padding:.3rem 0}.steps li::before{content:counter(s);font-family:"LXGW WenKai TC",serif;font-size:1.5rem;line-height:44px;color:#48606d}.steps li.ok::before{content:"✓";color:var(--mag);font-weight:700}
+.step{border:0!important;background:none!important;color:inherit!important;padding:.45rem 0!important;text-align:left;font-weight:500!important;line-height:1.5;min-height:44px}.step:hover{text-decoration:underline;text-underline-offset:.25em}.now .step{font-weight:900!important}.steps .row{grid-column:2;margin:.1rem 0 .6rem}
+.ctl .act{border-color:var(--mag);color:var(--mag);font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}.ctl .act.down{background:var(--mag);color:#fff}.ctl .rng{display:block;width:100%}
+[data-pre]{scroll-margin-top:1rem}
 .go{display:inline-grid;place-items:center;min-height:46px;padding:.3rem 1rem;border:2px solid var(--mag);border-radius:2px;background:#fff;color:var(--mag);font-weight:900;text-decoration:none;line-height:1.4}
-@media(max-width:900px){body{grid-template-columns:minmax(0,1fr);align-content:start}#sheet{height:auto;z-index:2;border-bottom:4px double var(--ink)}#chart{width:min(100%,calc(46svh*1000/860))}#notes{border:0}h1{font-size:3.2rem}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{flex:none}}
+@media(max-width:900px){body{grid-template-columns:minmax(0,1fr);align-content:start}#sheet{height:auto;z-index:2;border-bottom:4px double var(--ink)}#chart{width:min(100%,calc(44svh*1000/860))}#cue{width:100%;min-height:7.4rem;padding:.4rem 1rem .6rem;gap:0 .8rem}#cue-t{font-size:1.12rem}#cue.done #cue-t{font-size:1rem;line-height:1.55}#cue-live{font-size:.95rem}#cue-next{padding:.3rem .9rem;font-size:1rem}#notes{border:0}[data-pre]{scroll-margin-top:calc(44svh + 11rem)}h1{font-size:3.2rem}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{flex:none}}
 </style>
 </head>
 <body>
-<div id="sheet"><div id="chart"><canvas id="lab" role="img" aria-label="實驗畫面"></canvas><svg id="frame" viewBox="0 0 1000 860" aria-hidden="true"></svg></div></div>
+<div id="sheet"><div id="chart"><canvas id="lab" role="img" aria-label="實驗畫面"></canvas><svg id="frame" viewBox="0 0 1000 860" aria-hidden="true"></svg></div>
+<div id="cue"><p id="cue-n"></p><p id="cue-t" aria-live="polite"></p><div id="cue-b"><button type="button" id="cue-next" hidden></button><button type="button" id="cue-again" class="txt" hidden>再做一次</button></div><p id="cue-live"></p></div></div>
 <main id="notes">
 <h1>颱風實驗室</h1>
 <p class="src">六上第 1 單元・延伸學習　<a href="weather-map.html#ty" style="color:inherit">回到讀天氣圖</a></p>
 <nav id="nav" aria-label="實驗清單"></nav>
 
 <section class="st" id="st-cloud"><h2>瓶子裡，怎麼變出雲？</h2>
-<p class="lead">活塞往右拉，瓶裡的空氣就會膨脹。拉快一點，看看溫度和瓶子裡面。</p>
+<p class="lead">颱風是一大團雲。先用打氣筒和一個瓶子，自己做一朵雲。</p>
 <div data-pre="cloud"></div>
-<div class="ctl" data-lock="cloud"><p class="say" id="say-cloud" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>變出一瓶雲</li><li>再讓雲消失</li><li>打開燈光，在雲裡找到彩色的光圈</li></ul>
-<label for="r-cloud">活塞的位置 </label><input type="range" id="r-cloud" min="0" max="100" step="1" value="0"><div class="row"><button type="button" id="b-smoke" aria-pressed="false">瓶裡有一點煙</button><button type="button" id="b-light" aria-pressed="false">打開燈光</button></div></div>
-<p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=198s" target="_blank" rel="noopener">看真的實驗：造雲和彩雲實驗（3:18）</a></p>
-<ul class="keys"><li>空氣上升時會膨脹<span class="nb"><button type="button" class="blank" data-a="變冷" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>水蒸氣凝結成小水滴，就是雲。</li><li>空氣裡的灰塵和煙，讓水蒸氣有東西可以<span class="nb"><button type="button" class="blank" data-a="附著" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li></ul></section>
+<div class="ctl" data-lock="cloud"><ol class="steps" id="steps-cloud"></ol></div>
+<p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=198s" target="_blank" rel="noopener">看真的實驗：造雲實驗（3:18）</a></p>
+<ul class="keys"><li>溼空氣往上升，會膨脹、<span class="nb"><button type="button" class="blank" data-a="變冷" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>水蒸氣就變成小水滴。</li><li>雲是由很多很小的<span class="nb"><button type="button" class="blank" data-a="水滴" aria-label="填空，按一下看答案"><span>　　</span></button></span>聚在一起，不是水蒸氣。</li></ul></section>
 
 <section class="st" id="st-rain" hidden><h2>雨滴真的是水滴形嗎？</h2>
 <p class="lead">風從下面往上吹，把雨滴托在空中。抓一顆去碰另一顆。</p>
 <div data-pre="rain"></div>
-<div class="ctl" data-lock="rain"><p class="say" id="say-rain" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>把兩顆合成一顆</li><li>做出像小饅頭的大雨滴</li><li>再加大，讓它裂開</li></ul>
-<div class="row"><button type="button" id="b-more">再加 6 顆雨滴</button></div></div>
+<div class="ctl" data-lock="rain"><ol class="steps" id="steps-rain"></ol></div>
 <p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=262s" target="_blank" rel="noopener">看真的實驗：近距離看雨滴（4:22）</a></p>
 <ul class="keys"><li>小水滴互相<span class="nb"><button type="button" class="blank" data-a="碰撞" aria-label="填空，按一下看答案"><span>　　</span></button></span>合併，愈變愈大，就落下來成為雨。</li><li>大雨滴的底部是<span class="nb"><button type="button" class="blank" data-a="平" aria-label="填空，按一下看答案"><span>　　</span></button></span>的，太大就會裂開。</li></ul></section>
 
 <section class="st" id="st-ice" hidden><h2>結冰的時候，溫度會往上跳？</h2>
-<p class="lead">這盤水很乾淨，也沒有搖晃，降到 0 度以下還沒有結冰。等它夠冷，再點一下水面。</p>
+<p class="lead">颱風的力氣從哪裡來？先看一盤水結冰，找出藏在裡面的熱。</p>
 <div data-pre="ice"></div>
-<div class="ctl" data-lock="ice"><p class="say" id="say-ice" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>等水降到零下 5 度，還沒結冰</li><li>丟冰屑，讓它瞬間結冰</li><li>在紀錄線上找到溫度往上跳的地方</li></ul>
-<div class="row"><button type="button" id="b-seed">丟一小塊冰</button><button type="button" id="b-again">換一盤水</button></div></div>
+<div class="ctl" data-lock="ice"><ol class="steps" id="steps-ice"></ol></div>
 <p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=296s" target="_blank" rel="noopener">看真的實驗：過冷水瞬間結冰（4:56）</a></p>
 <ul class="keys"><li>水結冰、水蒸氣變成雲，都會放出<span class="nb"><button type="button" class="blank" data-a="熱" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>雲裡的空氣變暖就更會<span class="nb"><button type="button" class="blank" data-a="上升" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>周圍潮溼的空氣補進來，颱風就愈來愈強。</li></ul></section>
 
 <section class="st" id="st-vortex" hidden><h2>攪一攪，做得出颱風眼嗎？</h2>
-<p class="lead">槽裡裝滿白色的霧。先用手指繞圈攪一攪，再打開抽風機，把霧往中間吸。</p>
+<p class="lead">大圓槽裡裝滿白色的霧，中間有一台抽風機。看霧怎麼往中間跑。</p>
 <div data-pre="vortex"></div>
-<div class="ctl" data-lock="vortex"><p class="say" id="say-vortex" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>讓整槽的霧轉起來</li><li>做出中間有眼睛的漩渦</li><li>做出順時針的漩渦</li></ul>
-<div class="row"><button type="button" id="b-fan" aria-pressed="false">抽風機</button><button type="button" id="b-ccw">逆時針攪一下</button><button type="button" id="b-cw">順時針攪一下</button></div></div>
+<div class="ctl" data-lock="vortex"><ol class="steps" id="steps-vortex"></ol></div>
 <p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=366s" target="_blank" rel="noopener">看真的實驗：霧氣做的颱風漩渦（6:06）</a></p>
-<ul class="keys"><li>空氣往颱風中心靠近時，會轉得愈來愈<span class="nb"><button type="button" class="blank" data-a="快" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>颱風眼<span class="nb"><button type="button" class="blank" data-a="旁邊" aria-label="填空，按一下看答案"><span>　　</span></button></span>的風最強，颱風眼裡面的風反而很弱。</li></ul></section>
+<ul class="keys"><li>會轉的空氣往中間縮，就變成<span class="nb"><button type="button" class="blank" data-a="漩渦" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>颱風眼<span class="nb"><button type="button" class="blank" data-a="旁邊" aria-label="填空，按一下看答案"><span>　　</span></button></span>的風最強，颱風眼裡面的風很弱。</li></ul></section>
 
 <section class="st" id="st-chair" hidden><h2>不用人推，怎麼讓自己轉更快？</h2>
-<p class="lead">小朋友坐在旋轉椅上，兩手拿著重物。先推一下椅子，再把重物往身體拉近。</p>
+<p class="lead">為什麼颱風眼旁邊的風特別強？請坐在轉盤椅上的小朋友幫忙找答案。</p>
 <div data-pre="chair"></div>
-<div class="ctl" data-lock="chair"><p class="say" id="say-chair" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>讓椅子轉起來</li><li>不推椅子，讓它快 2 倍以上</li><li>再讓它慢下來</li></ul>
-<label for="r-chair">重物離身體的距離 </label><input type="range" id="r-chair" min="62" max="262" step="1" value="250"><div class="row"><button type="button" id="b-push">推一下</button></div></div>
+<div class="ctl" data-lock="chair"><ol class="steps" id="steps-chair"></ol></div>
 <p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=400s" target="_blank" rel="noopener">看真的實驗：愈轉愈快的椅子（6:40）</a></p>
-<ul class="keys"><li>轉動的東西往<span class="nb"><button type="button" class="blank" data-a="中心" aria-label="填空，按一下看答案"><span>　　</span></button></span>靠近，就會轉得更快。</li><li>空氣本來就跟著地球慢慢轉，往颱風中心縮時愈轉愈快，變成<span class="nb"><button type="button" class="blank" data-a="強風" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li></ul></section>
+<ul class="keys"><li>轉動的東西往<span class="nb"><button type="button" class="blank" data-a="中心" aria-label="填空，按一下看答案"><span>　　</span></button></span>靠近，就會轉得更快。</li><li>空氣往颱風中心縮的時候愈轉愈快，變成<span class="nb"><button type="button" class="blank" data-a="強風" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li></ul></section>
 
-<section class="st" id="st-bowl" hidden><h2>球明明直直滾，為什麼會彎？</h2>
-<p class="lead">把球往後拉再放手。先讓碗不轉，試一次；再讓碗轉起來，試一次。大畫面的攝影機跟著碗一起轉，就像我們跟著地球轉。</p>
+<section class="st" id="st-bowl" hidden><h2>球明明直直飛，為什麼會彎？</h2>
+<p class="lead">地球會轉，我們也跟著轉。坐上轉盤丟一顆球，看看會發生什麼事。</p>
 <div data-pre="bowl"></div>
-<div class="ctl" data-lock="bowl"><p class="say" id="say-bowl" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>碗不轉，丟一次球</li><li>碗轉起來，看出球往哪邊彎</li><li>讓球畫出一整個圓，不碰到碗邊</li></ul>
-<div class="row"><button type="button" id="b-b0" aria-pressed="false">不轉</button><button type="button" id="b-b1" aria-pressed="false">逆時針轉（北半球）</button><button type="button" id="b-b2" aria-pressed="false">順時針轉（南半球）</button></div><div class="row"><button type="button" id="b-roll">把球丟出去</button></div></div>
+<div class="ctl" data-lock="bowl"><ol class="steps" id="steps-bowl"></ol></div>
 <p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=442s" target="_blank" rel="noopener">看真的實驗：會轉的大碗（7:22）</a></p>
 <ul class="keys"><li>地球會<span class="nb"><button type="button" class="blank" data-a="自轉" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>所以我們看到遠距離的風會慢慢偏向。</li><li>順著風前進的方向看，北半球的風往<span class="nb"><button type="button" class="blank" data-a="右" aria-label="填空，按一下看答案"><span>　　</span></button></span>偏，南半球的風往<span class="nb"><button type="button" class="blank" data-a="左" aria-label="填空，按一下看答案"><span>　　</span></button></span>偏。</li></ul></section>
 
 <section class="st" id="st-globe" hidden><h2>赤道上，為什麼很少有颱風？</h2>
-<p class="lead">沿著圓弧拖動攝影機，從不同緯度的正上方看地面。再放一個低氣壓，看空氣怎麼流。</p>
+<p class="lead">地球轉一圈，每個地方的地面都會原地打轉嗎？比比看北極、臺灣和赤道。</p>
 <div data-pre="globe"></div>
-<div class="ctl" data-lock="globe"><p class="say" id="say-globe" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>在北極上方看地面打轉</li><li>移到赤道上方看一看</li><li>放一個低氣壓，找到會形成漩渦的緯度</li></ul>
-<label for="r-globe">攝影機的緯度 </label><input type="range" id="r-globe" min="0" max="90" step="1" value="30"><div class="row"><button type="button" id="b-low" aria-pressed="false">放一個低氣壓</button><button type="button" id="b-turn" aria-pressed="false">讓地球轉</button></div></div>
+<div class="ctl" data-lock="globe"><ol class="steps" id="steps-globe"></ol></div>
 <p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=531s" target="_blank" rel="noopener">看真的實驗：赤道和北極，轉得一樣嗎（8:51）</a></p>
 <ul class="keys"><li><span class="nb"><button type="button" class="blank" data-a="赤道" aria-label="填空，按一下看答案"><span>　　</span></button></span>的地面不會打轉，空氣很難轉起來，所以很少形成颱風。</li><li>從高空看，北半球的颱風是<span class="nb"><button type="button" class="blank" data-a="逆時針" aria-label="填空，按一下看答案"><span>　　　</span></button></span>方向旋轉。</li></ul></section>
 
 <section class="st" id="st-surge" hidden><h2>颱風來了，海面為什麼會變高？</h2>
-<p class="lead">抓住颱風，慢慢往岸邊拖。看它下面的海面、小船，還有岸邊的堤防。</p>
+<p class="lead">空氣一直壓著我們，也壓著海面。先把一根大管子裡的空氣抽掉一些，看水面怎麼變。</p>
 <div data-pre="surge"></div>
-<div class="ctl" data-lock="surge"><p class="say" id="say-surge" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>拖動颱風，看海面跟著升高</li><li>颱風還在很遠的地方，找到先到岸邊的浪</li><li>讓海水淹過堤防</li></ul>
-<label for="r-px">颱風的位置（右邊是岸邊） </label><input type="range" id="r-px" min="120" max="720" step="1" value="190"><label for="r-pp">颱風中心氣壓 <output id="o-pp"></output></label><input type="range" id="r-pp" min="920" max="1000" step="5" value="950"><div class="row"><button type="button" id="b-tide" aria-pressed="false">剛好遇到滿潮</button></div></div>
+<div class="ctl" data-lock="surge"><ol class="steps" id="steps-surge"></ol></div>
 <p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=736s" target="_blank" rel="noopener">看真的實驗：氣壓變低，水面升高（12:16）</a></p>
 <ul class="keys"><li>氣壓每降低 1 百帕，海面大約升高<span class="nb"><button type="button" class="blank" data-a="1" aria-label="填空，按一下看答案"><span>　　</span></button></span>公分。</li><li>低氣壓和強風讓海面升高，叫做<span class="nb"><button type="button" class="blank" data-a="暴潮" aria-label="填空，按一下看答案"><span>　　</span></button>。</span>如果又遇到<span class="nb"><button type="button" class="blank" data-a="滿潮" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>海水可能淹進陸地。</li></ul></section>
 
-<section class="st" id="st-wave" hidden><h2>風停了，浪也會馬上停嗎？</h2>
-<p class="lead">按住電風扇，持續對水面吹風。吹久一點，再放開。</p>
+<section class="st" id="st-wave" hidden><h2>浪到了岸邊，為什麼突然變高？</h2>
+<p class="lead">浪是風吹出來的，可是海底和海岸長什麼樣子，也會改變浪。先吹出大浪，再動手改一改海底。</p>
 <div data-pre="wave"></div>
-<div class="ctl" data-lock="wave"><p class="say" id="say-wave" aria-live="polite"></p>
-<p class="pre-q">試試看，你做得到嗎？</p><ul class="tasks"><li>吹出細細的波紋</li><li>繼續吹，做出大浪</li><li>停風之後，大浪還在</li></ul>
-<div class="row"><button type="button" id="b-wind" aria-pressed="false">開電風扇</button></div></div>
+<div class="ctl" data-lock="wave"><ol class="steps" id="steps-wave"></ol></div>
 <p class="row"><a class="go" href="https://www.youtube.com/watch?v=MIq6g6vLu7k&amp;t=813s" target="_blank" rel="noopener">看真的實驗：風吹出來的浪（13:33）</a></p>
-<ul class="keys"><li>風愈強、吹得愈久，浪就愈<span class="nb"><button type="button" class="blank" data-a="大" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>颱風還在很遠的海上，海浪就可能先傳到岸邊，叫做<span class="nb"><button type="button" class="blank" data-a="長浪" aria-label="填空，按一下看答案"><span>　　</span></button>。</span>它在外海不明顯，靠近岸邊才突然變高，所以就算風不大，也不要靠近海邊。</li></ul></section>
+<ul class="keys"><li>海面寬廣，風愈強、吹得愈久，浪就愈<span class="nb"><button type="button" class="blank" data-a="大" aria-label="填空，按一下看答案"><span>　　</span></button>。</span>風停了，<span class="nb"><button type="button" class="blank" data-a="長浪" aria-label="填空，按一下看答案"><span>　　</span></button></span>還會傳到很遠的地方。</li><li>海底變<span class="nb"><button type="button" class="blank" data-a="淺" aria-label="填空，按一下看答案"><span>　　</span></button>，</span>浪會變慢、靠得更近，然後變<span class="nb"><button type="button" class="blank" data-a="高" aria-label="填空，按一下看答案"><span>　　</span></button>。</span></li><li>緩緩的沙灘，浪很遠就碎了；<span class="nb"><button type="button" class="blank" data-a="陡" aria-label="填空，按一下看答案"><span>　　</span></button></span>的礁岸，浪到岸邊才突然衝上來。海上有颱風時，沒有風也不要靠近海邊。</li></ul></section>
 
 <section class="st" id="st-quiz" hidden><h2>把實驗連到真的颱風</h2><p class="pg" id="score" aria-live="polite"></p><ol id="quizbox"></ol></section>
 <p class="next"><a id="nxt" href="#rain"></a></p>
@@ -170,17 +163,17 @@ button[aria-pressed=true]{background:var(--ink)!important;color:#fff}
 <script>
 const PAGE='typhoon-lab';
 const PRE={
-cloud:{"q": "把瓶子裡的空氣快速拉開，瓶內的溫度會怎樣？", "o": ["變冷", "變熱", "不變"], "a": 0, "w": "空氣膨脹時會變冷，水蒸氣就凝結成小水滴，這就是雲。"},
+cloud:{"q": "把擠滿空氣的瓶子突然打開，裡面的空氣會怎樣？", "o": ["變冷", "變熱", "溫度不變"], "a": 0, "w": "空氣膨脹的時候會變冷，水蒸氣就變成小水滴。雲就是很多很多的小水滴。"},
 rain:{"q": "很大的雨滴在空中，是什麼形狀？", "o": ["上尖下圓的水滴形", "像小饅頭，底部平平的", "正圓形"], "a": 1, "w": "小雨滴是圓的；大雨滴的底部被空氣往上推，就變平了。"},
-ice:{"q": "零下 6 度的水瞬間結冰，溫度計會怎樣？", "o": ["再往下降", "往上升", "不變"], "a": 1, "w": "水結冰時會放出熱，所以溫度往上升到 0 度。"},
-vortex:{"q": "霧被吸到靠近中間的時候，會轉得比較快還是比較慢？", "o": ["比較快", "比較慢", "一樣快"], "a": 0, "w": "愈靠近中心，轉得愈快。颱風眼旁邊的風最強，也是這樣來的。"},
+ice:{"q": "零下 6 度的水突然結冰，溫度計會怎樣？", "o": ["再往下降", "往上升", "不變"], "a": 1, "w": "水結冰時會放出熱，所以溫度往上升到 0 度。水蒸氣變成雲，也會放出熱。"},
+vortex:{"q": "颱風哪裡的風最強？", "o": ["最外圈", "颱風眼的旁邊", "颱風眼裡面"], "a": 1, "w": "空氣愈往中間縮，轉得愈快，所以颱風眼旁邊的風最強。颱風眼裡面反而幾乎沒有風。"},
 chair:{"q": "轉動的時候把手收進來，會怎樣？", "o": ["轉得更快", "轉得更慢", "停下來"], "a": 0, "w": "重物離中心愈近，轉得愈快。花式溜冰的選手也是這樣加速。"},
-bowl:{"q": "碗逆時針轉的時候，跟著碗轉的攝影機看到球怎麼走？", "o": ["直直走", "往右彎", "往左彎"], "a": 1, "w": "站在旁邊看，球只是來回滾；跟著碗轉的人，卻看到球一直往右偏。"},
-globe:{"q": "攝影機在赤道正上方，地球轉一圈，看到的地面轉了幾圈？", "o": ["1 圈", "半圈", "0 圈"], "a": 2, "w": "赤道的地面只是從下面經過，沒有打轉；北極的地面則會跟著轉一整圈。"},
-surge:{"q": "颱風中心的氣壓很低，下面的海面會怎樣？", "o": ["變高", "變低", "沒有變化"], "a": 0, "w": "外面的氣壓比較大，往下壓得比較用力，氣壓低的地方海面就被擠高了。"},
-wave:{"q": "風停了以後，大浪會怎樣？", "o": ["馬上消失", "繼續傳很久", "變得更大"], "a": 1, "w": "小波紋很快就消失，又長又圓的大浪會繼續傳到很遠的地方。"}};
+bowl:{"q": "你坐在逆時針轉的轉盤上，往前丟球。你會看到球怎麼飛？", "o": ["直直飛", "往右彎", "往左彎"], "a": 1, "w": "站在旁邊看，球是直直飛的；跟著轉盤轉的人，卻看到球往右彎。"},
+globe:{"q": "地球轉一圈，赤道上的房子會在原地打轉幾圈？", "o": ["1 圈", "半圈", "0 圈"], "a": 2, "w": "赤道的地面只是跟著往東移動，沒有原地打轉；北極的地面會轉整整一圈。"},
+surge:{"q": "把管子裡的空氣抽掉一些，管子裡的水面會怎樣？", "o": ["變高", "變低", "沒有變化"], "a": 0, "w": "外面的空氣壓得比較重，把水推進管子裡。颱風中心的海面變高，也是同樣的道理。"},
+wave:{"q": "同一道浪，從很深的海傳到淺淺的岸邊，碎掉以前會怎樣？", "o": ["變矮", "變高", "一樣高"], "a": 1, "w": "水變淺，浪傳得比較慢，浪和浪的距離變短，就會升高。風沒有變大，浪也會變高。"}};
 const QUIZ=[
-{"q": "山上常常有雲，和哪一個實驗最像？", "o": ["造雲瓶", "旋轉椅", "造浪水槽"], "a": 0, "w": "空氣沿著山坡上升、膨脹變冷，水蒸氣就變成雲。"},
+{"q": "山上常常有雲，和哪一個實驗最像？", "o": ["瓶子造雲", "旋轉椅", "造浪水槽"], "a": 0, "w": "空氣沿著山坡上升、膨脹變冷，水蒸氣就變成雲。"},
 {"q": "颱風的能量主要從哪裡來？", "o": ["陸地上的強風", "海面的水蒸氣變成雲時放出的熱", "月亮的引力"], "a": 1, "w": "水蒸氣變成雲會放熱，讓空氣上升得更快。"},
 {"q": "颱風哪裡的風最強？", "o": ["颱風眼裡面", "颱風眼的旁邊", "最外圈"], "a": 1, "w": "空氣愈往中心縮，轉得愈快；到了颱風眼裡面，風反而很弱。"},
 {"q": "為什麼赤道上很少形成颱風？", "o": ["海水太冷", "空氣很難轉起來", "沒有水蒸氣"], "a": 1, "w": "赤道的地面不會打轉，空氣直直流進低氣壓，轉不成漩渦。"},
@@ -301,202 +294,413 @@ function wireTools(){
 }
 addEventListener('DOMContentLoaded',()=>{$$('input[type=range]').forEach(rangeFill);drawAllPre();drawQuiz();wireTools()});
 
-/* ---------- 實驗台：一張畫布，九個實驗共用。座標固定 1000 × 860 ---------- */
+/* ---------- 實驗台：一張畫布，座標固定 1000 × 860 ---------- */
 const cv=$('#lab'),g=cv.getContext('2d'),TAU=Math.PI*2;
-const C={ink:'#1c2b36',mag:'#a81f6e',blue:'#1659a5',red:'#c32c23',sky:'#cfe3e8',deep:'#123a63',land:'#eed9a0',paper:'#f4f8f7',water:'#3f86b5',gray:'#a9b6bd'};
+const C={ink:'#1c2b36',mag:'#a81f6e',blue:'#1659a5',red:'#c32c23',sky:'#cfe3e8',deep:'#123a63',land:'#eed9a0',paper:'#f4f8f7',water:'#3f86b5',gray:'#a9b6bd',skin:'#f3cfae'};
 let K=1,LS=1,cur,paused=false,clock=0;
 new ResizeObserver(()=>{const w=cv.clientWidth;if(!w)return;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(w*.86*d);K=cv.width/1000;LS=w<520?1.35:1}).observe(cv);
 const ease=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)},rnd=(a,b)=>a+Math.random()*(b-a);
-const circle=(x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)};
+const circle=(x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)},oval=(x,y,a,b)=>{g.beginPath();g.ellipse(x,y,Math.max(0,a),Math.max(0,b),0,0,TAU)};
 const fs=(f,s,w=3)=>{if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}};
 const poly=(p,close)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(close)g.closePath()};
+const line=(x0,y0,x1,y1,c=C.ink,w=4,dash)=>{g.lineCap='round';if(dash)g.setLineDash(dash);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);fs(0,c,w);if(dash)g.setLineDash([])};
 const box=(x,y,w,h,r=0)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+const fill=c=>{g.fillStyle=c;g.fillRect(0,0,1000,860)};
 function text(t,x,y,s=30,c=C.ink,al='center',halo=C.paper){g.font=`700 ${s*LS}px "LXGW WenKai TC","Noto Sans TC",serif`;g.textAlign=al;g.lineJoin='round';if(halo){g.lineWidth=7;g.strokeStyle=halo;g.strokeText(t,x,y)}g.fillStyle=c;g.fillText(t,x,y)}
-function arrow(x0,y0,x1,y1,c,w=10){const a=Math.atan2(y1-y0,x1-x0),h=w*2.2;g.lineCap='round';g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(a)*h*.6,y1-Math.sin(a)*h*.6);fs(0,c,w);g.save();g.translate(x1,y1);g.rotate(a);poly([[h*.5,0],[-h,-h*.8],[-h,h*.8]],1);fs(c);g.restore()}
-/* 可以抓的地方都長一樣：洋紅圓點 */
-function knob(x,y,hint,r=24){const p=hint&&!CALM?4+4*Math.sin(clock*4):0;if(hint){circle(x,y,r+10+p);fs('#a81f6e30')}circle(x,y,r);fs(C.paper,C.mag,9)}
-function thermo(x,y,h,T,lo,hi){const k=clamp((T-lo)/(hi-lo),0,1),c=T<=0?C.blue:T<20?C.blue:C.red;box(x-13,y-h,26,h,13);fs(C.paper,C.ink,4);circle(x,y+12,25);fs(c,C.ink,4);box(x-6,y-6-(h-24)*k,12,(h-24)*k+16,5);fs(c)}
-const say=h=>{const n=$('#say-'+cur.id);if(n&&n.dataset.h!==h){n.dataset.h=h;n.innerHTML=h}};
-const near=(p,x,y,r)=>Math.hypot(p[0]-x,p[1]-y)<r;
-const btn=(id,fn)=>{$(id).onclick=()=>fn($(id))};
-const press=(id,v)=>$(id).setAttribute('aria-pressed',v);
+function arrow(x0,y0,x1,y1,c,w=10){const a=Math.atan2(y1-y0,x1-x0),h=w*2.2;if(Math.hypot(x1-x0,y1-y0)<4)return;g.lineCap='round';g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(a)*h*.6,y1-Math.sin(a)*h*.6);fs(0,c,w);g.save();g.translate(x1,y1);g.rotate(a);poly([[h*.5,0],[-h,-h*.8],[-h,h*.8]],1);fs(c);g.restore()}
+/* 數字顯示器：和影片裡的一樣，黑底紅字 */
+function digi(x,y,num,unit,label,w=230){box(x-w/2,y-48,w,96,10);fs(C.ink,C.paper,5);g.font=`700 58px "Noto Sans TC",sans-serif`;g.textAlign='center';g.fillStyle='#ff8d7a';g.fillText(num,x-(unit?24:0),y+21);if(unit){g.font=`700 24px "Noto Sans TC",sans-serif`;g.textAlign='right';g.fillText(unit,x+w/2-12,y+19)}if(label)text(label,x,y-62,28)}
+/* 畫布上的大按鈕 */
+function cbtn(x,y,w,h,t,on){box(x-w/2,y-h/2+(on?0:7),w,h,16);fs('#6f1048');box(x-w/2,y-h/2+(on?7:0),w,h,16);fs(on?'#c9508f':C.mag,C.paper,5);text(t,x,y+(on?7:0)+12,34,'#fff','center',null)}
+/* 示範手勢：還沒動手以前，手會自己示範一次又一次 */
+function hand(x,y,x2,y2,hold){if(!cur||cur.touched||cur.ok[cur.k])return;const t=CALM?.35:(clock%2.4)/2.4,m=x2==null?0:smooth(.2,.75,t),px=lerp(x,x2??x,m),py=lerp(y,y2??y,m)+(x2==null&&!hold?Math.abs(Math.sin(clock*4))*-14:0);if(x2!=null)line(x,y,x2,y2,C.mag,5,[4,14]);if(hold||x2!=null){circle(px,py,30+(hold?6*Math.sin(clock*5):0));fs('#a81f6e40')}
+ g.save();g.translate(px,py);g.rotate(-.25);g.lineJoin='round';box(-11,0,22,66,11);fs('#fff',C.ink,5);box(-20,46,64,52,20);fs('#fff',C.ink,5);box(-8,8,16,58,8);fs('#fff');g.restore()}
+/* 小朋友：腳站在 (x,y) */
+function kid(x,y,s=1,o={}){g.save();g.translate(x,y);g.scale(s,s);const sh=o.shirt||C.mag;if(o.sit){box(-20,-24,58,20,10);fs('#33505f',C.ink,3);box(24,-20,16,42,7);fs('#33505f',C.ink,3)}else{box(-17,-46,15,46,6);fs('#33505f',C.ink,3);box(3,-46,15,46,6);fs('#33505f',C.ink,3)}const u=o.sit?26:0;box(-24,-104+u,48,64,16);fs(sh,C.ink,3);g.lineCap='round';const ar=o.arm||0;g.beginPath();g.moveTo(-20,-90+u);g.lineTo(-38,-58+u-ar*60);g.moveTo(20,-90+u);g.lineTo(38,-58+u-ar*60);fs(0,C.ink,15);g.beginPath();g.moveTo(-20,-90+u);g.lineTo(-38,-58+u-ar*60);g.moveTo(20,-90+u);g.lineTo(38,-58+u-ar*60);fs(0,C.skin,9);circle(0,-130+u,28);fs(C.skin,C.ink,3);g.beginPath();g.arc(0,-134+u,29,Math.PI*1.02,Math.PI*1.98);g.closePath();fs('#4a3226',C.ink,2);circle(-9,-126+u,3.2);fs(C.ink);circle(9,-126+u,3.2);fs(C.ink);g.beginPath();o.wow?g.arc(0,-114+u,5,0,TAU):g.arc(0,-120+u,8,.3,Math.PI-.3);fs(0,C.ink,3);g.restore()}
+/* 從上面看的颱風：只畫一次，之後旋轉就好 */
+const TY=(()=>{const c=document.createElement('canvas');c.width=c.height=720;const q=c.getContext('2d');q.translate(360,360);const put=(r,a,s,al)=>{q.globalAlpha=al;q.fillStyle='#fff';q.beginPath();q.arc(Math.cos(a)*r,Math.sin(a)*r,s,0,TAU);q.fill()};let sd=5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<900;i++){const arm=i%3,u=R(),r=62+u*280,a=arm*TAU/3+Math.log(r/60)*2.1+(R()-.5)*(.5+u*.55);put(r,a,(1-u)*20+7+R()*10,.10+(1-u)*.3)}for(let i=0;i<260;i++)put(58+R()*70,R()*TAU,14+R()*8,.35);q.globalAlpha=1;q.globalCompositeOperation='destination-out';const e=q.createRadialGradient(0,0,24,0,0,50);e.addColorStop(0,'#000');e.addColorStop(.6,'#000');e.addColorStop(1,'transparent');q.fillStyle=e;q.beginPath();q.arc(0,0,50,0,TAU);q.fill();return c})();
+/* 逆時針轉：畫布角度要往負的方向 */
+function typhoon(x,y,R,a,al=1){g.save();g.globalAlpha=al;g.translate(x,y);g.rotate(-a);g.drawImage(TY,-R,-R,R*2,R*2);g.restore()}
+function puff(x,y,r,c='#eef3f5'){circle(x,y+4,r+3);fs('#7f96a3');circle(x,y,r);fs(c)}
+const near=(p,x,y,r)=>Math.hypot(p[0]-x,p[1]-y)<r,inBox=(p,x,y,w,h)=>Math.abs(p[0]-x)<w/2+14&&Math.abs(p[1]-y)<h/2+14;
+const say=h=>{cur.live=h};
+/* 把現在畫面的一塊存成小圖，留著和下一次比較 */
+function snap(x,y,w,h){const c=document.createElement('canvas');c.width=260;c.height=Math.round(260*h/w);c.getContext('2d').drawImage(cv,x*K,y*K,w*K,h*K,0,0,c.width,c.height);return c}
+function photo(c,x,y,w,t){const h=w*c.height/c.width;box(x-8,y-8,w+16,h+58,4);fs('#fff',C.ink,4);g.drawImage(c,x,y,w,h);text(t,x+w/2,y+h+36,26/Math.sqrt(LS),C.ink,'center',null)}
 
 const E={};
-/* 1 造雲瓶：拉開活塞，空氣膨脹變冷；瓶裡的水蒸氣凝結成小水滴 */
-E.cloud={id:'cloud',init(){Object.assign(this,{p:0,pp:0,T:25,fog:0,smoke:true,light:false,used:false,peak:0,d:[0,0,0],dots:Array.from({length:300},()=>({a:rnd(0,TAU),r:Math.sqrt(Math.random())*196,s:rnd(-.4,.4),z:rnd(2,5)}))});this.sync()},
- sync(){press('#b-smoke',this.smoke);press('#b-light',this.light);const n=$('#r-cloud');n.value=this.p*100;rangeFill(n)},
- step(dt){const v=this.p-this.pp;this.pp=this.p;this.T=clamp(this.T-v*12,10,38);this.T=ease(this.T,25,.28,dt);const f=clamp((21.5-this.T)/6,0,1)*(this.smoke?1:.1);this.fog=ease(this.fog,f,f>this.fog?7:4,dt);this.dots.forEach(q=>{q.a+=q.s*dt});
-  if(this.fog>.5){this.d[0]=1;this.had=1}if(this.had&&this.fog<.06&&this.p<.2)this.d[1]=1;if(this.light&&this.fog>.35)this.d[2]=1;
-  say(this.fog>.35?'<b>雲出現了</b> 空氣膨脹變冷，水蒸氣變成很多小水滴。':this.T<21?(this.smoke?'<b>變冷了</b> 再拉快一點、拉遠一點。':'<b>變冷了，雲卻很淡</b> 沒有煙，水蒸氣找不到東西附著。'):this.T>28?'<b>空氣被壓縮，變熱了</b>':'<b>空氣和室溫一樣</b> 把活塞用力往右拉。')},
- draw(){g.fillStyle=C.sky;g.fillRect(0,0,1000,860);const cx=330,cy=540,R=215,px=520+this.p*230;
-  if(this.light){const q=g.createLinearGradient(26,0,cx+R,0);q.addColorStop(0,'#fff3b0');q.addColorStop(1,'#fff3b033');poly([[26,cy-40],[cx,cy-110],[cx,cy+110],[26,cy+40]],1);fs(q)}
-  box(cx-42,250,84,110,8);fs('#e8f3f5',C.ink,5);box(cx-24,196,240,54,10);fs('#e8f3f5',C.ink,5);box(500,150,300,146,12);fs('#e8f3f5',C.ink,5);
-  circle(cx,cy,R);fs('#e8f3f5');g.save();circle(cx,cy,R-3);g.clip();g.fillStyle=C.water;g.fillRect(cx-R,cy+140,R*2,90);
-  g.fillStyle=`rgba(255,255,255,${this.fog*.78})`;g.fillRect(cx-R,cy-R,R*2,R+140);
-  if(this.light&&this.fog>.05){[['#c32c23',150],['#e8973a',128],['#f0d54e',106],['#4fa36b',84],['#3f86b5',62],['#fff7d6',40]].forEach(([c,r])=>{g.globalAlpha=this.fog*.42;circle(cx,cy-20,r);fs(c)});g.globalAlpha=1}
-  g.fillStyle=this.light?'#ffffff':'#8fb0ba';g.globalAlpha=clamp(this.fog*1.2,0,1);g.beginPath();this.dots.forEach(q=>{const x=cx+Math.cos(q.a)*q.r,y=cy-20+Math.sin(q.a)*q.r*.8;g.moveTo(x+q.z,y);g.arc(x,y,q.z,0,TAU)});g.fill();g.globalAlpha=1;g.restore();circle(cx,cy,R);fs(0,C.ink,6);
-  box(px-14,156,28,134,4);fs(C.ink);g.fillStyle=C.gray;g.fillRect(px+14,212,150,22);knob(px+176,223,!this.used,30);if(!this.used)text('往右拉',px+176,320,34,C.mag);
-  thermo(740,650,230,this.T,8,38);text(`${this.T.toFixed(0)}°C`,850,560,54,this.T<21?C.blue:C.red);text('瓶內空氣',850,612,28);text('水',cx,cy+186,28,C.ink)},
- set(v){this.p=clamp(v,0,1);this.used=true;const n=$('#r-cloud');n.value=this.p*100;rangeFill(n)},
- down(p){if(near(p,520+this.p*230+176,223,70)){this.off=p[0]-this.p*230;return true}},move(p){this.set((p[0]-this.off)/230)},hot(p){return near(p,696+this.p*230,223,70)}};
+/* ========== 1 瓶子造雲：打氣 → 拔瓶塞 → 把空氣往上拖 ========== */
+E.cloud={steps:[
+ {t:'按打氣筒 4 次，把空氣擠進瓶子',ok:'瓶子裡擠滿了空氣，還有看不見的水蒸氣。',b:{t:'打氣',tap(){E.cloud.pump()}}},
+ {t:'點一下瓶塞，把它拔掉',ok:'空氣衝出去、膨脹，一下子變冷。水蒸氣變成小水滴，瓶子裡就有雲了！',b:{t:'拔掉瓶塞',tap(){E.cloud.pop()}}},
+ {t:'換到海上：把這團溼空氣往天上拖',ok:'高空的氣壓比較低，空氣上升就會膨脹、變冷，水蒸氣變成小水滴，和拔掉瓶塞一樣。颱風的雲就是這樣來的。',b:{r:'空氣的高度',min:0,max:100,get(){return E.cloud.h*100},set(v){E.cloud.h=v/100;E.cloud.touched=1}}}],
+ enter(k){this.n=k?4:0;this.pr=k?1:0;this.T=k?27:25;this.fog=0;this.hy=0;this.out=0;this.open=0;this.h=0;this.f=0;this.air=this.air||Array.from({length:70},(_,i)=>({x:rnd(0,1),y:rnd(0,1),a:rnd(0,TAU),v:i%4===0}))},
+ pump(){if(this.k||cur.ok[0])return;this.touched=1;this.hy=1;this.n++},
+ pop(){if(this.k!==1||this.open)return;this.touched=1;this.open=.001},
+ step(dt){this.air.forEach(q=>{q.a+=rnd(-3,3)*dt*4;q.x+=Math.cos(q.a)*dt*.16;q.y+=Math.sin(q.a)*dt*.16;if(q.x<0||q.x>1||q.y<0||q.y>1){q.a+=Math.PI;q.x=clamp(q.x,0,1);q.y=clamp(q.y,0,1)}});
+  this.hy=Math.max(0,this.hy-dt*2.4);
+  if(this.k===0){const to=Math.min(1,this.n/4);this.pr=ease(this.pr,to,6,dt);this.T=25+this.pr*2;say(this.n?`打了 ${Math.min(4,this.n)} 次，空氣愈來愈擠。`:'瓶子裡先放了一點水和一點煙。');if(this.n>=4&&this.pr>.96)win()}
+  if(this.k===1){if(this.open){this.open+=dt;this.pr=ease(this.pr,0,5,dt);this.T=ease(this.T,17,3,dt);this.fog=ease(this.fog,smooth(23,18,this.T),4,dt);if(this.open>1.8)win()}else say('瓶子裡擠滿空氣，瓶塞快被頂開了。')}
+  if(this.k===2){this.T=this.h<.34?28-this.h*24:20-(this.h-.34)*18;this.f=ease(this.f,smooth(.32,.6,this.h),3,dt);say(this.h<.05?'':this.h<.34?'愈往上，空氣愈膨脹，愈來愈冷。':'夠冷了，小水滴出現了。');if(this.h>.86&&this.f>.9)win()}},
+ draw(){if(this.k===2)return this.sea();fill(C.sky);g.fillStyle='#c79a6b';g.fillRect(0,770,1000,100);line(0,770,1000,770,C.ink,5);
+  /* 瓶子 */
+  const B=new Path2D('M345 230V290Q250 320 250 410V730Q250 764 284 764H486Q520 764 520 730V410Q520 320 425 290V230');g.fillStyle='#a9cbdb';g.fill(B);g.save();g.clip(B);g.fillStyle=C.water;g.fillRect(200,718,400,60);
+  g.fillStyle=`rgba(255,255,255,${this.fog*.9})`;g.fillRect(200,200,400,520);if(this.fog>.05){g.globalAlpha=this.fog;for(let i=0;i<16;i++){const a=i*2.4+clock*.3;circle(385+Math.cos(a)*90*(i%3+1)/3,520+Math.sin(a*1.3)*130,54);fs(i%2?'#e3edf2':'#ffffff')}g.globalAlpha=1}
+  const N=26+Math.round(this.pr*44);for(let i=0;i<N;i++){const q=this.air[i];if(q.v&&this.fog>.4)continue;circle(268+q.x*234,350+q.y*360,q.v?7:6);fs(q.v?'#4d9bd0':'#b9a48c')}g.restore();g.lineJoin='round';g.strokeStyle=C.ink;g.lineWidth=6;g.stroke(B);
+  if(this.pr>.5&&!this.open){[[232,480,-1],[232,600,-1],[538,480,1],[538,600,1]].forEach(([x,y,d])=>arrow(x-d*46,y,x+d*4,y,C.red,8))}
+  /* 瓶塞 */
+  const fl=this.open?Math.min(1,this.open*1.6):0,u=this.open?Math.min(1,this.open/1.1):0,sx=385+u*235,sy=226-500*u+1016*u*u;if(this.open&&this.open<1.2)for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.22,r=40+this.open*220;g.globalAlpha=1-this.open/1.2;arrow(385+Math.cos(a)*r,225+Math.sin(a)*r,385+Math.cos(a)*(r+60),225+Math.sin(a)*(r+60),C.blue,8);g.globalAlpha=1}
+  g.save();g.translate(sx,sy);g.rotate(u*Math.PI*2);box(-36,-34,72,56,8);fs('#b5763f',C.ink,5);g.restore();if(this.k===1&&!this.open)text('瓶塞',300,216,30);
+  /* 打氣筒 */
+  const hy=smooth(0,1,this.hy)*110;g.beginPath();g.moveTo(385+fl*150,195-fl*110);g.bezierCurveTo(470,80,640,720,760,742);if(!this.open)fs(0,C.ink,9);box(752,470,76,280,10);fs('#d9534a',C.ink,5);line(790,470,790,360+hy,C.gray,14);box(700,336+hy,180,32,14);fs(C.ink);box(730,744,120,24,6);fs(C.ink);if(this.k===0)text('打氣筒',905,620,30);
+  digi(790,190,this.T.toFixed(0),'°C','瓶子裡的溫度');
+  /* 放大鏡 */
+  const mx=138,my=300,R=98;line(212,364,292,440,C.ink,5,[8,8]);circle(mx,my,R);fs('#f8fcfd',C.ink,8);g.save();circle(mx,my,R-5);g.clip();for(let i=0;i<9;i++){const a=i*2.1+clock*.5,r=26+(i*37%60);const x=mx+Math.cos(a)*r,y=my+Math.sin(a*1.2)*r;if(this.fog>.5){const c=[[-34,-26],[36,-6],[-8,42]][i%3];circle(mx+c[0]+Math.cos(i*2)*13,my+c[1]+Math.sin(i*2)*13,13);fs('#4d9bd0',C.blue,2)}else{circle(x,y,7);fs('#4d9bd0')}}if(this.fog>.5)[[-34,-26],[36,-6],[-8,42]].forEach(c=>{circle(mx+c[0],my+c[1],6);fs('#5a3a28')});g.restore();text(this.fog>.5?'小水滴':'水蒸氣',mx,my+R+44,30,C.blue);text(this.fog>.5?'看得見':'看不見',mx,my+R+84,26);
+  if(this.k===0)hand(790,300,790,410);if(this.k===1)hand(390,250)},
+ sea(){const y=690-this.h*520,sk=g.createLinearGradient(0,0,0,700);sk.addColorStop(0,'#6fa3c8');sk.addColorStop(1,'#d8ecf1');fill(sk);g.fillStyle=C.water;g.fillRect(0,735,1000,130);for(let i=0;i<9;i++){g.beginPath();g.arc(60+i*115+Math.sin(clock+i)*8,745,30,Math.PI*1.15,Math.PI*1.85);fs(0,'#fff',4)}text('溫暖的海面',500,800,32);
+  [[150,'高空，很冷'],[680,'低空'] ].forEach(([v,t])=>text(t,130,v,28));line(60,512,940,512,'#ffffff',4,[14,12]);text('到這裡就夠冷了',190,500,26);
+  /* 上升後留下的雲 */
+  if(this.f>.02){g.globalAlpha=this.f;const top=y-20;for(let i=0;i<16;i++){const u=i/15,yy=lerp(500,top,u);if(yy>top-10)puff(500+Math.sin(i*2.3)*(60+u*60),yy,46+(i*31%28))}g.globalAlpha=1}
+  const r=58+this.h*62;line(500,690,500,y+r,'#ffffff',6,[4,16]);circle(500,y,r);fs(`rgba(255,255,255,${.35+this.f*.6})`,C.mag,6);for(let i=0;i<14;i++){const a=i*2.4+clock*.4,q=r*.8*Math.sqrt((i+.5)/14);circle(500+Math.cos(a)*q,y+Math.sin(a)*q,this.f>.5?11:6);fs('#4d9bd0',this.f>.5?C.blue:0,2)}
+  digi(800,Math.min(y+10,650),this.T.toFixed(0),'°C','這團空氣');hand(500,680,500,330)},
+ down(p){if(this.k===0&&p[0]>640&&p[1]>280){this.pump();return 1}if(this.k===1&&near(p,385,215,110)){this.pop();return 1}if(this.k===2&&Math.abs(p[0]-500)<190){this.o=p[1]-(690-this.h*520);if(Math.abs(this.o)>130)return 0;return 1}},
+ move(p){if(this.k===2)this.h=clamp((690-(p[1]-this.o))/520,0,1)},
+ hot(p){return this.k===0?p[0]>640&&p[1]>280:this.k===1?near(p,385,215,110):near(p,500,690-this.h*520,130)}};
 
-/* 2 雨滴風洞：由下往上的風托住雨滴；碰在一起變大，太大會裂開 */
-E.rain={id:'rain',init(){this.n=[];this.d=[0,0,0];this.air=Array.from({length:40},()=>[rnd(260,740),rnd(60,800),rnd(.7,1.3)]);this.add(9);this.h=null},
+/* ========== 2 雨滴：沿用原本的玩法 ========== */
+E.rain={steps:[
+ {t:'抓一顆雨滴去碰另一顆，讓它們合成一顆',ok:'小水滴碰在一起，就會變成比較大的一顆。雲裡的雨滴也是這樣長大的。',b:{t:'再加 6 顆雨滴',tap(){E.rain.add(6)}}},
+ {t:'繼續合併，做出像小饅頭的大雨滴',ok:'大雨滴往下掉的時候，底部被空氣往上推，就壓平了，不是上尖下圓的樣子。',b:{t:'再加 6 顆雨滴',tap(){E.rain.add(6)}}},
+ {t:'再讓它更大，看看會怎樣',ok:'太大的雨滴落下時，會被迎面的空氣推開，裂成很多小雨滴。所以雨滴不會無限變大。',b:{t:'再加 6 顆雨滴',tap(){E.rain.add(6)}}}],
+ enter(k){if(k===0||!this.n)this.init();this.d[k]=0},init(){this.n=[];this.d=[0,0,0];this.air=Array.from({length:40},()=>[rnd(260,740),rnd(60,800),rnd(.7,1.3)]);this.add(9);this.h=null},
  add(k){for(let i=0;i<k&&this.n.length<26;i++)this.n.push({x:rnd(310,690),y:rnd(150,700),vx:0,vy:0,r:rnd(20,31),t:0,ty:rnd(170,690),s:rnd(0,9)})},
  step(dt){this.air.forEach(a=>{a[1]-=a[2]*520*dt;if(a[1]<40)a[1]+=780});const N=this.n;
   N.forEach(q=>{q.t+=dt;if(q===this.h){q.vx=(this.p[0]-q.x)*12;q.vy=(this.p[1]-q.y)*12}else{q.vx+=(Math.sin(clock*1.3+q.s)*60-q.vx*1.4)*dt;q.vy+=((q.ty-q.y)*2+Math.cos(clock*1.7+q.s*2)*50-q.vy*1.6)*dt}q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.x<250+q.r){q.x=250+q.r;q.vx=Math.abs(q.vx)*.5}if(q.x>750-q.r){q.x=750-q.r;q.vx=-Math.abs(q.vx)*.5}q.y=clamp(q.y,70+q.r,790-q.r)});
   for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j];if(a.t<.5||b.t<.5||Math.hypot(a.x-b.x,a.y-b.y)>(a.r+b.r)*.86)continue;const A=a.r**3,B=b.r**3,m=A+B,k=this.h===b?b:a,o=k===a?b:a;k.x=(a.x*A+b.x*B)/m;k.y=(a.y*A+b.y*B)/m;k.vx=(a.vx*A+b.vx*B)/m;k.r=Math.cbrt(m);k.w=1;k.br=0;N.splice(N.indexOf(o),1);this.d[0]=1;j=i}
   [...N].forEach(q=>{if(q.w)q.w=Math.max(0,q.w-dt*1.4);if(q.r>52)this.d[1]=1;if(q.r>64){q.br=(q.br||0)+dt;if(q.br>.9){this.d[2]=1;if(this.h===q)this.h=null;N.splice(N.indexOf(q),1);const V=q.r**3;[.3,.26,.14,.1,.08,.07,.05].forEach((f,i)=>{const a=i/7*TAU,r=Math.cbrt(V*f);N.push({x:q.x+Math.cos(a)*62,y:q.y+Math.sin(a)*46,vx:Math.cos(a)*330,vy:Math.sin(a)*240,r,t:-.5,ty:clamp(q.y+Math.sin(a)*190,150,710),s:rnd(0,9)})})}}});
-  const b=this.big();say(b.br?'<b>太大了，快裂開了</b> 空氣從下面往上推，水的力量拉不住。':b.r>52?'<b>像小饅頭</b> 大雨滴的底部被空氣壓平了。':b.r>36?'<b>愈大，愈扁</b> 大雨滴也落得比較快。':'<b>小雨滴是圓的</b> 抓一顆去碰另一顆。')},
+  if(this.d[this.k])win();const b=this.big();say(b.br?'<b>太大了，快裂開了</b> 空氣從下面往上推，水的力量拉不住。':b.r>52?'<b>像小饅頭</b> 大雨滴的底部被空氣壓平了。':b.r>36?'<b>愈大，愈扁</b> 大雨滴也落得比較快。':'<b>小雨滴是圓的</b> 抓一顆去碰另一顆。')},
  big(){return this.h||this.n.reduce((a,b)=>b.r>a.r?b:a)},
  draw(){g.fillStyle=C.sky;g.fillRect(0,0,1000,860);box(240,40,520,780,20);fs('#e3f0f3',C.ink,5);g.lineCap='round';g.strokeStyle='#8fb0ba';g.lineWidth=3;g.beginPath();this.air.forEach(a=>{g.moveTo(a[0],a[1]);g.lineTo(a[0],a[1]+34*a[2])});g.stroke();
   this.n.forEach(q=>{const f=clamp((q.r-18)/46,0,1),wb=(q.w||0)*.16*Math.sin(clock*28)+(q.br||0)*.16*Math.sin(clock*22),a=q.r*(1+.2*f+wb),t=q.r*(1-.02*f-wb),b=q.r*(1-.55*f-wb*.5);g.beginPath();g.ellipse(q.x,q.y,a,t,0,Math.PI,0);g.ellipse(q.x,q.y,a,Math.max(4,b),0,0,Math.PI);g.closePath();fs('#6fb0d8',q===this.h?C.mag:C.ink,q===this.h?6:4);g.beginPath();g.ellipse(q.x-a*.35,q.y-t*.45,a*.2,t*.13,-.5,0,TAU);fs('#fff')});
   const q=this.big(),mm=q.r/64*6,v=9.65-10.3*Math.exp(-.6*mm),L=q.x>500;text('雨滴直徑',132,350,28);text(mm.toFixed(1),132,400,42,C.mag);text('公釐',132,444,28);text('落下速度',868,350,28);text(`每秒 ${v.toFixed(0)}`,868,400,42,C.mag);text('公尺',868,444,28);[380,620].forEach(x=>arrow(x,804,x,756,C.blue,10));text('風',500,796,32,C.blue)},
  down(p){this.p=p;const q=[...this.n].sort((a,b)=>Math.hypot(a.x-p[0],a.y-p[1])-Math.hypot(b.x-p[0],b.y-p[1]))[0];if(q&&near(p,q.x,q.y,q.r+30)){this.h=q;return true}},move(p){this.p=p},up(){this.h=null},hot(p){return this.n.some(q=>near(p,q.x,q.y,q.r+16))}};
 
-/* 3 過冷水：低於 0 度還沒結冰；丟進冰屑，瞬間結冰並放熱，溫度回到 0 度 */
-E.ice={id:'ice',init(){this.c=document.createElement('canvas');this.c.width=760;this.c.height=500;this.d=[0,0,0];this.again()},
- again(){this.c.getContext('2d').clearRect(0,0,760,500);Object.assign(this,{T:6,t:0,tips:[],on:0,h:[],ht:0,melt:0})},
- seed(x,y){if(this.on)return;if(this.T>-.5){this.melt=1.6;this.mx=x;this.my=y;return}this.on=.001;this.T0=this.T;const b=rnd(0,1);for(let i=0;i<6;i++)this.tips.push({x,y,a:b+i*TAU/6,l:900,w:5,n:0})},
- step(dt){this.t+=dt;this.melt=Math.max(0,this.melt-dt);if(!this.on)this.T=ease(this.T,-6.4,.42,dt);else{this.on+=dt;this.T=ease(this.T,0,2,dt);const q=this.c.getContext('2d');q.lineCap='round';const nt=[];for(const p of this.tips){const s=Math.min(p.l,215*dt),x=p.x+Math.cos(p.a)*s,y=p.y+Math.sin(p.a)*s;q.strokeStyle='#ffffff';q.lineWidth=p.w;q.beginPath();q.moveTo(p.x,p.y);q.lineTo(x,y);q.stroke();p.x=x;p.y=y;p.l-=s;p.n+=s;if(p.n>20&&p.w>1.4&&this.tips.length+nt.length<700){p.n=0;[-1,1].forEach(k=>nt.push({x,y,a:p.a+k*Math.PI/3,l:p.w>4?rnd(90,190):rnd(24,60),w:p.w>4?3:1.4,n:rnd(0,8)}))}if(p.l>0&&x>-10&&x<770&&y>-10&&y<510)nt.push(p)}this.tips=nt;if(this.on>2.6)this.d[1]=1}
-  if(this.T<-5&&!this.on)this.d[0]=1;if(this.on>5)this.d[2]=1;this.ht+=dt;if(this.ht>.08&&this.h.length<300){this.ht=0;this.h.push(this.T)}
-  say(this.melt?'<b>冰屑融化了</b> 水還太暖，等它降到 0 度以下。':this.on?(this.on<2.6?'<b>瞬間結冰</b> 看溫度計，溫度往上跳！':'<b>結冰時放出熱</b> 溫度從零下回到 0 度，這時只有一部分的水結成冰。'):this.T<-5?'<b>零下 6 度，還是水</b> 點一下水面，丟一小塊冰進去。':this.T<0?'<b>低於 0 度，還沒結冰</b> 再等一下。':'<b>水正在慢慢變冷</b>')},
- draw(){g.fillStyle=C.sky;g.fillRect(0,0,1000,860);box(56,56,784,524,26);fs(C.gray,C.ink,5);box(68,68,760,500,18);fs('#2f74a3');g.save();g.clip();const f=clamp(this.on/3.2,0,1);g.fillStyle=`rgba(207,227,232,${f*.6})`;g.fillRect(68,68,760,500);g.drawImage(this.c,68,68);if(this.melt){g.globalAlpha=clamp(this.melt,0,1);circle(68+this.mx,68+this.my,7*this.melt);fs('#fff');g.globalAlpha=1}g.restore();
-  if(!this.on&&this.T<-5)text('點一下水面',448,330,44,C.mag);thermo(908,470,340,this.T,-10,10);text(`${this.T.toFixed(1)}°C`,902,546,30,C.blue);
-  box(56,612,888,200,6);fs(C.paper,C.ink,3);const y=v=>690-v*11;g.beginPath();g.moveTo(140,y(0));g.lineTo(930,y(0));fs(0,C.mag,2.5);text('0 度',98,y(0)+10,26,C.mag);text('溫度紀錄',68,796,22,C.ink,'left');if(this.h.length>1){poly(this.h.map((v,i)=>[140+i*2.63,y(v)]));g.lineJoin='round';fs(0,C.blue,7)}},
- down(p){if(p[0]>68&&p[0]<828&&p[1]>68&&p[1]<568)this.seed(p[0]-68,p[1]-68)},hot(p){return p[0]>68&&p[0]<828&&p[1]<568}};
+/* ========== 3 過冷水：冷凍 → 放冰屑 → 兩團空氣比賽 ========== */
+E.ice={steps:[
+ {t:'按住「冷凍」，讓水變成零下 6 度',ok:'已經零下 6 度，水卻還沒結冰！很乾淨、又沒有搖晃的水才會這樣。',b:{t:'按住冷凍',hold(v){E.ice.cool=v}}},
+ {t:'把小冰塊拖進水裡',ok:'一部分的水馬上結冰，溫度反而往上跳到 0 度。水結冰的時候，會放出熱。',b:{t:'放進小冰塊',tap(){E.ice.seed(0,0)}}},
+ {t:'換到天空：點「放手」，讓兩團空氣比賽',ok:'水蒸氣變成雲也會放出熱，所以溼空氣冷得比較慢，比周圍暖，就升得更高。海面的溼空氣一直補進來，颱風就愈來愈強。',b:{t:'放手',tap(){E.ice.go()}}}],
+ enter(k){if(!this.c){this.c=document.createElement('canvas');this.c.width=this.c.height=520}this.c.getContext('2d').clearRect(0,0,520,520);Object.assign(this,{cool:false,T:k?-6:12,on:0,tips:[],px:800,py:640,drag:0,race:0,ya:640,yb:640})},
+ seed(x,y){if(this.k!==1||this.on)return;this.touched=1;this.on=.001;const b=rnd(0,1);for(let i=0;i<6;i++)this.tips.push({x:260+x,y:260+y,a:b+i*TAU/6,l:900,w:6,n:0})},
+ go(){if(this.k!==2||this.race)return;this.touched=1;this.race=.001},
+ step(dt){if(this.k===0){if(this.cool){this.touched=1;this.T=Math.max(-6,this.T-dt*5)}say(this.T<0?'<b>低於 0 度了，還是水！</b>':this.cool?'水愈來愈冷。':'');if(this.T<=-6)win()}
+  if(this.k===1&&this.on){this.on+=dt;this.T=ease(this.T,0,1.7,dt);const q=this.c.getContext('2d');q.lineCap='round';const nt=[];for(const p of this.tips){const s=170*dt,x=p.x+Math.cos(p.a)*s,y=p.y+Math.sin(p.a)*s;q.strokeStyle='#fff';q.lineWidth=p.w;q.beginPath();q.moveTo(p.x,p.y);q.lineTo(x,y);q.stroke();p.x=x;p.y=y;p.l-=s;p.n+=s;if(p.n>26&&p.w>2&&nt.length+this.tips.length<420){p.n=0;[-1,1].forEach(k=>nt.push({x,y,a:p.a+k*Math.PI/3,l:p.w>5?rnd(60,150):rnd(20,44),w:p.w>5?3.4:1.8,n:0}))}if(p.l>0&&Math.hypot(x-260,y-260)<236)nt.push(p)}this.tips=nt;if(this.on>3.4)win()}
+  if(this.k===2&&this.race){this.race+=dt;const t=this.race;this.ya=lerp(640,430,smooth(0,2.2,t));this.yb=lerp(640,190,smooth(0,4,t));if(t>4.3)win()}},
+ draw(){if(this.k===2)return this.sky();fill('#dfe6e2');box(40,90,640,690,30);fs('#8a979e',C.ink,5);box(70,120,580,630,20);fs(this.cool?'#bfe0f2':'#c9d3d8',C.ink,3);text('冷凍盤',150,165,28);const cx=360,cy=440;circle(cx,cy,262);fs('#eef7f9',C.ink,6);circle(cx,cy,240);fs('#3b86b8');g.save();g.clip();g.fillStyle=`rgba(225,238,243,${smooth(0,2.6,this.on)*.35})`;g.fillRect(100,180,520,520);g.drawImage(this.c,cx-260,cy-260);if(!this.on)for(let i=0;i<4;i++){g.beginPath();g.ellipse(cx+Math.sin(clock+i)*8,cy-120+i*80,90+i%2*40,12,0,.2,Math.PI-.2);fs(0,'#ffffff70',5)}g.restore();
+  if(!this.on)text(this.T<0?'還是水':'水',cx,cy+14,48,'#fff','center',C.blue);
+  if(this.on)for(let i=0;i<8;i++){const a=i*TAU/8,u=(clock*.7+i*.13)%1,r=250+u*70;g.globalAlpha=(1-u)*smooth(0,.6,this.on);g.beginPath();for(let j=0;j<=12;j++){const q=r+j*5,z=Math.sin(j*1.05)*9;const X=cx+Math.cos(a)*q-Math.sin(a)*z,Y=cy+Math.sin(a)*q+Math.cos(a)*z;j?g.lineTo(X,Y):g.moveTo(X,Y)}fs(0,C.red,8);g.globalAlpha=1}
+  if(this.on>1)text('放出熱',cx,cy-275,34,C.red);
+  /* 溫度計和前後對照 */
+  g.beginPath();g.moveTo(820,250);g.bezierCurveTo(700,250,700,440,560,440);fs(0,C.ink,6);digi(828,240,(Math.abs(this.T)<.05?0:this.T).toFixed(1),'°C','水的溫度',270);
+  if(this.k===0){cbtn(828,560,250,130,'按住冷凍',this.cool);if(!this.cool)hand(828,590,null,null,1);text('0 度會結冰嗎？',835,420,26)}
+  if(this.k===1){if(this.on>.6){text('放冰塊前 -6°C',832,372,28,C.blue);arrow(832,392,832,424,C.ink,7);text(`放冰塊後 ${Math.round(this.T)||0}°C`,832,474,28,C.red)}if(!this.on){box(735,600,190,90,12);fs('#fff',C.ink,4);text('小冰塊',828,580,28);const x=this.drag?this.px:828,y=this.drag?this.py:645;g.save();g.translate(x,y);g.rotate(.3);box(-22,-22,44,44,7);fs('#dff3fb',C.blue,5);line(-10,-8,4,-12,'#fff',5);g.restore();if(!this.drag)hand(828,650,400,460)}}},
+ sky(){const sk=g.createLinearGradient(0,0,0,760);sk.addColorStop(0,'#6fa3c8');sk.addColorStop(1,'#d8ecf1');fill(sk);g.fillStyle=C.water;g.fillRect(0,745,1000,120);line(500,60,500,740,'#ffffff',5,[14,12]);const b=(x,y,hot)=>{const f=hot?smooth(560,420,y):0;if(f){g.globalAlpha=f;for(let i=0;i<14;i++){const yy=lerp(500,y,i/13);puff(x+Math.sin(i*2.1)*(40+i*4),yy,44+(i*29%22))}g.globalAlpha=1}circle(x,y,66);fs(hot?`rgba(255,${Math.round(235-f*70)},${Math.round(230-f*90)},.95)`:'#ffffffd0',hot?C.red:C.blue,7);text(hot?(f>.4?'比較暖':'溼空氣'):(this.race>2?'變冷':'乾空氣'),x,y+12,32,hot?C.red:C.blue);if(hot&&this.race>1.2&&!CALM)for(let i=0;i<3;i++){const u=(clock*.8+i/3)%1;g.globalAlpha=1-u;arrow(x-150+u*60,720,x-90+u*60,720,C.blue,9);arrow(x+150-u*60,720,x+90-u*60,720,C.blue,9);g.globalAlpha=1}};
+  b(250,this.ya,0);b(750,this.yb,1);text('沒有變成雲',250,800,32);text('變成雲，放出熱',750,800,32,C.red);if(this.race>2.4)text('停在這裡',250,this.ya-90,30,C.blue);if(this.race>3.6)text('繼續往上升！',750,115,36,C.red);if(!this.race){cbtn(500,400,210,110,'放手',0);hand(500,430)}},
+ down(p){if(this.k===0&&inBox(p,828,560,250,130)){this.cool=true;return 1}if(this.k===1&&!this.on&&near(p,828,645,110)){this.drag=1;this.move(p);return 1}if(this.k===2&&inBox(p,500,400,210,110)){this.go();return 1}},
+ move(p){if(this.drag){this.px=p[0];this.py=p[1]}},up(p){this.cool=false;if(this.drag){this.drag=0;if(near(p,360,440,235))this.seed(clamp(p[0]-360,-150,150),clamp(p[1]-440,-150,150))}},
+ hot(p){return this.k===0?inBox(p,828,560,250,130):this.k===1?!this.on&&near(p,828,645,110):!this.race&&inBox(p,500,400,210,110)}};
 
-/* 4 霧氣漩渦：每一團霧記住自己的轉動量；往中心縮時轉動量不變，所以愈來愈快 */
-E.vortex={id:'vortex',R:372,init(){this.fan=false;this.G=0;this.eye=14;this.d=[0,0,0];const n=innerWidth<900?700:1200;this.q=Array.from({length:n},()=>({r:Math.sqrt(Math.random())*360+8,a:rnd(0,TAU),l:0}));press('#b-fan',false)},
- stir(v){this.q.forEach(p=>{p.l+=v*(.6+.4*Math.random())});this.used=1},
- step(dt){let s=0;const Q=this.q;for(const p of Q)s+=p.l;s/=Q.length;this.G=s;this.eye=ease(this.eye,this.fan?14+clamp(Math.abs(s)/900,0,46):4,1.5,dt);const fr=Math.exp(-dt*(this.fan?.035:.16)),mx=1-Math.exp(-dt*.55);
-  for(const p of Q){p.l=(p.l+(s-p.l)*mx)*fr;p.w=clamp(p.l/(p.r*p.r),-10,10);p.a-=p.w*dt;if(this.fan){p.r-=(24+2600/(p.r+40))*dt;if(p.r<this.eye){p.r=rnd(335,368);p.a=rnd(0,TAU);p.l=s;p.w=s/(p.r*p.r)}}else p.r=clamp(p.r+rnd(-1,1)*26*dt+(p.r<60?14*dt:0),4,366)}
-  this.wo=s/(300*300);this.wi=clamp(s/(80*80),-10,10);if(Math.abs(this.wo)>.12)this.d[0]=1;if(this.fan&&Math.abs(this.wi)>3.2&&this.eye>24){this.d[1]=1;if(this.wi<0)this.d[2]=1}
-  const dir=s>0?'逆時針':'順時針';say(this.fan?(Math.abs(this.wi)>3.2?`<b>${dir}的漩渦，中間有眼睛</b> ${s>0?'和北半球的颱風一樣。':'南半球的颱風就是這樣轉。'}`:Math.abs(this.wo)<.03?'<b>霧直直往中間跑</b> 沒有先攪動，就轉不起來。':'<b>開始轉了</b> 再多攪幾圈。'):Math.abs(this.wo)>.12?`<b>霧慢慢地${dir}轉</b> 打開抽風機，把霧往中間吸。`:'<b>霧靜靜的</b> 用手指在槽裡繞圈攪一攪。')},
- draw(){g.fillStyle=C.sky;g.fillRect(0,0,1000,860);circle(500,430,this.R+24);fs(C.blue,C.ink,5);circle(500,430,this.R);fs('#0f2c4a',C.ink,4);
-  const bins=[['#ffffff40',[]],['#ffffff80',[]],['#ffffffd0',[]]];for(const p of this.q){const w=p.w||0;bins[Math.abs(w)>2.5?2:Math.abs(w)>.5?1:(p.r*7|0)%2][1].push(p)}g.lineCap='round';g.lineWidth=7;for(const [c,L] of bins){g.strokeStyle=c;g.beginPath();for(const p of L){const da=clamp((p.w||0)*.07,-.5,.5),x=500+Math.cos(p.a)*p.r,y=430+Math.sin(p.a)*p.r;g.moveTo(x,y);const m=p.a+da*.5,r2=p.r+(this.fan?4:0);g.quadraticCurveTo(500+Math.cos(m)*r2/Math.cos(da*.5),430+Math.sin(m)*r2/Math.cos(da*.5),500+Math.cos(p.a+da)*r2+.1,430+Math.sin(p.a+da)*r2)}g.stroke()}
-  if(this.fan){circle(500,430,this.eye*.9);fs('#071a2e')}else{circle(500,430,16);fs(C.gray,C.ink,3)}
-  if(!this.used){g.setLineDash([14,14]);g.beginPath();g.arc(500,430,240,-.4,-2.6,true);fs(0,'#f4a9d0',8);g.setLineDash([]);text('在這裡繞圈攪',500,250,40,C.mag)}
-  const f=(w,x,t)=>{text(t,x,752,26);text(Math.abs(w)<.05?'幾乎不動':`${Math.max(.6,TAU/Math.abs(w)).toFixed(1)} 秒一圈`,x,792,32,C.mag)};f(this.wo,140,'外圈');f(this.wi,860,'靠近中心')},
- down(p){this.lp=p;this.lt=performance.now();return near(p,500,430,this.R+20)},
- move(p){const n=performance.now(),dt=Math.max(.008,(n-this.lt)/1000),vx=(p[0]-this.lp[0])/dt,vy=(p[1]-this.lp[1])/dt;this.lp=p;this.lt=n;const X=p[0]-500,Y=p[1]-430,r=Math.hypot(X,Y);if(r<30)return;const L=clamp(-(X*vy-Y*vx),-130000,130000);this.used=1;for(const q of this.q){const D=Math.hypot(Math.cos(q.a)*q.r-X,Math.sin(q.a)*q.r-Y);if(D<130)q.l+=(L*clamp(q.r/r,.3,1.6)-q.l)*.2*(1-D/130)}},hot(p){return near(p,500,430,this.R)}};
+/* ========== 4 旋轉椅：推一下 → 手收進來 → 把空氣拖向颱風中心 ========== */
+E.chair={steps:[
+ {t:'點一下小朋友，推他轉起來',ok:'手張開的時候，慢慢轉，轉一圈大約要 4 秒。',b:{t:'推一下',tap(){E.chair.push()}}},
+ {t:'把重物往身體拖，讓手收進來',ok:'沒有人推，他卻自己轉快了！轉動的東西愈靠近中心，就轉得愈快。',b:{r:'重物離身體的距離',min:80,max:250,get(){return E.chair.r},set(v){E.chair.r=v;E.chair.touched=1}}},
+ {t:'換成颱風：把這團空氣拖向颱風眼',ok:'空氣就像小朋友手上的重物，往中心縮就轉得愈快，到颱風眼旁邊的時候風最強！',b:{r:'空氣離颱風眼的距離',min:95,max:350,get(){return E.chair.q},set(v){E.chair.q=v;E.chair.touched=1}}}],
+ enter(k){Object.assign(this,{r:250,q:350,a:0,L:k?17.8:0,tr:[],tm:0,ta:0,fast:0})},
+ push(){if(this.k===0){this.touched=1;this.L=17.8}},w(){return this.L/(1+2*(this.r/110)**2)},
+ step(dt){if(this.k<2){const w=this.w();this.a+=w*dt;if(this.k===0&&this.L){this.tm+=dt;say('慢慢地轉起來了。');if(this.tm>3.4)win()}if(this.k===1){say(this.touched?(this.r<150?'<b>愈轉愈快！</b>':'再往身體拉近一點。'):'');if(this.r<105){this.fast+=dt;if(this.fast>1.6)win()}}}
+  else{const v=3500/this.q;this.v=v;this.a+=v/this.q*dt*5.2;this.tr.push([Math.cos(this.a)*this.q,Math.sin(this.a)*this.q]);if(this.tr.length>46)this.tr.shift();say(this.touched?(this.q<200?'<b>風愈來愈強！</b>':'再拖近一點。'):'');if(this.q<112){this.fast+=dt;if(this.fast>1.4)win()}}},
+ draw(){if(this.k===2)return this.ty();fill(C.sky);const x=430,py=720,w=this.w(),c=Math.cos(this.a),s=Math.sin(this.a);g.fillStyle='#b9cdd3';g.fillRect(0,690,1000,180);oval(x,py+14,290,72);fs(C.ink);oval(x,py,290,72);fs('#dfe7ea',C.ink,5);for(let i=0;i<8;i++){const a=this.a+i*TAU/8;line(x+Math.cos(a)*215,py+Math.sin(a)*53,x+Math.cos(a)*280,py+Math.sin(a)*69,i?C.gray:C.mag,i?6:12)}
+  box(x-14,560,28,150,4);fs(C.gray,C.ink,4);oval(x,560,86,22);fs('#33505f',C.ink,4);
+  const Y=410,arm=(sg)=>{const hx=x+sg*c*this.r,hy=Y+sg*s*this.r*.26,sx=x+sg*c*46,sy=Y-34+sg*s*10,bend=clamp((250-this.r)/170,0,1)*70;[[C.ink,34],[C.skin,25]].forEach(([k,l])=>{g.lineCap='round';g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo((sx+hx)/2,(sy+hy)/2+bend,hx,hy);fs(0,k,l)});box(hx-36,hy-15,72,30,8);fs(C.ink);[-1,1].forEach(j=>{box(hx+j*36-13,hy-32,26,64,7);fs(C.mag,C.ink,4)})};
+  oval(x,Y,this.r,this.r*.26);g.setLineDash([10,12]);fs(0,'#ffffff',5);g.setLineDash([]);
+  arm(s<0?1:-1);
+  /* 腿、身體、頭 */
+  [-1,1].forEach(j=>{const lx=x+j*22*Math.abs(c)-s*34;box(lx-15,540,30,120,10);fs('#33505f',C.ink,4)});box(x-54,Y-66,108,176,34);fs(C.blue,C.ink,5);circle(x,Y-122,52);fs(C.skin,C.ink,5);
+  /* 臉隨著轉動出現和消失：c>0 時面向我們 */
+  const fr=c;g.save();circle(x,Y-122,50);g.clip();g.fillStyle='#4a3226';if(fr>0){g.fillRect(x-60,Y-180,120,38);[-1,1].forEach(j=>{circle(x-s*46+j*18*Math.abs(c),Y-120,5.5);fs(C.ink)});g.beginPath();g.arc(x-s*46,Y-108,13*Math.max(.2,c),.2,Math.PI-.2);fs(0,C.ink,4)}else g.fillRect(x-60,Y-180,120,96);g.restore();circle(x,Y-122,52);fs(0,C.ink,5);
+  arm(s<0?-1:1);
+  const p=w>.05?TAU/w:0;digi(840,200,p?p.toFixed(1):'--','秒','轉一圈要',240);if(this.k===1){text('手張開 4.0 秒',838,320,27,C.blue);if(this.fast){arrow(838,338,838,366,C.ink,7);text(`手收進來 ${p.toFixed(1)} 秒`,838,414,27,C.red)}
+   if(!this.touched)text('往身體拖',800,610,32,C.mag);hand(700,440,520,440)}else hand(x,470)},
+ ty(){fill(C.deep);const x=440,y=430;typhoon(x,y,380,this.a*.25,.55);circle(x,y,350);g.setLineDash([10,14]);fs(0,'#ffffff80',4);g.setLineDash([]);text('颱風眼',x,y+10,28,'#fff','center',C.deep);const a=this.a,px=x+Math.cos(a)*this.q,py=y-Math.sin(a)*this.q;for(let i=1;i<this.tr.length;i++){const p=this.tr[i-1],q=this.tr[i];g.globalAlpha=i/this.tr.length;line(x+p[0],y-p[1],x+q[0],y-q[1],'#f4a9d0',6+i*.3)}g.globalAlpha=1;const L=30+this.v*3.4;arrow(px,py,px-Math.sin(a)*L,py-Math.cos(a)*L,'#ffcf5a',14);circle(px,py,34);fs('#fff',C.mag,8);text('空氣',px,py+9,24,C.ink,'center',null);
+  digi(868,190,this.v.toFixed(0),'','風速',200);text('每秒幾公尺',868,284,26,'#fff','center',C.deep);if(!this.touched){text('往颱風眼拖',x+190,y-40,32,'#ffd7ea','center',C.deep)}hand(x+330,y+20,x+110,y+20)},
+ down(p){if(this.k===0){if(p[0]>120&&p[0]<740&&p[1]>220){this.push();return 1}return 0}this.o=Math.hypot(p[0]-(this.k===1?430:440),this.k===1?0:p[1]-430);this.b=this.k===1?this.r:this.q;return 1},
+ move(p){if(this.k===1)this.r=clamp(this.b+(Math.abs(p[0]-430)-this.o),80,250);if(this.k===2)this.q=clamp(this.b+(Math.hypot(p[0]-440,p[1]-430)-this.o),95,350)},hot(p){return p[0]<760}};
+/* ========== 5 霧氣漩渦：不攪動 → 先攪動 → 把颱風拖過房子 ========== */
+E.vortex={steps:[
+ {t:'打開抽風機，看霧怎麼走',ok:'霧直直往中間跑，沒有打轉。',b:{t:'打開抽風機',tap(){E.vortex.go()}}},
+ {t:'這次先用手繞圈，把霧攪一攪',ok:'霧一邊轉一邊往中間縮，愈轉愈快，中間還出現了眼睛！',b:{t:'攪一圈',tap(){E.vortex.stir(14000)}}},
+ {t:'把颱風慢慢往右拖，讓它經過房子',ok:'風最強的地方在颱風眼旁邊，不是最外圈。颱風眼裡風很小，可是強風馬上又會回來。',b:{r:'颱風的位置',min:120,max:880,get(){return E.vortex.tx},set(v){E.vortex.tx=v;E.vortex.touched=1}}}],
+ enter(k){Object.assign(this,{fan:0,G:0,ft:0,x:120,tx:120,log:{},mx:120,ang:0,lp:0});if(k===0)this.shot=0;this.q=Array.from({length:innerWidth<900?520:800},()=>({r:Math.sqrt(Math.random())*350+8,a:rnd(0,TAU),l:0,w:0}));for(let i=0;i<5;i++)Object.assign(this.q[i],{r:300,a:i*TAU/5+.5,s:[]})},
+ go(){if(this.k===0&&!this.fan){this.touched=1;this.fan=1}},stir(v){if(this.k!==1)return;this.touched=1;this.q.forEach(p=>p.l+=v*(.7+.3*Math.random()))},
+ wind(d){d=Math.abs(d);return d<62?46*Math.pow(d/62,1.6):46*Math.pow(62/d,.85)},
+ step(dt){if(this.k===2){this.ang+=dt*1.2;/* 颱風走不快：拖得再快，也會完整經過房子 */const x0=this.x;this.x+=clamp(this.tx-this.x,-190*dt,190*dt);for(let i=Math.round(Math.min(x0,this.x)/8);i<=Math.round(Math.max(x0,this.x)/8);i++)this.log[i]=this.wind(i*8-500);const d=this.x-500;this.v=this.wind(d);this.mx=Math.max(this.mx,this.x);const e=Math.abs(d)<26;say(!this.touched?'':e?'<b>風突然變小了！</b>房子在颱風眼裡。':this.v>33?'<b>風最強！</b>房子在颱風眼旁邊。':'房子在颱風外圍，風比較小。');if(this.mx>660)win();return}
+  let s=0;for(const p of this.q)s+=p.l;s/=this.q.length;this.G=s;const eye=6+clamp(Math.abs(s)/420,0,46);this.eye=ease(this.eye||6,this.fan?eye:6,1.6,dt);const mix=1-Math.exp(-dt*.8),fr=Math.exp(-dt*(this.fan?.02:.1));
+  for(const p of this.q){p.l=(p.l+(s-p.l)*mix)*fr;p.w=clamp(p.l/(p.r*p.r),-8,8);p.a+=p.w*dt;if(p.s){p.s.push([p.r,p.a]);if(p.s.length>130)p.s.shift()}if(this.fan){p.r-=(46+3400/(p.r+40))*dt;if(p.r<this.eye){if(p.s)p.s=[];p.r=rnd(325,352);p.a=rnd(0,TAU);p.l=s;p.w=s/(p.r*p.r)}}}
+  if(this.k===0){if(this.fan){this.ft+=dt;if(this.ft>2.2&&!this.shot)this.want=1;if(this.ft>3)win()}else say('霧裡放了 5 張黃色小紙片，跟著它們看。')}
+  else{if(!this.fan){say(Math.abs(s)>3000?'霧開始轉了，再攪幾圈。':'');if(Math.abs(s)>22000)this.fan=1}else{this.ft+=dt;if(this.ft<3.5)say('<b>抽風機自己打開了</b>，看霧往中間縮。');if(this.ft>4.2)win()}}},
+ tank(){const x=500,y=400,R=372,z=.56;g.beginPath();g.moveTo(x-R-40,y);g.lineTo(x-R-22,y+210);g.bezierCurveTo(x-R+60,y+430,x+R-60,y+430,x+R+22,y+210);g.lineTo(x+R+40,y);g.closePath();fs('#0f4688',C.ink,5);oval(x,y,R+40,(R+40)*z);fs('#1f66b8',C.ink,5);oval(x,y,R,R*z);fs('#16283a',C.ink,5);g.save();g.clip();
+  g.fillStyle='#ffffff30';g.fillRect(0,0,1000,860);const b=[[],[]];for(const p of this.q)if(!p.s)b[Math.abs(p.w)>1.6?1:0].push(p);g.lineCap='round';b.forEach((L,i)=>{g.strokeStyle=i?'#ffffffe0':'#ffffff90';g.lineWidth=i?10:12;g.beginPath();for(const p of L){const da=clamp(-p.w*.1,-.7,.7),r2=p.r+(this.fan?16:1);g.moveTo(x+Math.cos(p.a)*p.r,y+Math.sin(p.a)*p.r*z);for(let j=1;j<=3;j++)g.lineTo(x+Math.cos(p.a+da*j/3)*lerp(p.r,r2,j/3),y+Math.sin(p.a+da*j/3)*lerp(p.r,r2,j/3)*z)}g.stroke()});const pq=(r,a)=>[x+Math.cos(a)*r,y+Math.sin(a)*r*z];g.lineJoin='round';for(const p of this.q)if(p.s){if(p.s.length>2){poly(p.s.map(t=>pq(...t)));fs(0,'#ff7fc0',8)}const[X,Y]=pq(p.r,p.a);g.save();g.translate(X,Y);g.rotate(p.a*2);box(-15,-11,30,22,3);fs('#ffe14d',C.ink,3);g.restore()}g.restore();
+  oval(x,y,Math.max(26,this.eye),Math.max(26,this.eye)*z);fs('#0a141f',this.fan?C.mag:C.gray,6);for(let i=-1;i<2;i++)line(x-14,y+i*7,x+14,y+i*7,C.gray,3)},
+ draw(){if(this.k===2)return this.house();fill('#c9d6da');this.tank();if(this.want){this.want=0;this.shot=snap(90,150,820,500)}
+  if(this.k===0){cbtn(500,722,300,92,this.fan?'抽風中':'打開抽風機',this.fan);if(!this.fan){text('抽風機在這裡',500,345,30,'#fff','center',C.ink);hand(560,725)}}
+  else{if(!this.touched){const t=clock*1.6;g.setLineDash([12,16]);oval(500,400,240,134);fs(0,'#ffb3dc',8);g.setLineDash([]);const c=cur;if(!CALM){g.save();const hx=500+Math.cos(-t)*240,hy=400+Math.sin(-t)*134;circle(hx,hy,30);fs('#a81f6e50');g.restore();const keep=c.touched;hand(hx,hy);c.touched=keep}}
+   if(this.shot)photo(this.shot,60,640,190,'剛才：沒攪動');if(this.fan)text('這次：先攪過',500,720,34,C.mag)}},
+ house(){const y=300;fill('#2d6d9c');g.fillStyle='#2d6d9c';for(let i=0;i<20;i++)line(40+i*97%920,60+i*53%480,80+i*97%920,60+i*53%480,'#ffffff30',4);g.beginPath();g.ellipse(500,300,64,150,.2,0,TAU);fs(C.land,C.ink,4);typhoon(this.x,y,300,this.ang,.93);circle(500,y,15);fs(C.red,'#fff',5);text('房子',500,y-28,30,C.red);if(this.touched)0;else{hand(this.x+10,y+10,this.x+190,y+10)}
+  /* 下面：房子現場 */
+  const v=this.v||0,k=v/46;g.fillStyle=`rgb(${Math.round(190-k*90)},${Math.round(212-k*90)},${Math.round(220-k*80)})`;g.fillRect(26,560,430,274);g.fillStyle='#9bb27a';g.fillRect(26,786,430,50);box(70,690,120,98,3);fs(C.paper,C.ink,4);poly([[56,692],[130,636],[204,692]],1);fs(C.red,C.ink,4);box(112,734,36,54,3);fs('#33505f');const bend=k*92+Math.sin(clock*(4+k*12))*k*10;for(const tx of [290,390]){g.beginPath();g.moveTo(tx,788);g.quadraticCurveTo(tx,720,tx+bend*.7,660+k*22);fs(0,'#7a5637',14);for(let i=0;i<5;i++){circle(tx+bend*.7+(i-2)*22+k*i*7,650+k*24-Math.abs(i-2)*-9,26);fs('#4f8a4f',C.ink,2)}}
+  if(v>6)for(let i=0;i<26;i++){const u=(i*.137+clock*(.6+k*1.6))%1,X=30+((i*83)%430),Y=570+u*215;line(X,Y,Math.min(454,X+14+k*34),Y+20,'#ffffffb0',3)}text(v<7?'幾乎沒風':v>33?'強風！':'有風',360,606,32,v>33?C.red:C.ink);
+  /* 風速紀錄 */
+  g.fillStyle=C.paper;g.fillRect(462,560,512,274);line(462,560,462,834,C.ink,5);line(26,560,974,560,C.ink,5);text('房子的風速紀錄',718,600,28);line(490,808,952,808,C.ink,3);const P=x=>490+(x-120)/760*460;let on=0;g.beginPath();for(let i=15;i<=110;i++)if(this.log[i]!=null){const X=P(i*8),Y=806-this.log[i]*3.1;on?g.lineTo(X,Y):g.moveTo(X,Y);on=1}g.lineJoin='round';fs(0,C.mag,8);circle(P(this.x),806-v*3.1,11);fs('#fff',C.mag,6);if(this.ok[2]){text('外圍',535,790,26);text('颱風眼',720,770,26);text('眼旁邊',720,650,26,C.red)}},
+ down(p){if(this.k===0){if(inBox(p,500,722,300,92)||near(p,500,400,120)){this.go();return 1}return 0}if(this.k===2){if(Math.abs(p[0]-this.x)<230&&p[1]<560){this.o=p[0]-this.x;return 1}return 0}this.lp=p;this.lt=performance.now();return p[1]<680},
+ move(p){if(this.k===2){this.tx=clamp(p[0]-this.o,120,880);return}if(this.k!==1||!this.lp)return;const n=performance.now(),dt=Math.max(.008,(n-this.lt)/1000),X=p[0]-500,Y=(p[1]-400)/.56,vx=(p[0]-this.lp[0])/dt,vy=(p[1]-this.lp[1])/.56/dt;this.lp=p;this.lt=n;const L=clamp(X*vy-Y*vx,-160000,160000);for(const q of this.q)q.l+=(L*.7-q.l)*.05},
+ hot(p){return this.k===0?inBox(p,500,722,300,92):this.k===1?p[1]<680:p[1]<560&&Math.abs(p[0]-this.x)<230}};
 
-/* 5 旋轉椅：轉動量不變，重物靠近中心就轉得快 */
-E.chair={id:'chair',init(){Object.assign(this,{r:250,a:0,L:0,d:[0,0,0],w:0,ref:0,tr:[]});this.sync()},I(r=this.r){return 1+2*(r/110)**2},sync(){const n=$('#r-chair');n.value=this.r;rangeFill(n)},
- push(v){this.L=clamp(this.L+v,-13,13);this.used=1},
- step(dt){this.L*=Math.exp(-dt*.03);this.w=this.L/this.I();this.a+=this.w*dt;const W=Math.abs(this.w);if(W>.5)this.d[0]=1;if(this.r>235&&W>.3){this.ref=W;this.fast=0}if(this.ref&&W>this.ref*2.2&&this.r<150){this.d[1]=1;this.fast=1}if(this.fast&&this.r>225)this.d[2]=1;this.tr.push([this.a,this.r]);if(this.tr.length>26)this.tr.shift();
-  say(W<.08?'<b>椅子沒有動</b> 按「推一下」，或直接撥外圈的轉盤。':this.r<120?'<b>手收進來，轉得好快！</b> 沒有人推，是重物靠近中心造成的。':this.r>220?'<b>手張開，轉得慢</b> 把重物往身體拉近看看。':'<b>愈靠近中心，愈快</b>')},
- draw(){g.fillStyle=C.sky;g.fillRect(0,0,1000,860);const x=500,y=430;circle(x,y,372);fs(C.gray,C.ink,5);for(let i=0;i<24;i++){const b=this.a+i*TAU/24;g.beginPath();g.moveTo(x+Math.cos(b)*346,y+Math.sin(b)*346);g.lineTo(x+Math.cos(b)*370,y+Math.sin(b)*370);fs(0,i%6?C.ink:C.mag,i%6?4:12)}circle(x,y,322);fs('#0f2c4a',C.ink,4);
-  g.lineCap='round';[0,Math.PI].forEach(o=>{for(let i=1;i<this.tr.length;i++){const p=this.tr[i-1],q=this.tr[i];g.globalAlpha=i/this.tr.length*.7;g.beginPath();g.moveTo(x+Math.cos(p[0]+o)*p[1],y+Math.sin(p[0]+o)*p[1]);g.lineTo(x+Math.cos(q[0]+o)*q[1],y+Math.sin(q[0]+o)*q[1]);fs(0,'#f4a9d0',26*i/this.tr.length)}});g.globalAlpha=1;
-  g.save();g.translate(x,y);g.rotate(this.a);[-1,1].forEach(k=>{g.beginPath();g.moveTo(k*50,0);g.quadraticCurveTo(k*(this.r*.5+20),clamp(250-this.r,0,170)*.42,k*this.r,0);fs(0,'#f3cfae',26)});g.beginPath();g.ellipse(0,0,74,44,0,0,TAU);fs(C.blue,C.ink,4);circle(0,0,34);fs('#5a3a28',C.ink,4);g.beginPath();g.arc(0,-30,8,0,TAU);fs('#f3cfae',C.ink,3);[-1,1].forEach(k=>knob(k*this.r,0,!this.d[1]&&Math.abs(this.w)>.3,30));g.restore();
-  const n=Math.abs(this.w)/TAU*60;text('每分鐘轉',130,756,28);text(`${n.toFixed(0)} 圈`,130,808,50,C.mag)},
- down(p){const r=Math.hypot(p[0]-500,p[1]-430);if(r>385)return;this.g=r>318?'ring':'arm';this.la=Math.atan2(p[1]-430,p[0]-500);this.lt=performance.now();this.move(p);return true},
- move(p){if(this.g==='arm'){this.r=ease(this.r,clamp(Math.hypot(p[0]-500,p[1]-430),62,262),1,.35);this.sync();return}const a=Math.atan2(p[1]-430,p[0]-500),n=performance.now();let d=a-this.la;d=Math.atan2(Math.sin(d),Math.cos(d));const dt=Math.max(.01,(n-this.lt)/1000);this.la=a;this.lt=n;if(Math.abs(d)>.002)this.L=ease(this.L,clamp(d/dt*this.I(),-13,13),1,.4)},hot(p){return near(p,500,430,385)}};
-
-/* 6 會轉的大碗：碗面是拋物面，球在「不跟著轉」的世界裡是單純來回；畫面跟著碗轉，看起來就一直偏 */
-E.bowl={id:'bowl',R:352,init(){Object.assign(this,{spin:0,th:0,x:0,y:-210,vx:0,vy:0,mv:0,tr:[],ti:[],aim:null,turn:0,hd:null,hit:0,d:[0,0,0]});this.mode(0)},
- mode(k){this.spin=k;['#b-b0','#b-b1','#b-b2'].forEach((b,i)=>press(b,[0,1,-1][i]===k));this.x=0;this.y=-210;this.vx=this.vy=0;this.mv=0;this.tr=[];this.ti=[]},
- throw(vx,vy){this.vx=vx;this.vy=vy;this.mv=1;this.tr=[];this.ti=[];this.turn=0;this.hd=null;this.hit=0;this.t=0},
- /* 座標 y 向上，逆時針為正；跟著碗轉的加速度 = 科氏 + 離心 − 碗的斜面，後兩項剛好抵銷 */
- step(dt){this.th+=this.spin*dt;if(this.mv){this.t+=dt;const n=6,h=dt/n;for(let i=0;i<n;i++){let ax,ay;if(this.spin){ax=2*this.spin*this.vy;ay=-2*this.spin*this.vx}else{ax=-this.x;ay=-this.y}this.vx+=(ax-this.vx*.05)*h;this.vy+=(ay-this.vy*.05)*h;this.x+=this.vx*h;this.y+=this.vy*h;const r=Math.hypot(this.x,this.y);if(r>this.R-18){const nx=this.x/r,ny=this.y/r,vn=this.vx*nx+this.vy*ny;if(vn>0){this.vx-=1.6*vn*nx;this.vy-=1.6*vn*ny}this.x=nx*(this.R-18);this.y=ny*(this.R-18);this.hit=1}}
-   const v=Math.hypot(this.vx,this.vy);if(v>14){const a=Math.atan2(this.vy,this.vx);if(this.hd!=null){const k=a-this.hd;this.turn+=Math.atan2(Math.sin(k),Math.cos(k))}this.hd=a}this.tr.push([this.x,this.y]);const c=Math.cos(this.th),s=Math.sin(this.th);this.ti.push([this.x*c-this.y*s,this.x*s+this.y*c]);if(this.tr.length>420){this.tr.shift();this.ti.shift()}
-   if(!this.spin&&this.t>1.6)this.d[0]=1;if(this.spin&&Math.abs(this.turn)>1)this.d[1]=1;if(this.spin&&Math.abs(this.turn)>5.6&&!this.hit)this.d[2]=1}
-  say(!this.mv?(this.spin?'<b>碗在轉，畫面也跟著轉</b> 拉一下球，再放手。':'<b>碗沒有轉</b> 拉一下球，再放手。'):!this.spin?'<b>球直直滾過去，再直直滾回來</b>':this.spin>0?'<b>球一直往右偏</b> 順著球前進的方向看，它一直往右邊彎。北半球的風也是這樣。':'<b>球一直往左偏</b> 順著球前進的方向看，它一直往左邊彎。南半球的風也是這樣。')},
- dish(cx,cy,R,rot){circle(cx,cy,R+R*.05);fs(C.gray,C.ink,4);circle(cx,cy,R);fs('#3f9fd0',C.ink,3);g.save();circle(cx,cy,R);g.clip();g.translate(cx,cy);g.rotate(-rot);g.strokeStyle='#ffffff90';g.lineWidth=R>200?3:2;for(let i=0;i<12;i++){g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(i*TAU/12)*R,Math.sin(i*TAU/12)*R);g.stroke()}[.33,.66].forEach(k=>{circle(0,0,R*k);g.stroke()});circle(R*.8,0,R*.06);fs(C.mag);g.restore()},
- draw(){g.fillStyle=C.sky;g.fillRect(0,0,1000,860);const cx=400,cy=450,R=this.R;this.dish(cx,cy,R,0);g.lineJoin=g.lineCap='round';if(this.tr.length>1){poly(this.tr.map(p=>[cx+p[0],cy-p[1]]));fs(0,C.paper,9)}
-  const bx=cx+this.x,by=cy-this.y;if(this.aim){const [ax,ay]=this.aim;arrow(bx,by,bx+(bx-ax),by+(by-ay),C.red,12);g.setLineDash([8,10]);g.beginPath();g.moveTo(bx,by);g.lineTo(ax,ay);fs(0,C.ink,4);g.setLineDash([])}
-  if(!this.mv&&!this.aim){knob(bx,by,1,30);text('往後拉，再放手',cx,by+90,34,C.mag)}circle(bx,by,20);fs('#f0d54e',C.ink,5);text('跟著碗一起轉的攝影機',cx,54+16,30);
-  const ix=866,iy=250,ir=92;this.dish(ix,iy,ir,this.th);const k=ir/R;if(this.ti.length>1){poly(this.ti.map(p=>[ix+p[0]*k,iy-p[1]*k]));fs(0,C.paper,4)}const c=Math.cos(this.th),s=Math.sin(this.th);circle(ix+(this.x*c-this.y*s)*k,iy-(this.x*s+this.y*c)*k,8);fs('#f0d54e',C.ink,3);text('站在旁邊看',ix,iy+140,28)},
- down(p){const b=[400+this.x,450-this.y];if(near(p,b[0],b[1],80)||!this.mv&&near(p,400,450,this.R)&&near(p,b[0],b[1],120)){this.mv=0;this.aim=[...p];return true}},
- move(p){if(!this.aim)return;const bx=400+this.x,by=450-this.y,d=Math.hypot(p[0]-bx,p[1]-by),m=Math.min(1,190/(d||1));this.aim=[bx+(p[0]-bx)*m,by+(p[1]-by)*m]},
- up(){if(!this.aim)return;const dx=400+this.x-this.aim[0],dy=450-this.y-this.aim[1];this.aim=null;if(Math.hypot(dx,dy)>12)this.throw(dx*1.75,-dy*1.75)},hot(p){return near(p,400+this.x,450-this.y,80)}};
-
-/* 7 地球攝影機：攝影機在緯度 φ 的正上方往下看，地球轉一圈，地面看起來轉 sin φ 圈 */
+/* ========== 6 地球：三個地方的地面，轉得一樣嗎 ========== */
 const LANDS=[[-10,36,-9,43,-2,44,-1,49,8,54,11,58,6,60,14,68,28,71,42,67,60,69,75,72,100,77,112,74,140,73,170,70,180,66,162,60,156,52,143,59,136,54,140,46,130,42,127,36,122,40,121,31,117,23,108,21,109,12,103,10,101,13,99,7,103,2,98,9,97,17,91,22,86,20,80,14,77,8,73,17,70,22,62,25,56,27,49,30,57,23,55,17,44,13,36,27,34,31,36,36,27,37,23,38,19,41,13,45,17,40,12,42,8,44,3,42,-2,37],[-6,35,10,37,20,31,32,31,35,27,43,12,51,11,41,-2,40,-15,35,-24,27,-34,18,-34,12,-17,13,-6,9,2,5,5,-8,4,-17,14,-16,24],[-165,65,-140,70,-110,69,-94,72,-82,68,-94,59,-80,52,-78,62,-65,59,-56,52,-66,45,-75,38,-81,31,-81,25,-84,30,-97,27,-97,20,-90,21,-87,16,-83,9,-95,16,-106,22,-117,33,-124,41,-125,49,-140,60,-158,57],[-78,8,-62,10,-50,1,-35,-7,-39,-17,-48,-27,-57,-37,-65,-45,-69,-54,-74,-50,-71,-30,-70,-18,-80,-5],[114,-22,122,-17,130,-12,136,-12,140,-17,143,-11,153,-26,150,-37,140,-38,131,-31,116,-34],[-45,60,-22,70,-20,80,-60,81,-68,76,-53,68],[109,2,117,7,119,1,116,-4,110,-2],[131,-1,141,-3,150,-10,140,-8],[95,5,105,-3,105,-6,98,0],[120,16,122,18,125,8,123,9],[130,31,136,35,141,40,145,43,141,45,140,37,133,34],[120,23.5,121.5,25.5,121.8,24,120.9,22]];
-E.globe={id:'globe',init(){Object.assign(this,{lat:30,rot:0,gr:0,low:false,om:CALM?0:.75,q:[],d:[0,0,0],c0:0,g0:0});this.sync();press('#b-low',false);press('#b-turn',!!this.om)},
- sync(){const n=$('#r-globe');n.value=this.lat;rangeFill(n);n.setAttribute('aria-valuetext',`北緯 ${this.lat} 度`)},set(v){const o=this.lat;this.lat=Math.round(clamp(v,0,90));if(o!==this.lat){this.c0=this.rot;this.g0=this.gr;this.fill()}this.sync()},
- fill(){this.q=this.low?Array.from({length:380},()=>({r:Math.sqrt(Math.random())*226+4,a:rnd(0,TAU),f:1})):[];if(this.low)this.q.forEach(p=>{const R=226;p.l=this.om*Math.sin(this.lat*Math.PI/180)*R*R})},
- step(dt){const f=Math.sin(this.lat*Math.PI/180),w=this.om*f;this.rot+=this.om*dt;this.gr+=w*dt;for(const p of this.q){p.w=clamp(p.l/(p.r*p.r),0,9);p.a-=p.w*dt;p.r-=(20+1300/(p.r+30))*dt;if(p.r<(f>.08?26*clamp(f*3,.3,1):6)){p.r=rnd(205,228);p.a=rnd(0,TAU);p.l=w*226*226;p.w=w}}
-  if(this.lat>=88&&this.rot-this.c0>5)this.d[0]=1;if(this.lat<=1&&this.rot-this.c0>5)this.d[1]=1;if(this.low&&this.lat>=10&&this.rot-this.c0>4)this.d[2]=1;
-  say(!this.om?'<b>地球停住了</b> 按「讓地球轉」。':this.low?(this.lat<5?'<b>空氣直直衝進中心</b> 地面沒有轉，空氣也轉不起來，所以這裡很少有颱風。':'<b>空氣愈轉愈快，變成漩渦</b> 它本來就跟著地面慢慢轉，縮進中心就變快。'):this.lat<3?'<b>赤道：地面完全不轉</b> 只是從攝影機下面經過。':this.lat>87?'<b>北極：地球轉一圈，地面也轉一圈</b>':'<b>地面慢慢地逆時針轉</b> 把攝影機往北極或赤道拖拖看。')},
- draw(){g.fillStyle=C.sky;g.fillRect(0,0,1000,860);const cx=280,cy=330,R=190,o=this.rot;circle(cx,cy,R);fs(C.water,C.ink,5);g.save();circle(cx,cy,R-2);g.clip();
-  const P=(lo,la)=>{const l=(lo-120)*Math.PI/180+o,b=la*Math.PI/180;return[Math.cos(b)*Math.sin(l),Math.sin(b),Math.cos(b)*Math.cos(l)]};
-  for(const L of LANDS){const q=[];let any=0;for(let i=0;i<L.length;i+=2){const j=(i+2)%L.length;for(let k=0;k<3;k++){const p=P(lerp(L[i],L[j],k/3),lerp(L[i+1],L[j+1],k/3));if(p[2]>0)any=1;const m=p[2]>0?1:1/(Math.hypot(p[0],p[1])||1);q.push([cx+p[0]*m*R,cy-p[1]*m*R])}}if(any){poly(q,1);fs(C.land,C.ink,2)}}
-  g.strokeStyle='#ffffff80';g.lineWidth=2;for(let m=0;m<12;m++){g.beginPath();let on=0;for(let b=-90;b<=90;b+=6){const p=P(m*30,b);if(p[2]>=0){on?g.lineTo(cx+p[0]*R,cy-p[1]*R):g.moveTo(cx+p[0]*R,cy-p[1]*R);on=1}else on=0}g.stroke()}g.restore();g.beginPath();g.moveTo(cx-R,cy);g.lineTo(cx+R,cy);fs(0,C.mag,4);g.beginPath();g.moveTo(cx,cy-R-30);g.lineTo(cx,cy-R);g.moveTo(cx,cy+R);g.lineTo(cx,cy+R+30);fs(0,C.ink,8);
-  const D=246,a=this.lat*Math.PI/180;g.beginPath();g.arc(cx,cy,D,-Math.PI/2,0);fs(0,C.gray,12);text('赤道',cx-R-6,cy-14,26,C.mag,'left');const kx=cx+Math.cos(a)*D,ky=cy-Math.sin(a)*D;g.setLineDash([7,8]);g.beginPath();g.moveTo(kx,ky);g.lineTo(cx+Math.cos(a)*R,cy-Math.sin(a)*R);fs(0,C.mag,4);g.setLineDash([]);knob(kx,ky,!this.used,30);g.save();g.translate(kx,ky);g.rotate(-a);box(-17,-10,24,20,3);fs(C.ink);poly([[-17,-5],[-26,-11],[-26,11],[-17,5]],1);fs(C.ink);g.restore();
-  /* 監視器：縮小一點，不蓋到地球 */
-  g.save();g.translate(715,600);g.scale(.885,.885);g.translate(-690,-570);  const mx=690,my=570,M=232;box(mx-M-22,my-M-22,M*2+44,M*2+44,26);fs(C.ink);g.save();circle(mx,my,M);g.clip();g.fillStyle=this.low?C.deep:C.water;g.fillRect(mx-M,my-M,M*2,M*2);g.save();g.translate(mx,my);g.rotate(-this.gr);g.strokeStyle='#ffffff55';g.lineWidth=3;for(let i=-4;i<=4;i++){g.beginPath();g.moveTo(i*60,-M);g.lineTo(i*60,M);g.moveTo(-M,i*60);g.lineTo(M,i*60);g.stroke()}g.globalAlpha=this.low?.55:1;poly([[70,-70],[110,-92],[140,-60],[128,-10],[96,24],[72,-14]],1);fs(C.land,C.ink,3);g.globalAlpha=1;arrow(-20,150,-20,-150,'#f4a9d0',12);g.restore();
-  if(this.low){g.lineCap='round';g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();for(const p of this.q){const da=clamp((p.w||0)*.08,0,.6),r2=p.r+5;g.moveTo(mx+Math.cos(p.a)*p.r,my+Math.sin(p.a)*p.r);g.lineTo(mx+Math.cos(p.a+da)*r2,my+Math.sin(p.a+da)*r2)}g.stroke()}g.restore();circle(mx,my,M);fs(0,C.paper,5);
-  text('攝影機看到的地面',mx-10,my-M-40,32);g.restore();const n=Math.sin(a);text(`北緯 ${this.lat} 度`,206,668,40,C.mag);text('地球轉 1 圈',206,724,28);text(`地面轉 ${n<.01?0:n>.995?1:n.toFixed(2)} 圈`,206,772,34,C.ink)},
- down(p){const a=this.lat*Math.PI/180;if(near(p,280+Math.cos(a)*246,330-Math.sin(a)*246,75)||Math.abs(Math.hypot(p[0]-280,p[1]-330)-246)<34&&p[0]>270&&p[1]<345){this.used=1;this.move(p);return true}},move(p){this.set(Math.atan2(330-p[1],p[0]-280)*180/Math.PI)},hot(p){return Math.abs(Math.hypot(p[0]-280,p[1]-330)-246)<40&&p[0]>265&&p[1]<350}};
+const ground=(x,y,R,a,o={})=>{circle(x,y,R);fs(o.sea?'#2d6d9c':'#a8c48a',C.ink,5);g.save();circle(x,y,R-2);g.clip();g.translate(x,y);g.rotate(-a);g.strokeStyle='#ffffff60';g.lineWidth=4;for(let i=-3;i<4;i++){g.beginPath();g.moveTo(i*R*.32,-R);g.lineTo(i*R*.32,R);g.moveTo(-R,i*R*.32);g.lineTo(R,i*R*.32);g.stroke()}if(!o.sea){box(-24,-26,48,52,4);fs(C.red,C.ink,4);line(0,-26,0,26,C.ink,4);arrow(0,-34,0,-R*.82,C.mag,11)}g.restore()};
+E.globe={steps:[
+ {t:'點一下地球，讓它轉一整圈',ok:'地球一樣轉一圈，北極的房子原地轉了 1 圈，臺灣的轉不到半圈，赤道的只是跟著往東移動，完全沒有打轉。',b:{t:'讓地球轉一圈',tap(){E.globe.go()}}},
+ {t:'在兩邊各放一個低氣壓，看空氣怎麼流',ok:'地面會打轉的地方，空氣縮進去就變成漩渦。赤道的地面不打轉，空氣只會直直衝進去。',b:{t:'放一個低氣壓',tap(){E.globe.go()}}},
+ {t:'把雲團拖到不同的地方，讓它長成颱風',ok:'要有溫暖的海水，又不能太靠近赤道，才容易長成颱風。在赤道南邊，這種風暴叫做熱帶氣旋，會反過來轉。',b:{r:'雲團的緯度（中間是赤道）',min:-45,max:45,get(){return E.globe.la},set(v){E.globe.la=v;E.globe.touched=1}}}],
+ enter(k){Object.assign(this,{rot:0,run:0,la:0,gr:0,ang:0,hold:0,q:[]});if(k===1)this.q=[0,1].flatMap(s=>Array.from({length:200},()=>({s,r:Math.sqrt(Math.random())*200+6,a:rnd(0,TAU),w:0})))},
+ go(){if(this.k<2&&!this.run){this.touched=1;this.run=.001}},
+ step(dt){if(this.k===0&&this.run){this.run+=dt;this.rot=TAU*smooth(0,6,this.run);say('看三間房子，誰在原地打轉？');if(this.run>6.4)win()}
+  if(this.k===1&&this.run){this.run+=dt;const f=[Math.sin(20*Math.PI/180),0];this.gr+=dt*.9*f[0];for(const p of this.q){p.w=clamp(.9*f[p.s]*200*200/(p.r*p.r),0,7);p.a+=p.w*dt;p.r-=(30+1700/(p.r+30))*dt;const m=p.s?6:24;if(p.r<m){p.r=rnd(185,204);p.a=rnd(0,TAU)}}if(this.run>5)win()}
+  if(this.k===2){const a=Math.abs(this.la),good=a>=6&&a<=28;this.gr=clamp(this.gr+dt*(good?.45:-.7),0,1);this.ang+=dt*(.4+this.gr*2);say(!this.touched?'雲團現在在赤道上，長不起來。':a<6?'<b>太靠近赤道</b>，空氣轉不起來。':good?(this.gr>.9?'<b>長成颱風了！</b>':'開始轉了，等它長大…'):'<b>海水不夠溫暖</b>，颱風長不大。');if(this.gr>=1)win()}},
+ ball(cx,cy,R,o){circle(cx,cy,R);fs(C.water,C.ink,5);g.save();circle(cx,cy,R-2);g.clip();const P=(lo,la)=>{const l=(lo-150)*Math.PI/180+o,b=la*Math.PI/180;return[Math.cos(b)*Math.sin(l),Math.sin(b),Math.cos(b)*Math.cos(l)]};for(const L of LANDS){const q=[];let any=0;for(let i=0;i<L.length;i+=2){const j=(i+2)%L.length;for(let k=0;k<3;k++){const p=P(lerp(L[i],L[j],k/3),lerp(L[i+1],L[j+1],k/3));if(p[2]>0)any=1;const m=p[2]>0?1:1/(Math.hypot(p[0],p[1])||1);q.push([cx+p[0]*m*R,cy-p[1]*m*R])}}if(any){poly(q,1);fs(C.land,C.ink,2)}}g.restore();return P},
+ draw(){if(this.k===2)return this.grow();fill(C.sky);
+  if(this.k===0){const gx=500,gy=205,R=140,P=this.ball(gx,gy,R,this.rot);line(gx,gy-R-34,gx,gy-R,C.ink,8);line(gx-R,gy,gx+R,gy,C.mag,4);const L=[['北極',90,1],['臺灣',24,.407],['赤道',0,0]];L.forEach(([n,la,f],i)=>{const x=182+i*318,y=590,p=P(121,la),vis=p[2]>-.05;if(vis){const px=gx+p[0]*R,py=gy-p[1]*R;line(px,py,x,y-132,C.mag,4,[4,12]);circle(px,py,11);fs(C.red,'#fff',4)}ground(x,y,125,this.rot*f);
+    const a=this.rot*f;if(a>.02){g.beginPath();g.moveTo(x,y);g.arc(x,y,125,-Math.PI/2,-Math.PI/2-Math.min(a,TAU-.001),true);g.closePath();fs('#a81f6e38')}text(n,x,y+172,34);const t=this.run>5.9?['轉了 1 圈','轉了 0.4 圈','轉了 0 圈'][i]:'';if(t)text(t,x,y+218,34,C.mag)});if(!this.run){text('從天空正上方看三間房子',500,436,28);hand(530,215)}}
+  else{[['臺灣附近的海面',0],['赤道的海面',1]].forEach(([n,s])=>{const x=262+s*476,y=400,f=s?0:1;ground(x,y,212,this.gr*f,{sea:1});g.save();circle(x,y,210);g.clip();g.strokeStyle='#ffffffd0';g.lineWidth=8;g.lineCap='round';g.beginPath();for(const p of this.q)if(p.s===s){const da=clamp(-p.w*.1,-.7,0),r2=p.r+(this.run?14:1),X=(r,a)=>[x+Math.cos(a)*r,y-Math.sin(a)*r];g.moveTo(...X(p.r,p.a));g.lineTo(...X(lerp(p.r,r2,.5),p.a+da/2));g.lineTo(...X(r2,p.a+da))}g.stroke();g.restore();circle(x,y,26);fs(this.run?C.red:'#ffffff80','#fff',4);text('低',x,y+11,30,'#fff','center',null);text(n,x,160,34);text(this.run>2?(s?'直直衝進中間':'轉成漩渦'):s?'地面不打轉':'地面會慢慢打轉',x,672,32,this.run>2?C.mag:C.ink)});if(!this.run)cbtn(500,742,300,88,'放低氣壓下去',0);if(!this.run)hand(540,745)}},
+ grow(){fill('#0d2036');const cx=430,cy=430,R=360;this.ball(cx,cy,R,0);g.save();circle(cx,cy,R-2);g.clip();const Y=a=>cy-Math.sin(a*Math.PI/180)*R;g.fillStyle='#ff9b6a38';g.fillRect(0,Y(28),1000,Y(-28)-Y(28));g.restore();line(cx-R,cy,cx+R,cy,'#ffd7ea',5);text('赤道',cx-R+66,cy-14,30,'#fff','center',C.deep);text('暖海水',cx-R+110,cy+100,26,'#ffd9c4','center','#5a3040');const a=this.la,x=cx+40,y=Y(a);if(this.gr<.98){g.globalAlpha=1-this.gr;for(let i=0;i<6;i++){circle(x+Math.cos(i*1.05)*26,y+Math.sin(i*1.05)*16,20);fs('#eef3f5')}g.globalAlpha=1}if(this.gr>.02){g.save();g.translate(x,y);if(a<0)g.scale(1,-1);const s=70+this.gr*70;g.globalAlpha=this.gr;g.rotate(-this.ang);g.drawImage(TY,-s,-s,s*2,s*2);g.restore()}
+  text(Math.abs(a)<1?'赤道上':`${a>0?'北':'南'}緯 ${Math.abs(Math.round(a))} 度`,880,170,26,'#fff','center',C.deep);const st=Math.abs(a)<6?'轉不起來':Math.abs(a)>28?'海水太冷':this.gr>.9?(a>0?'逆時針轉':'順時針轉'):'開始長大';text(st,880,220,26,'#ffd98a','center',C.deep);if(!this.touched)text('拖雲團',x+150,y-20,30,'#ffd7ea','center',C.deep);hand(x+6,y+8,x+6,y-130)},
+ down(p){if(this.k===0&&p[1]<420){this.go();return 1}if(this.k===1&&(inBox(p,500,742,300,88)||p[1]<620)){this.go();return 1}if(this.k===2&&p[0]<800){const y=430-Math.sin(this.la*Math.PI/180)*360;if(near(p,470,y,150)){this.o=p[1]-y;return 1}}},
+ move(p){if(this.k===2)this.la=clamp(Math.asin(clamp((430-(p[1]-this.o))/360,-1,1))*180/Math.PI,-45,45)},hot(p){return this.k===0?p[1]<420:this.k===1?inBox(p,500,742,300,88):near(p,470,430-Math.sin(this.la*Math.PI/180)*360,150)}};
 
-/* 8 氣壓和海面：每低 1 百帕約升 1 公分；岸邊再加上風吹來的水和潮汐 */
-E.surge={id:'surge',init(){Object.assign(this,{x:190,p:950,tide:0,t0:false,lv:0,fl:0,d:[0,0,0],puff:Array.from({length:44},(_,i)=>({a:rnd(0,TAU),r:rnd(70,205),y:rnd(-26,22),s:rnd(24,46)})),st:Array.from({length:46},()=>[Math.random(),Math.random()])});this.sync();press('#b-tide',false)},
- sync(){const n=$('#r-px'),m=$('#r-pp');n.value=this.x;m.value=this.p;rangeFill(n);rangeFill(m);$('#o-pp').textContent=this.p+' 百帕';m.setAttribute('aria-valuetext',this.p+' 百帕')},
- near(){return Math.exp(-(((700-this.x)/210)**2))},bulge(x){return(1010-this.p)*Math.exp(-(((x-this.x)/170)**2))},pile(x){return(1010-this.p)*1.05*this.near()*smooth(330,700,x)},
- step(dt){this.tide=ease(this.tide,this.t0?60:0,2.4,dt);const L=this.bulge(700)+this.pile(700)+this.tide;this.lv=L;this.fl=ease(this.fl,L>176?1:0,2.2,dt);this.puff.forEach(q=>q.a-=dt*(1.5-q.r/220));this.st.forEach(s=>{s[0]+=dt*1.3;if(s[0]>1)s[0]-=1});
-  if(this.used&&this.bulge(this.x)>45)this.d[0]=1;if(this.x<330&&this.p<975&&this.t0==false&&this.used)this.d[1]=1;if(this.fl>.7)this.d[2]=1;
-  say(this.fl>.5?'<b>海水淹過堤防了</b> 低氣壓、強風把水往岸上推，滿潮又讓海面更高。':this.near()>.5?'<b>靠近岸邊，海面愈來愈高</b> 這就是暴潮。':this.x<330?'<b>颱風還很遠，長浪已經到岸邊了</b> 看看岸邊的浪。':'<b>颱風下面的海面被擠高了</b> 繼續把它拖向岸邊。')},
- surf(x,t){const far=4+(1010-this.p)*.13,l=(1010-this.p)*.13*Math.exp(-(((x-this.x)/190)**2));return 610-this.bulge(x)-this.pile(x)-this.tide-far*Math.sin(x/46-t*2)-l*Math.sin(x/17-t*4.6)*.7},
- draw(){const t=CALM?0:clock,dk=(1010-this.p)/90*this.near();g.fillStyle=C.sky;g.fillRect(0,0,1000,860);g.fillStyle=`rgba(28,43,54,${dk*.35})`;g.fillRect(0,0,1000,860);
-  g.lineCap='round';g.strokeStyle='#33505f';g.lineWidth=4;const wv=this.near(),x0=this.x;g.globalAlpha=.25+wv*.6;g.beginPath();this.st.forEach(s=>{const x=x0-150+s[0]*560,y=265+s[1]*150;if(x<960){g.moveTo(x,y);g.lineTo(x+34+(1010-this.p)*.5,y)}});g.stroke();g.globalAlpha=1;
-  const p=[];for(let x=20;x<=756;x+=6)p.push([x,this.surf(x,t)]);const e=p[p.length-1];g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(this.fl>.03)g.quadraticCurveTo(806,e[1]+6,820,566-40*this.fl),g.lineTo(1000,566-40*this.fl);g.lineTo(1000,860);g.lineTo(20,860);g.closePath();fs(C.water,C.ink,4);
-  poly([[0,810],[420,770],[640,670],[690,608],[734,564],[1000,564],[1000,860],[0,860]],1);fs(C.land,C.ink,3);poly([[690,608],[730,434],[774,434],[806,564],[734,564]],1);fs(C.gray,C.ink,3);text('堤防',752,526,28);
-  [822,900].forEach(x=>{box(x,508,54,56);fs(C.paper,C.ink,3);poly([[x-8,510],[x+27,478],[x+62,510]],1);fs(C.red,C.ink,3);box(x+19,534,16,30);fs('#33505f')});
-  g.setLineDash([12,10]);g.beginPath();g.moveTo(26,610);g.lineTo(688,610);fs(0,'#fff',3);g.setLineDash([]);text('平常的海面',118,646,26);
-  /* 小船跟著海面 */
-  const bx=470,by=this.surf(bx,t),sl=Math.atan2(this.surf(bx+20,t)-this.surf(bx-20,t),40);g.save();g.translate(bx,by);g.rotate(sl);poly([[-44,-16],[44,-16],[28,10],[-28,10]],1);fs(C.mag,C.ink,3);g.beginPath();g.moveTo(0,-16);g.lineTo(0,-74);fs(0,C.ink,5);poly([[5,-72],[40,-26],[5,-26]],1);fs(C.paper,C.ink,3);g.restore();
-  /* 颱風：雲繞著眼轉，前後兩半分開畫 */
-  const s=.72+(1010-this.p)/260,cl=this.puff.map(q=>[x0+Math.cos(q.a)*q.r*s,170+Math.sin(q.a)*q.r*.2*s+q.y,q.s*s,Math.sin(q.a)]).sort((a,b)=>a[3]-b[3]);g.fillStyle='#5f7684';cl.forEach(c=>{circle(c[0],c[1]+6,c[2]);g.fill()});cl.forEach(c=>{circle(c[0],c[1],c[2]*.94);fs(c[3]<0?'#b9c8d0':'#eef3f5')});
-  text('颱風',x0,150,40,C.red);text(`${this.p} 百帕`,x0,196,30,C.red);knob(x0,240,!this.used,26);if(!this.used)text('往岸邊拖',x0,306,34,C.mag);
-  const h=Math.round(this.bulge(x0));arrow(x0,606,x0,612-this.bulge(x0)-6,C.paper,8);text(`+${h} 公分`,clamp(x0,110,640),720,34,C.mag)},
- down(p){if(near(p,this.x,190,150)){this.o=p[0]-this.x;return true}},move(p){this.x=clamp(p[0]-this.o,120,720);this.used=1;this.sync()},hot(p){return near(p,this.x,190,150)}};
+/* ========== 7 轉盤傳球：同一顆球，兩個人看到的不一樣 ========== */
+/* 頭頂俯視的小朋友 */
+const top1=(x,y,a,c)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.ellipse(0,0,44,24,0,0,TAU);fs(c,C.ink,4);circle(0,0,23);fs('#4a3226',C.ink,4);circle(0,-19,6);fs(C.skin,C.ink,3);g.restore()};
+E.bowl={W:.85,F:1.7,steps:[
+ {t:'轉盤沒有轉：點一下，把球丟給朋友',ok:'轉盤沒有轉，球直直飛過去，朋友接到了。',b:{t:'丟球',tap(){E.bowl.go()}}},
+ {t:'轉盤轉起來：再丟一次。你站在旁邊看',ok:'球還是直直飛，是朋友被轉盤帶走了，所以沒接到。',b:{t:'丟球',tap(){E.bowl.go()}}},
+ {t:'換你坐在轉盤上：丟出同樣的球',ok:'坐在轉盤上的人覺得自己沒有動，所以看到球往右邊彎。我們住在會轉的地球上，看風也是這樣！',b:{t:'丟球',tap(){E.bowl.go()}}},
+ {t:'換成地球：讓四面八方的風吹向低氣壓',ok:'吹向低氣壓的風都往右邊偏，沒辦法直直衝進中間，就繞成逆時針的漩渦。北半球的颱風就是這樣。',b:{t:'讓風吹',tap(){E.bowl.go()}}}],
+ enter(k){if(k<2)this.shot=0;Object.assign(this,{th:0,run:0,tr:[],hit:0,want:0});this.air=[0,1].flatMap(s=>Array.from({length:8},(_,i)=>{const a=i*TAU/8+.2;return{s,x:Math.cos(a)*195,y:Math.sin(a)*195,vx:0,vy:0,tr:[]}}))},
+ go(){if(this.run&&this.k<3&&this.run<this.F+.8)return;if(this.k===3&&this.run)return;this.touched=1;this.run=.001;this.th=0;this.tr=[]},
+ step(dt){const on=this.k===1||this.k===2;if(this.k<3){if(on)this.th+=this.W*dt;if(this.run){this.run+=dt;const t=Math.min(this.run,this.F*1.12);this.t=t;if(this.k===0&&this.run>this.F)this.hit=1;if(this.run<this.F*1.12)this.tr.push(this.ball(t));if(this.k===1&&this.run>this.F+.4&&!this.shot)this.want=1;if(this.run>this.F+1)win()}say(this.run?'':this.k===1?'朋友會跟著轉盤移動。':this.k===2?'現在換成坐在轉盤上看：換旁邊的樹在動了。':'')}
+  else if(this.run){this.run+=dt;for(let n=0;n<3;n++){const h=dt/3;for(const p of this.air){const r=Math.hypot(p.x,p.y);if(r<26&&p.s===0||r<14)continue;const f=p.s?2.3:0,ax=-p.x/r*165+f*p.vy-p.vx*1.05,ay=-p.y/r*165-f*p.vx-p.vy*1.05;p.vx+=ax*h;p.vy+=ay*h;p.x+=p.vx*h;p.y+=p.vy*h;p.tr.push([p.x,p.y])}}if(this.run>5.5)win()}},
+ /* 地面座標的球：從中心直直往上；轉盤座標要倒轉回去 */
+ ball(t){const y=t/this.F*285,a=this.k===2?-this.W*t:0;return[-y*Math.sin(a),y*Math.cos(a)]},
+ draw(){if(this.k===3)return this.low();const me=this.k===2,x=500,y=440;fill('#a8c48a');const tr=me?-this.th:0;for(let i=0;i<9;i++){const a=i*TAU/9+.35-tr*1,X=x+Math.cos(a)*455,Y=y+Math.sin(a)*410;if(X>-40&&X<1040){circle(X,Y,46);fs('#4f8a4f',C.ink,4);circle(X-10,Y-10,18);fs('#6aa565')}}
+  const a=me?0:this.th;circle(x,y,345);fs(C.gray,C.ink,5);circle(x,y,330);fs('#f3dfb0',C.ink,3);for(let i=0;i<12;i++){const b=i*TAU/12-a;line(x+Math.cos(b)*70,y+Math.sin(b)*70,x+Math.cos(b)*328,y+Math.sin(b)*328,'#d3b87a',5)}
+  if(this.k&&!CALM)[0,1,2].forEach(i=>{const b=i*TAU/3+.6-a*(me?0:1);if(!me){g.beginPath();g.arc(x,y,338,-b,-b-.4,true);fs(0,C.mag,8)}});
+  const fx=x-Math.sin(a)*285,fy=y-Math.cos(a)*285;if(this.k===1&&this.run>.3){top1(x,y-285,0,'#ffffff60');text('朋友原本在這裡',x+150,y-292,24)}top1(fx,fy,Math.PI-a,C.blue);text('朋友',fx+(this.k===1?-86:86),fy+8,30,C.blue);
+  top1(x,y,-a,C.mag);text(me?'你坐在這裡':'丟球的人',x-150,y+12,30,C.mag);
+  if(this.tr.length>1){const P=this.tr.map(p=>[x+p[0],y-p[1]]);poly(P);g.lineCap=g.lineJoin='round';fs(0,'#fff',16);poly(P);fs(0,C.red,8)}
+  const b=this.tr.length?this.tr[this.tr.length-1]:[0,34],bx=x+b[0],by=y-b[1];circle(bx,by,19);fs('#f0d54e',C.ink,5);
+  if(this.k===0&&this.hit)text('接到了！',x+140,y-190,40,C.mag);if(this.k===1&&this.run>this.F)text('球直直飛',x+110,y-130,36,C.red);if(this.k===2&&this.run>this.F)text('球往右彎',x+185,y-165,40,C.red);
+  if(this.k===1)text('轉盤往這邊轉',190,810,28);
+  if(this.want){this.want=0;this.shot=snap(120,60,760,760)}if(me&&this.run>this.F&&this.shot)photo(this.shot,44,590,170,'站在旁邊看');text(me?'坐在轉盤上看':this.k?'站在旁邊看':'轉盤不轉',150,82,32,C.ink);hand(x+4,y+6)},
+ low(){fill('#2d6d9c');[['假如地球不轉',0],['地球會轉',1]].forEach(([n,s])=>{const x=262+s*476,y=430;circle(x,y,222);fs('#ffffff18','#ffffff70',4);text(n,x,150,36,'#fff','center',C.deep);for(const p of this.air)if(p.s===s){if(p.tr.length>2){g.globalAlpha=.95;poly(p.tr.map(q=>[x+q[0],y-q[1]]));g.lineCap=g.lineJoin='round';fs(0,'#ffd98a',7);g.globalAlpha=1;const v=Math.hypot(p.vx,p.vy)||1;arrow(x+p.x-p.vx/v*26,y-p.y+p.vy/v*26,x+p.x,y-p.y,'#fff',9)}else{const r=195;arrow(x+p.x*1.08,y-p.y*1.08,x+p.x*.82,y-p.y*.82,'#fff',9)}}circle(x,y,30);fs(C.red,'#fff',5);text('低',x,y+12,32,'#fff','center',null);if(this.run>3)text(s?'繞成逆時針的漩渦':'直直衝進中間',x,714,32,'#ffd98a','center',C.deep)});if(!this.run)cbtn(500,742,230,84,'讓風吹',0);if(!this.run)hand(530,745)},
+ down(p){if(this.k<3?near(p,500,440,350):p[1]>100){this.go();return 1}},hot(p){return this.k<3?near(p,500,440,350):inBox(p,500,742,230,84)}};
 
-/* 9 造浪水槽：三種波長的波，長的長得慢、也停得慢 */
-E.wave={id:'wave',init(){Object.assign(this,{on:false,t:0,rest:0,a:[0,0,0],ph:[0,0,0],d:[0,0,0],fan:0,st:Array.from({length:30},()=>[Math.random(),Math.random()])});press('#b-wind',false)},W:[[44,5,.7,.5],[140,20,4,2.6],[350,46,11,13]],
- step(dt){this.W.forEach(([l,m,up,dn],i)=>{this.a[i]=ease(this.a[i],this.on?m:0,1/(this.on?up:dn),dt);this.ph[i]+=dt*Math.sqrt(l)*13/l*TAU/2.6});this.fan+=dt*(this.on?16:0);if(this.on){this.t+=dt;this.rest=0}else if(this.t){this.rest+=dt;if(this.a[2]<2){this.t=0}}this.st.forEach(s=>{s[0]+=dt*1.4;if(s[0]>1)s[0]-=1});
-  if(this.a[0]>3)this.d[0]=1;if(this.a[2]>26)this.d[1]=1;if(!this.on&&this.rest>4&&this.a[2]>12)this.d[2]=1;
-  say(this.on?(this.t<2?'<b>先出現細細的波紋</b>':this.t<7?'<b>波浪愈來愈高、愈來愈長</b> 繼續吹。':'<b>大浪來了</b> 風吹得愈久，浪愈大。'):this.a[2]>8?'<b>風停了，浪還沒停</b> 這種又長又圓的浪可以傳到很遠的地方，叫做長浪。':'<b>水面平平的</b> 按住電風扇，持續吹風。')},
- y(x){return this.W.reduce((s,[l],i)=>s+this.a[i]*Math.sin(x/l*TAU-this.ph[i]),0)},
- draw(){g.fillStyle=C.sky;g.fillRect(0,0,1000,860);box(60,210,880,580,14);fs('#e8f3f5');g.save();g.clip();if(this.on){g.lineCap='round';g.strokeStyle='#8fb0ba';g.lineWidth=5;g.beginPath();this.st.forEach(s=>{const x=250+s[0]*700,y=250+s[1]*170;g.moveTo(x,y);g.lineTo(x+60,y)});g.stroke()}
-  const b=540;g.beginPath();g.moveTo(60,b+this.y(60));for(let x=64;x<=940;x+=4)g.lineTo(x,b+this.y(x));g.lineTo(940,800);g.lineTo(60,800);g.closePath();fs(C.water,C.ink,5);g.restore();
-  const dx=640+this.a[2]*.3*Math.cos(640/350*TAU-this.ph[2]),dy=b+this.y(dx),sl=Math.atan2(this.y(dx+16)-this.y(dx-16),32);g.save();g.translate(dx,dy);g.rotate(sl);g.beginPath();g.ellipse(0,-12,42,24,0,0,TAU);fs('#f0d54e',C.ink,4);circle(30,-44,20);fs('#f0d54e',C.ink,4);poly([[48,-48],[68,-42],[48,-36]],1);fs('#e8973a',C.ink,3);circle(35,-49,3.5);fs(C.ink);g.restore();box(60,210,880,580,14);fs(0,C.ink,7);
-  /* 電風扇 */
-  g.save();g.translate(150,320);circle(0,0,78);fs(this.on?'#fbe3ef':C.paper,C.mag,9);g.rotate(this.fan);for(let i=0;i<3;i++){g.rotate(TAU/3);g.beginPath();g.ellipse(0,-36,16,33,.35,0,TAU);fs(C.blue)}circle(0,0,13);fs(C.ink);g.restore();text(this.on?'吹風中':'按住吹風',150,442,34,C.mag);
-  text(this.t||this.rest?(this.on?`吹了 ${this.t.toFixed(0)} 秒`:`風停了 ${this.rest.toFixed(0)} 秒`):'還沒有風',500,140,44,this.on?C.mag:C.ink);text(`浪高：${'▮'.repeat(1+Math.round(this.a.reduce((s,v)=>s+v,0)/9))}`,500,756,30,C.ink)},
- wind(v){if(v&&!this.on)this.t=0;this.on=v;press('#b-wind',v)},down(p){if(near(p,150,340,125)){this.wind(true);return true}},move(){},up(){this.wind(false)},hot(p){return near(p,150,340,120)}};
+/* ========== 8 暴潮：抽氣 → 颱風靠岸 → 加上強風和滿潮 ========== */
+E.surge={steps:[
+ {t:'按住「抽氣」，讓管子裡的氣壓變低',ok:'管子裡空氣壓得輕，外面空氣壓得重，就把水推進管子裡，連人一起升高 50 公分！',b:{t:'按住抽氣',hold(v){E.surge.suck=v}}},
+ {t:'換到海上：把颱風拖到岸邊',ok:'颱風中心就像抽了氣的管子。颱風走到哪裡，下面的海面就跟著變高。',b:{r:'颱風的位置（右邊是岸邊）',min:170,max:690,get(){return E.surge.x},set(v){E.surge.x=v;E.surge.touched=1}}},
+ {t:'點「強風」和「滿潮」，看堤防擋不擋得住',ok:'低氣壓、強風、滿潮加在一起，海水就淹過堤防。低氣壓和強風讓海面升高，叫做暴潮。',b:[{t:'強風',tap(){E.surge.add('wd')}},{t:'滿潮',tap(){E.surge.add('td')}}]}],
+ enter(k){Object.assign(this,{p:1010,suck:false,x:k===2?690:170,wd:0,td:0,w:0,t:0,fl:0,ft:0});this.puffs=this.puffs||Array.from({length:40},()=>({a:rnd(0,TAU),r:rnd(60,170),y:rnd(-22,18),s:rnd(24,42)}))},
+ add(k){if(this.k!==2)return;this.touched=1;this[k]=1},
+ step(dt){this.puffs.forEach(q=>q.a-=dt*(1.5-q.r/220));if(this.k===0){if(this.suck){this.touched=1;this.p=Math.max(960,this.p-dt*17)}say(this.suck?'管子裡的空氣愈來愈少，水面愈來愈高。':this.touched&&this.p>960?'繼續按住。':'小朋友坐在會浮的板子上，管子下面通到水裡。');if(this.p<=960){this.ft+=dt;if(this.ft>.6)win()}}
+  if(this.k===1){say(this.touched?(this.x>560?'快到岸邊了。':'颱風下面的海面比較高。'):'');if(this.x>650){this.ft+=dt;if(this.ft>.8)win()}}
+  if(this.k===2){this.w=ease(this.w,this.wd,2,dt);this.t=ease(this.t,this.td,2,dt);this.fl=ease(this.fl,this.w>.9&&this.t>.9?1:0,1.6,dt);say(this.wd&&!this.td?'強風把海水往岸上推，還差一點。再加「滿潮」。':this.td&&!this.wd?'滿潮讓海面更高，還差一點。再加「強風」。':'');if(this.fl>.95)win()}},
+ draw(){if(this.k)return this.sea();fill('#d9d3c4');g.fillStyle='#8c7d68';g.fillRect(0,790,1000,80);const up=(1010-this.p)/50*150,wy=600+up*.08,iy=600-up;
+  /* 水槽 */
+  box(90,540,640,256,14);fs('#dcebf0',C.ink,6);g.save();box(93,543,634,250,12);g.clip();g.fillStyle=C.water;g.fillRect(90,wy,640,260);g.restore();
+  /* 管子 */
+  g.fillStyle='#eef7f9';g.fillRect(290,120,240,wy-120);g.fillStyle=C.water;g.fillRect(290,iy,240,760-iy);g.fillStyle='#cfe3e8';box(270,96,280,36,10);fs(C.gray,C.ink,5);line(290,130,290,752,C.ink,8);line(530,130,530,752,C.ink,8);
+  line(240,600,580,600,C.red,5,[14,10]);text('原來的水面',634,644,26,C.red);
+  box(302,iy-22,216,26,8);fs('#d9b27a',C.ink,4);kid(410,iy-22,1.25,{sit:1,wow:this.p<985});
+  if(up>14){arrow(562,598,562,iy,C.mag,9);text(`升高 ${Math.round(up/3)} 公分`,640,510,28,C.mag)}
+  /* 空氣往下壓：箭頭愈長，壓得愈用力 */
+  const k=1-(1010-this.p)/50*.72;[130,205].forEach(x=>arrow(x,440,x,wy-8,C.blue,14));text('外面空氣',168,392,26,C.blue);text('壓得重',168,424,26,C.blue);[322,498].forEach(x=>arrow(x,iy-30-96*k,x,iy-34,C.blue,4+10*k));if(this.p<985)text('壓得輕',410,190,28,C.blue);
+  /* 抽氣機 */
+  g.beginPath();g.moveTo(550,114);g.bezierCurveTo(780,60,860,140,850,330);fs(0,C.ink,16);box(752,330,200,460,14);fs('#efb52e',C.ink,6);digi(852,430,this.p.toFixed(0),'',null,170);text('百帕',852,512,30);cbtn(852,620,176,120,'抽氣',this.suck);if(!this.suck&&!this.touched)hand(860,650,null,null,1);text('氣壓',852,320,28)},
+ surf(x){const h=70*Math.exp(-(((x-this.x)/150)**2)),r=smooth(300,680,x);return 610-h-(this.w*88+this.t*62)*(this.k===2?lerp(.45,1,r):1)-Math.sin(x/40-clock*2)*(4+this.w*5)},
+ sea(){fill(`rgb(${lerp(207,150,this.w)|0},${lerp(227,170,this.w)|0},${lerp(232,180,this.w)|0})`);
+  if(this.w>.05)for(let i=0;i<34;i++){const u=(i*.171+clock*1.3)%1;g.globalAlpha=this.w*.8;line(330+u*420,300+i*37%190,385+u*420,300+i*37%190,'#33505f',4);g.globalAlpha=1}
+  const p=[];for(let x=20;x<=756;x+=6)p.push([x,this.surf(x)]);const e=p[p.length-1];g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(this.fl>.03){g.quadraticCurveTo(806,e[1]+6,820,566-40*this.fl);g.lineTo(1000,566-40*this.fl)}g.lineTo(1000,860);g.lineTo(20,860);g.closePath();fs(C.water,C.ink,4);
+  poly([[0,820],[420,780],[640,680],[690,612],[734,566],[1000,566],[1000,860],[0,860]],1);fs(C.land,C.ink,3);poly([[684,618],[726,432],[776,432],[808,566],[734,566]],1);fs(C.gray,C.ink,4);text('堤防',752,526,28);
+  [824,902].forEach(x=>{box(x,510,54,56);fs(C.paper,C.ink,3);poly([[x-8,512],[x+27,480],[x+62,512]],1);fs(C.red,C.ink,3);box(x+19,536,16,30);fs('#33505f')});
+  if(this.fl>.03){g.globalAlpha=.75*this.fl;g.fillStyle=C.water;g.fillRect(800,566-40*this.fl,174,40*this.fl);g.globalAlpha=1}line(26,610,684,610,C.red,5,[14,10]);text('平常的海面',118,652,26,C.red);
+  const s=.95,x0=this.x,cl=this.puffs.map(q=>[x0+Math.cos(q.a)*q.r*s,190+Math.sin(q.a)*q.r*.2+q.y,q.s,Math.sin(q.a)]).sort((a,b)=>a[3]-b[3]);g.fillStyle='#5f7684';cl.forEach(c=>{circle(c[0],c[1]+6,c[2]);g.fill()});cl.forEach(c=>{circle(c[0],c[1],c[2]*.94);fs(c[3]<0?'#b9c8d0':'#eef3f5')});text('颱風',x0,190,42,C.red);text('低氣壓',x0,232,28,C.red);[-26,26].forEach(j=>arrow(x0+j,300,x0+j,350,C.blue,5));[-230,230].forEach(j=>{if(x0+j>40&&x0+j<940&&this.k===1)arrow(x0+j,270,x0+j,380,C.blue,13)});
+  if(this.k===1){const y=this.surf(x0);arrow(x0,612,x0,y+8,'#fff',9);text('海面變高',Math.min(x0,520),724,32,C.mag);text('壓得輕',x0,392,26,C.blue);[-230,230].forEach(j=>{if(x0+j>70&&x0+j<930)text('壓得重',x0+j,250,26,C.blue)});if(!this.touched)hand(x0+10,250,x0+240,250)}
+  else{[['強風','wd',150],['滿潮','td',360]].forEach(([t,k,x],i)=>{cbtn(x,400,180,92,t,this[k])});if(!this.touched)hand(170,420);
+   /* 加總：三種原因疊起來 */
+   let y=806;box(836,604,120,212,6);fs('#fff',C.ink,4);[[70,C.red,'低氣壓',1],[88,'#33505f','強風',this.w],[62-20,C.blue,'滿潮',this.t]].forEach(([h,c,t,v])=>{const H=h*.98*v;if(H<1)return;y-=H;g.fillStyle=c;g.fillRect(841,y,110,H);if(v>.8)text(t,896,y+H/2+9,24/Math.sqrt(LS),'#fff','center',null)});}},
+ down(p){if(this.k===0&&inBox(p,852,620,176,120)){this.suck=true;return 1}if(this.k===1&&near(p,this.x,200,210)){this.o=p[0]-this.x;return 1}if(this.k===2){if(inBox(p,150,400,180,92))this.add('wd');else if(inBox(p,360,400,180,92))this.add('td');else return 0;return 1}},
+ move(p){if(this.k===1)this.x=clamp(p[0]-this.o,170,690)},up(){this.suck=false},hot(p){return this.k===0?inBox(p,852,620,176,120):this.k===1?near(p,this.x,200,210):inBox(p,150,400,180,92)||inBox(p,360,400,180,92)}};
 
-/* ---------- 控制項 ---------- */
-$('#r-cloud').oninput=e=>E.cloud.set(e.target.value/100);btn('#b-smoke',()=>{E.cloud.smoke=!E.cloud.smoke;E.cloud.sync()});btn('#b-light',()=>{E.cloud.light=!E.cloud.light;E.cloud.sync()});
-btn('#b-more',()=>E.rain.add(6));btn('#b-seed',()=>E.ice.seed(380,250));btn('#b-again',()=>E.ice.again());
-btn('#b-fan',()=>{E.vortex.fan=!E.vortex.fan;press('#b-fan',E.vortex.fan)});btn('#b-ccw',()=>E.vortex.stir(26000));btn('#b-cw',()=>E.vortex.stir(-26000));
-btn('#b-push',()=>E.chair.push(6.5));$('#r-chair').oninput=e=>{E.chair.r=+e.target.value};
-[['#b-b0',0],['#b-b1',1],['#b-b2',-1]].forEach(([b,k])=>btn(b,()=>E.bowl.mode(k)));btn('#b-roll',()=>{const b=E.bowl;b.x=0;b.y=-210;b.throw(0,300)});
-$('#r-globe').oninput=e=>{E.globe.used=1;E.globe.set(+e.target.value)};btn('#b-low',()=>{const q=E.globe;q.low=!q.low;q.fill();press('#b-low',q.low)});btn('#b-turn',()=>{const q=E.globe;q.om=q.om?0:.75;q.fill();press('#b-turn',!!q.om)});
-$('#r-px').oninput=e=>{E.surge.x=+e.target.value;E.surge.used=1;rangeFill(e.target)};$('#r-pp').oninput=e=>{E.surge.p=+e.target.value;E.surge.sync()};btn('#b-tide',()=>{E.surge.t0=!E.surge.t0;press('#b-tide',E.surge.t0)});
-btn('#b-wind',()=>E.wave.wind(!E.wave.on));
-btn('#b-pause',()=>{paused=!paused;press('#b-pause',paused);$('#b-pause').textContent=paused?'繼續':'暫停'});
+/* ========== 9 造浪：吹出大浪 → 停風 → 把海底拉高 → 同一道浪打上兩種海岸 ========== */
+/* 浪花：會往上噴再掉下來的小水珠 */
+const foam={q:[],add(x,y,vx,vy,r,c='#fff'){if(this.q.length<340)this.q.push({x,y,vx,vy,r,t:0,c})},step(dt){for(const p of this.q){p.t+=dt;p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}this.q=this.q.filter(p=>p.t<1.5&&p.y<p.end||p.t<.12)},draw(){for(const p of this.q){circle(p.x,p.y,p.r*(1-p.t*.45));fs('#ffffffe6','#7fb2d2',1.5)}}};
+/* 長浪從左邊傳進來。bed(x) 是海底的高度，lv 是海平面。
+   水愈淺：傳得愈慢（浪愈擠）、浪愈高；高到水深撐不住就碎掉。變高的程度有誇大。 */
+const OM=2.1;
+function swell(bed,lv,A0,t,x0,x1,env){const k0=TAU/330,P=[];let ph=0;for(let x=x0;x<=x1;x+=4){const h=Math.max(4,bed(x)-lv),T=Math.tanh(k0*h*.36),k=k0/Math.sqrt(T);ph+=k*4;let A=A0*(1+2.7*(1-T)),b=0;const lim=.74*h;if(A>lim){b=clamp((A-lim)/A*2.6,0,1);A=lim}const e=env?env(x):1;A*=e;const th=ph-OM*t,c=Math.cos(th),s=clamp(A/lim,0,1),lean=Math.max(0,c)**3*A*1.5*s**4*(1-.55*Math.min(1,b*1.5));P.push({x:x+lean,y:lv-A*(c+.32*s*Math.cos(2*th)),x0:x,th,A,b:b*e,c})}return P}
+function seaFill(P,x0,x1){g.beginPath();P.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.lineTo(P[P.length-1].x,840);g.lineTo(x0,840);g.closePath();fs(C.water,C.ink,4);/* 碎掉的浪，頂端一片白 */for(let i=0;i<P.length;i+=3){const p=P[i];if(p.b>.12&&p.c>.1){const r=5+p.b*9*p.c+3*Math.sin(p.x0*1.7+clock*9);circle(p.x+Math.sin(p.x0)*5,p.y+2+Math.cos(p.x0*2.3)*5,r);fs('#ffffffee')}}}
+const at=(P,x)=>P.reduce((a,p)=>Math.abs(p.x-x)<Math.abs(a.x-x)?p:a,P[0]);
+function duck(x,y,a,s=1){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);oval(0,-12,42,24);fs('#f0d54e',C.ink,4);circle(30,-44,20);fs('#f0d54e',C.ink,4);poly([[48,-48],[68,-42],[48,-36]],1);fs('#e8973a',C.ink,3);circle(35,-49,3.5);fs(C.ink);g.restore()}
+/* 量高度的尺：浪頂和浪底之間 */
+function ruler(x,y0,y1,t,c,side=1){line(x-16,y0,x+16,y0,c,6);line(x-16,y1,x+16,y1,c,6);line(x,y0,x,y1,c,6);text(t,x+side*26,(y0+y1)/2+10,30,c,side>0?'left':'right')}
+E.wave={W:[[46,5,.7,.5],[150,17,3,2.4],[400,62,6,16]],steps:[
+ {t:'按住電風扇，一直吹，看你能把浪吹多高',ok:'風一直吹，細細的波紋就變成又高又長的大浪。在寬廣的海面上，風愈強、吹得愈久，浪就愈大。',b:{t:'按住吹風',hold(v){E.wave.wind(v)}}},
+ {t:'點一下電風扇，把風關掉',ok:'風停了，小波紋很快就不見，又長又圓的浪卻還在。這種浪叫做長浪，可以傳到很遠的海邊。',b:{t:'關掉電風扇',tap(){E.wave.stop()}}},
+ {t:'長浪傳到岸邊了：抓住海底往上拉，讓水變淺',ok:'水變淺，浪就傳得慢，浪和浪的距離變短，浪愈升愈高，最後往前倒下來。風沒有變，是海底的地形讓浪變高！',b:{r:'海底的高度',min:0,max:100,get(){return E.wave.up1*100},set(v){E.wave.lift(v/100);E.wave.touched=1}}},
+ {t:'同一道長浪，打上兩種海岸。兩種都試試看',ok:'緩緩的沙灘，浪在很遠的地方就碎了；陡陡的礁岸，浪到最後一刻才衝上來，很難躲開。海上有颱風時，兩種海邊都不要去。',b:[{t:'緩緩的沙灘',tap(){E.wave.coast(1)}},{t:'陡陡的礁岸',tap(){E.wave.coast(2)}}]}],
+ enter(k){foam.q=[];Object.assign(this,{on:k===1,a:k===1?[5,17,58]:[0,0,0],ph:[0,0,0],rest:0,t:0,rec:0,up1:0,dep:0,held:0,co:0,ct:0,seen:[0,0,0],shot:0,want:0,ws:0,bk:0,lp:0,run:0});this.fan=this.fan||0;this.st=this.st||Array.from({length:34},()=>[Math.random(),Math.random()])},
+ wind(v){if(this.k===0){this.on=v;if(v)this.touched=1}},stop(){if(this.k===1&&this.on){this.on=false;this.touched=1}},
+ coast(c){if(this.k!==3||this.co===c&&this.ct<4)return;this.touched=1;this.co=c;this.ct=0;this.ws=0;this.bk=0;this.lp=0;foam.q=[]},
+ step(dt){foam.step(dt);this.t+=dt;if(this.k<2){this.W.forEach(([l,m,u,d],i)=>{this.a[i]=ease(this.a[i],this.on?m:0,1/(this.on?u:d),dt);this.ph[i]+=dt*Math.sqrt(l)*13/l*TAU/2.4});this.fan+=dt*(this.on?17:0);this.st.forEach(s=>{s[0]+=dt*1.7;if(s[0]>1)s[0]-=1});
+   const P=this.tank();if(this.on&&this.a[2]>18)for(const p of P)if(p.c>.9&&Math.random()<dt*this.a[2]*.045){foam.add(p.x,p.y,rnd(90,300),rnd(-230,-40),rnd(3,8));foam.q[foam.q.length-1].end=p.y+60}
+   if(this.k===0){if(this.on)this.run+=dt;this.rec=Math.max(this.rec,this.a[2]+this.a[1]);say(this.on?(this.a[2]<9?'先出現細細的波紋。':this.a[2]<34?'浪愈來愈高、愈來愈長。':'<b>大浪！</b>小鴨快被甩出去了。'):this.touched?'一停下來浪就變小了，繼續按住吹。':'水面平平的，小鴨很悠閒。');if(this.a[2]>50)win()}
+   else if(!this.on){this.rest+=dt;say('風停了，看水面…');if(this.rest>4)win()}}
+  if(this.k===2){this.dep=ease(this.dep,this.up1,5,dt);const P=this.shelf();this.pt=at(P,720);this.big=Math.max(...P.filter(p=>p.x0>520).map(p=>p.A));this.brk=P.some(p=>p.b>.12);for(const p of P)if(p.b>.12&&p.c>.93&&Math.random()<dt*5){foam.add(p.x,p.y,rnd(60,190),rnd(-190,-40),rnd(4,9));foam.q[foam.q.length-1].end=p.y+70}
+   say(this.dep<.12?'海很深，浪矮矮的、長長的。':this.brk?'<b>浪站不住，碎掉了！</b>':this.dep<.5?'浪開始變慢，靠得愈來愈近。':'<b>浪愈來愈高！</b>再拉高一點。');if(this.brk){this.held+=dt;if(this.held>2.6)win()}}
+  if(this.k===3){if(this.co){this.ct+=dt;const P=this.shore(),z=P[P.length-1],n=Math.floor(z.th/TAU*-1);
+    for(const p of P)if(p.b>.12&&p.c>.93&&Math.random()<dt*(this.co===1?3:7)){foam.add(p.x,p.y,rnd(50,170),rnd(-170,-40),rnd(4,8));foam.q[foam.q.length-1].end=p.y+60}
+    if(n!==this.lp){if(this.lp&&this.ct>4.2){this.ws=1;if(this.co===2){this.bk=Math.max(this.bk,.001);for(let i=0;i<120;i++){foam.add(rnd(676,716),rnd(400,470),rnd(-150,240),-rnd(260,840),rnd(5,15));foam.q[foam.q.length-1].end=rnd(400,470)}if(!this.pic)this.pic=.32}}this.lp=n}
+    this.ws=Math.max(0,this.ws-dt*(this.co===1?.42:.6));if(this.bk)this.bk=Math.min(1,this.bk+dt*.9);
+    if(this.pic){this.pic-=dt;if(this.pic<=0){this.pic=0;this.want=1}}if(this.co===1&&this.ct>6&&this.ct-dt<=6)this.want=1;
+    this.seen[this.co]=Math.max(this.seen[this.co],this.ct);say(this.ct<4.2?'長浪正從外海傳過來…':this.co===1?'浪慢慢變高，<b>很遠就碎了</b>，一排一排白白的。':'浪一路都不高，<b>到岸邊突然衝上來！</b>');
+    if(this.seen[1]>7&&this.seen[2]>8)win();else if(this.ct>8&&this.seen[3-this.co]===0)this.touched=0}else say('今天天氣很好，沒有風。可是遠方海上有颱風。')}},
+ tank(){const P=[];for(let x=20;x<=980;x+=5){let X=x,Y=555,c=0;this.W.forEach(([l],i)=>{const th=x/l*TAU-this.ph[i],a=this.a[i];Y-=a*Math.cos(th);X-=a*.62*Math.sin(th);if(i===2)c=Math.cos(th)});P.push({x:X,y:Y,c})}return P},
+ bed2(){const top=775-this.dep*300;return x=>lerp(775,top,smooth(330,640,x))},
+ /* 接近最高就吸到頂，不會停在差一點點的地方 */
+ lift(v){this.up1=v>.78?1:clamp(v,0,1)},
+ shelf(){return swell(this.bed2(),430,24,this.t,24,1000)},
+ bed3(){return this.co===1?x=>470+330*Math.pow(clamp(1-(x-90)/700,0,1),1.8):x=>x<600?800:lerp(800,470,smooth(590,694,x))},
+ shore(){const F=this.ct*235;return swell(this.bed3(),470,24,this.ct,24,this.co===1?784:690,x=>smooth(F,F-160,x-20))},
+ draw(){if(this.k===2)return this.deep();if(this.k===3)return this.beach();const wild=clamp(this.a[2]/58,0,1)*(this.on?1:.25);fill('#d9e4e6');box(60,150,880,650,14);fs(`rgb(${238-wild*70|0},${247-wild*62|0},${249-wild*56|0})`);g.save();g.clip();if(this.on){g.lineCap='round';g.strokeStyle='#7f9ba8';g.lineWidth=5;g.beginPath();this.st.forEach(s=>{const x=250+s[0]*720,y=190+s[1]*220;g.moveTo(x,y);g.lineTo(x+70+wild*60,y)});g.stroke()}
+  const P=this.tank();g.beginPath();P.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.lineTo(980,820);g.lineTo(20,820);g.closePath();fs(C.water,C.ink,5);if(this.on&&this.a[2]>18)for(let i=0;i<P.length;i+=2){const p=P[i];if(p.c>.72){circle(p.x,p.y+2,4+p.c*7*wild+2*Math.sin(i+clock*8));fs('#fff')}}
+  const d=at(P,610),e=at(P,650),b=at(P,570);duck(d.x,d.y+4,Math.atan2(e.y-b.y,e.x-b.x),1.05);foam.draw();g.restore();box(60,150,880,650,14);fs(0,C.ink,7);
+  if(this.k===0&&this.rec>6){const y=555-this.rec*1.02;line(826,y,936,y,C.red,6);text('最高',880,y-16,28,C.red)}
+  g.save();g.translate(160,262);circle(0,0,86);fs(this.on?'#fbe3ef':C.paper,C.mag,10);g.rotate(this.fan);for(let i=0;i<3;i++){g.rotate(TAU/3);g.beginPath();g.ellipse(0,-40,18,36,.35,0,TAU);fs(C.blue)}circle(0,0,14);fs(C.ink);g.restore();text(this.on?'吹風中':this.k?'關掉了':'電風扇',160,392,32,C.mag);
+  text(this.k===0?(this.run?`吹了 ${this.run.toFixed(0)} 秒`:'水面平平的'):this.on?'風還在吹':`風停了 ${this.rest.toFixed(0)} 秒`,500,108,44,this.on?C.mag:C.ink);if(this.k===1&&this.rest>2.5){text('小波紋：不見了',320,750,30);text('大浪：還在',720,750,30,C.mag)}
+  if(this.k===0){if(!this.touched)hand(170,280,null,null,1)}else hand(170,280)},
+ deep(){fill('#bfe3f2');const B=this.bed2(),P=this.shelf(),top=B(760);seaFill(P,24);const b=[[24,775]];for(let x=30;x<=990;x+=10)b.push([x,B(x)]);b.push([990,850],[24,850]);poly(b,1);fs(C.land,C.ink,5);
+  duck(at(P,300).x,at(P,300).y+4,0,.8);foam.draw();
+  const m=a=>(a*2.05/25).toFixed(1);ruler(80,430-24*1.05,430+24*1.05,'',C.blue);text(`外海的浪 ${m(24)} 公尺`,56,366,28,C.blue,'left');const A=this.big||24;ruler(930,430-A*1.25,430+A*.72,'',C.red,-1);text(`這裡的浪 ${m(A)} 公尺`,948,430-A*1.25-30,28,C.red,'right');
+  if(this.dep>.3&&P.length){const cr=P.filter((p,i)=>i&&i<P.length-1&&p.x<955&&p.c>P[i-1].c&&p.c>=P[i+1].c);if(cr.length>2)[[cr[0],cr[1],C.blue],[cr[cr.length-2],cr[cr.length-1],C.red]].forEach(([p,q,c])=>{const y=235;line(p.x,y-16,p.x,y+16,c,5);line(q.x,y-16,q.x,y+16,c,5);line(p.x,y,q.x,y,c,5)});text('兩個浪的距離',500,195,28)}
+  if(this.dep<.12)text('海很深',560,610,34,'#fff','center',C.deep);const ky=Math.min(top+30,800);circle(700,ky,30);fs('#fff',C.mag,8);arrow(700,ky+4,700,ky-19,C.mag,6);text('海底',790,ky+12,32);hand(704,ky-6,704,ky-270)},
+ beach(){fill('#bfe3f2');circle(905,120,48);fs('#ffd95e',C.ink,4);text('這裡沒有風',745,132,30);const F=this.ct*52,s=this.co===2,P=this.co?this.shore():null;
+  g.save();box(52,52,330,220,8);g.clip();g.fillStyle='#2d6d9c';g.fillRect(40,40,400,300);if(this.co)for(let i=0;i<5;i++){const r=(F+i*44)%232;if(r>40&&r<F+30){circle(130,160,r);fs(0,'#ffffffa0',5)}}poly([[336,40],[314,110],[336,180],[318,290],[400,290],[400,40]],1);fs(C.land,C.ink,3);typhoon(130,160,72,clock*1.2);circle(318,140,9);fs(C.red,'#fff',4);g.restore();box(52,52,330,220,8);fs(0,C.ink,5);text('颱風',130,262,26,'#fff','center',C.deep);text('這裡',300,108,26,'#fff','center',C.deep);
+  if(P){seaFill(P,24);const b=[];const B=this.bed3();for(let x=24;x<=(s?694:790);x+=6)b.push([x,B(x)]);
+   if(s){b.push([688,440],[704,398],[852,392],[866,330],[990,326],[990,850],[24,850]);poly(b,1);fs('#8d8f86',C.ink,5);[[740,470,30],[830,520,38],[760,600,34],[900,430,30],[930,600,42]].forEach(([x,y,r])=>{oval(x,y,r,r*.55);fs('#7b7d75')})}else{b.push([990,404],[990,850],[24,850]);poly(b,1);fs(C.land,C.ink,5)}
+   /* 衝上岸的水 */
+   if(this.ws>0){const w=Math.sin(this.ws*Math.PI);if(s){poly([[694,440],[702,396-46*w],[760+90*w,392-14*w],[770+88*w,393],[706,400]],1);fs(C.water,C.ink,3)}else{poly([[770,478],[782,462-10*w],[790+84*w,468-27*w],[794+88*w,466-27*w],[790,472]],1);fs('#a9d0e6','#fff',4)}}
+   /* 水桶 */
+   if(s){const u=this.bk;g.save();g.translate(lerp(772,610,u),lerp(392,470,u)-Math.sin(u*Math.PI)*190);g.rotate(-u*7);if(u<1){poly([[-20,-42],[20,-42],[15,0],[-15,0]],1);fs(C.mag,C.ink,4);g.beginPath();g.arc(0,-42,20,Math.PI,0);fs(0,C.ink,4)}g.restore();if(u>=1)text('水桶被沖走了',860,470,28,'#fff','center',C.ink)}
+   foam.draw();kid(934,s?326:424,.95,{wow:this.ct>4.2,arm:s&&this.ct>4.6?1:0});if(this.ct>5.4){if(s)text('突然衝上來！',560,330,36,C.red);else text('很遠就碎了',470,340,36,C.red)}}
+  else{g.fillStyle=C.water;g.fillRect(24,470,960,380);line(24,470,980,470,C.ink,4);text('長浪會打上哪一種海岸？',500,400,36)}
+  if(this.want){this.want=0;const n=this.co===1?'緩緩的沙灘':'陡陡的礁岸';this.shot=[snap(330,170,640,480),n,this.co]}
+  if(this.shot&&this.shot[2]!==this.co)photo(this.shot[0],408,56,190,this.shot[1]);
+  [['緩緩的沙灘',1,230],['陡陡的礁岸',2,540]].forEach(([t,c,x])=>cbtn(x,752,280,88,t,this.co===c));const o=this.co?3-this.co:1;if(!this.touched)hand(o===1?250:560,745)},
+ down(p){if(this.k===3){if(inBox(p,230,752,280,88)){this.coast(1);return 1}if(inBox(p,540,752,280,88)){this.coast(2);return 1}return 0}if(this.k===2){if(p[0]>420&&p[1]>450){this.o=p[1]+this.up1*300;return 1}return 0}if(near(p,160,280,150)){this.k?this.stop():this.wind(true);return 1}},
+ move(p){if(this.k===2)this.lift((this.o-p[1])/300)},up(){if(this.k===0)this.wind(false)},
+ hot(p){return this.k===3?inBox(p,230,752,280,88)||inBox(p,540,752,280,88):this.k===2?p[0]>420&&p[1]>450:near(p,160,280,140)}};
 
-/* ---------- 指標：滑鼠、觸控、筆共用 ---------- */
+
+/* ---------- 一次只做一件事：做到了才出現下一步 ---------- */
+const cue=$('#cue'),strip=h=>h.replace(/<[^>]+>/g,'');
+function win(){if(cur.quiz||cur.ok[cur.k])return;cur.ok[cur.k]=1;S.done=S.done||{};S.done[cur.id+cur.k]=1;save();showCue();showSteps()}
+function setStep(k){cur.k=k;cur.touched=0;cur.live='';cur.ok[k]=0;held=false;cur.up&&cur.up([-999,-999]);cur.enter(k);showCue();showSteps()}
+function showCue(){
+  cue.hidden=!!cur.quiz;if(cur.quiz)return;
+  const lock=S.pre[cur.id]==null,k=cur.k,n=cur.steps.length,done=cur.ok[k];
+  cue.classList.toggle('done',!!done&&!lock);
+  $('#cue-n').textContent=lock?'先猜猜看':done?'做到了！':`第 ${k+1} 步，共 ${n} 步`;
+  $('#cue-t').textContent=lock?'選一個猜想，實驗就會打開。':done?cur.steps[k].ok:cur.steps[k].t;
+  $('#cue-live').innerHTML='';cur.shown='';
+  $('#cue-next').hidden=lock?!matchMedia('(max-width:900px)').matches:!done;$('#cue-again').hidden=lock||!done;
+  $('#cue-next').textContent=lock?'去猜猜看':k<n-1?'下一步':'回去對答案';
+}
+const toPre=()=>$(`[data-pre="${cur.id}"]`).scrollIntoView({block:'start',behavior:CALM?'auto':'smooth'});
+$('#cue-next').onclick=()=>{if(S.pre[cur.id]==null)return toPre();if(cur.k<cur.steps.length-1){setStep(cur.k+1);return}S['see_'+cur.id]=1;save();drawPre($(`[data-pre="${cur.id}"]`));toPre()};
+$('#cue-again').onclick=()=>setStep(cur.k);
+/* 右邊的步驟清單：現在這一步附上按鈕或滑桿，鍵盤也能操作 */
+function showSteps(){
+  const o=$('#steps-'+cur.id);if(!o)return;o.innerHTML='';cur.range=null;
+  cur.steps.forEach((s,i)=>{
+    const now=i===cur.k,li=el('li',{class:(now?'now':'')+(S.done&&S.done[cur.id+i]?' ok':'')});
+    const b=el('button',{type:'button',class:'step'},s.t);if(now)b.setAttribute('aria-current','step');b.onclick=()=>setStep(i);li.append(b);
+    if(now&&s.b){const w=el('div',{class:'row'});[].concat(s.b).forEach(c=>w.append(control(c)));li.append(w)}
+    o.append(li);
+  });
+}
+function control(c){
+  if(c.r){const w=el('label',{class:'rng'},c.r),r=el('input',{type:'range',min:c.min,max:c.max,step:1});r.value=c.get();rangeFill(r);r.oninput=()=>c.set(+r.value);w.append(r);cur.range=[r,c];return w}
+  const b=el('button',{type:'button',class:'act'},c.t);
+  if(c.tap)b.onclick=()=>c.tap();
+  else{const on=()=>{c.hold(true);b.classList.add('down')},off=()=>{c.hold(false);b.classList.remove('down')};
+    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);on()};b.onpointerup=b.onpointercancel=off;
+    b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();on()}};b.onkeyup=b.onblur=off;b.oncontextmenu=e=>e.preventDefault()}
+  return b;
+}
+
+/* ---------- 指標 ---------- */
 let held=false;
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*860]};
-cv.onpointerdown=e=>{if(cur.quiz)return;held=!!cur.down(pt(e));if(held){cv.setPointerCapture(e.pointerId);cv.classList.add('held')}};
-cv.onpointermove=e=>{if(held)cur.move(pt(e));else cv.classList.toggle('hot',!cur.quiz&&!!cur.hot(pt(e)))};
-cv.onpointerup=cv.onpointercancel=e=>{if(held&&cur.up)cur.up(pt(e));held=false;cv.classList.remove('held')};
+const free=()=>cur&&!cur.quiz&&S.pre[cur.id]!=null;
+cv.onpointerdown=e=>{if(!free()||!cur.down)return;if(cur.down(pt(e))){held=true;cur.touched=1;cv.setPointerCapture(e.pointerId);cv.classList.add('held');e.preventDefault()}};
+cv.onpointermove=e=>{if(!free())return;const p=pt(e);if(held)cur.move&&cur.move(p);else cv.classList.toggle('hot',!!(cur.hot&&cur.hot(p)))};
+cv.onpointerup=cv.onpointercancel=e=>{if(!held)return;held=false;cv.classList.remove('held');cur.up&&cur.up(pt(e))};
+cv.oncontextmenu=e=>e.preventDefault();
 
-/* ---------- 主迴圈：畫面藏起來時瀏覽器會自動停 ---------- */
+/* ---------- 主迴圈 ---------- */
 let last=0;
-function frame(t){const dt=clamp((t-last)/1000,0,.05);last=t;if(cur&&cv.width>1){const lock=!cur.quiz&&S.pre[cur.id]==null;if(!paused&&!lock){clock+=dt;cur.step(dt)}g.setTransform(K,0,0,K,0,0);g.save();g.beginPath();g.rect(26,26,948,808);g.clip();cur.draw();g.restore();if(!cur.quiz)ticks()}requestAnimationFrame(frame)}
-function ticks(){S.done=S.done||{};cur.d.forEach((v,i)=>{const k=cur.id+i;if(v&&!S.done[k]){S.done[k]=1;save()}});$$(`#st-${cur.id} .tasks li`).forEach((l,i)=>l.classList.toggle('ok',!!S.done[cur.id+i]))}
-/* 測驗頁的背景：會自己轉的霧氣漩渦 */
-E.quiz={quiz:1,id:'quiz',init(){},step(dt){const v=E.vortex;v.fan=true;v.used=1;if(v.G<24000)v.stir(9000*dt);v.step(dt)},draw(){E.vortex.draw()}};
+function frame(t){
+  const dt=clamp((t-last)/1000,0,.05);last=t;
+  if(cur&&cv.width>1){
+    if(!paused&&(cur.quiz||free())){clock+=dt;cur.step(dt)}
+    g.setTransform(K,0,0,K,0,0);g.save();g.beginPath();g.rect(26,26,948,808);g.clip();cur.draw();g.restore();
+    if(!cur.quiz&&!cur.ok[cur.k]&&cur.live!==cur.shown&&free()){cur.shown=cur.live;$('#cue-live').innerHTML=cur.live||''}
+    if(cur.range&&document.activeElement!==cur.range[0]){const[r,c]=cur.range,v=Math.round(c.get());if(+r.value!==v){r.value=v;rangeFill(r)}}
+    if(cur.range)cur.range[0].setAttribute('aria-valuetext',strip(cur.live||cur.range[0].value));
+  }
+  requestAnimationFrame(frame);
+}
+$('#b-pause').onclick=e=>{paused=!paused;e.target.setAttribute('aria-pressed',paused);e.target.textContent=paused?'繼續':'暫停'};
+E.quiz={quiz:1,ok:[1],k:0,touched:1,step(dt){const v=E.vortex;v.step(dt)},draw(){fill('#c9d6da');E.vortex.tank()}};
 
-const NAV=[['cloud','造雲'],['rain','雨滴'],['ice','過冷水'],['vortex','漩渦'],['chair','旋轉椅'],['bowl','大碗'],['globe','地球'],['surge','暴潮'],['wave','造浪'],['quiz','測驗']];
+const NAV=[['cloud','造雲'],['rain','雨滴'],['ice','過冷水'],['vortex','漩渦'],['chair','旋轉椅'],['bowl','轉盤'],['globe','地球'],['surge','暴潮'],['wave','造浪'],['quiz','測驗']];
 $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
-function go(){const h=location.hash.slice(1),i=Math.max(0,NAV.findIndex(n=>n[0]===h)),id=NAV[i][0],ch=!cur||cur.id!==id;held=false;NAV.forEach(n=>{$('#st-'+n[0]).hidden=n[0]!==id});$$('#nav a').forEach((a,k)=>k===i?(a.setAttribute('aria-current','page'),a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.offsetLeft-60})):a.removeAttribute('aria-current'));
- const n=NAV[i+1];$('#nxt').hidden=!n;if(n){$('#nxt').href='#'+n[0];$('#nxt').textContent='下一個實驗：'+n[1]}
- if(ch){const first=!cur;cur=E[id];cur.id=id;if(cur.quiz){E.vortex.init();E.vortex.stir(26000)}else cur.init();if(cur.quiz){cv.removeAttribute('data-lock');cv.classList.remove('locked');cv.inert=false}else cv.dataset.lock=id;cv.setAttribute('aria-label',$('#st-'+id+' h2').textContent+' 實驗畫面，可以用下面的按鈕和滑桿操作');if(!first)scrollTo({top:0,behavior:'instant'})}drawAllPre()}
-function onReset(){paused=false;press('#b-pause',false);$('#b-pause').textContent='暫停';$$('details').forEach(d=>d.open=false);$$('.tasks li').forEach(l=>l.classList.remove('ok'));Object.values(E).forEach(e=>{e.used=0;if(!e.quiz)e.init()});cur=null;location.hash='cloud';go()}
+function go(){
+  const h=location.hash.slice(1),i=Math.max(0,NAV.findIndex(n=>n[0]===h)),id=NAV[i][0],ch=!cur||cur.id!==id;
+  NAV.forEach(n=>{$('#st-'+n[0]).hidden=n[0]!==id});
+  $$('#nav a').forEach((a,k)=>k===i?(a.setAttribute('aria-current','page'),a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.offsetLeft-60})):a.removeAttribute('aria-current'));
+  const n=NAV[i+1];$('#nxt').hidden=!n;if(n){$('#nxt').href='#'+n[0];$('#nxt').textContent='下一個實驗：'+n[1]}
+  if(!ch)return;
+  const first=!cur;held=false;cur=E[id];cur.id=id;
+  if(cur.quiz){const v=E.vortex;v.k=1;v.enter(1);v.stir(26000);v.fan=1;v.touched=1;v.ok=v.ok||[];cv.removeAttribute('data-lock');cv.classList.remove('locked');cv.inert=false;showCue()}
+  else{cv.dataset.lock=id;cur.ok=[];setStep(0)}
+  cv.setAttribute('aria-label',$('#st-'+id+' h2').textContent+' 實驗畫面，可以用步驟清單裡的按鈕和滑桿操作');
+  if(!first)scrollTo({top:0,behavior:'instant'});
+  drawAllPre();
+}
+/* 選好猜想，提示列馬上換成第一步 */
+document.addEventListener('click',e=>{if(cur&&!cur.quiz&&e.target.closest('.pre-o'))showCue()});
+function onReset(){paused=false;$$('.steps').forEach(o=>o.innerHTML='');$('#b-pause').setAttribute('aria-pressed',false);$('#b-pause').textContent='暫停';cur=null;if(location.hash&&location.hash!=='#cloud')location.hash='cloud';else go()}
 /* 外框刻度 */
 {let s='';for(let i=1;i<41;i++)s+=[14,834].map(y=>`<rect x="${i*1000/42}" y="${y}" width="${1000/42}" height="12" fill="${i%2?C.ink:'#fff'}"/>`).join('');for(let i=0;i<30;i++)s+=[14,974].map(x=>`<rect x="${x}" y="${26+i*26.93}" width="12" height="26.93" fill="${i%2?C.ink:'#fff'}"/>`).join('');$('#frame').innerHTML=s+`<rect x="14" y="14" width="972" height="832" fill="none" stroke="${C.ink}" stroke-width="2"/><rect x="26" y="26" width="948" height="808" fill="none" stroke="${C.ink}" stroke-width="2"/>`}
 go();addEventListener('hashchange',go);requestAnimationFrame(frame);

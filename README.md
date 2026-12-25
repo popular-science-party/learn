@@ -20,6 +20,7 @@ learn/
 │  ├─ biology/          生物
 │  └─ earth/            地球科學
 │     ├─ mountain-water.html  山上的水：六年級大氣中的水
+│     ├─ typhoon-lab.html  颱風實驗室：九個可以動手做的颱風實驗（六年級延伸）
 │     └─ weather-map.html  讀天氣圖：六年級天氣圖、鋒面與颱風（真實圖檔放在 weather-map-img/）
 └─ junior/              國中（學科分法同上）
    └─ biology/
@@ -41,4 +42,5 @@ learn/
 | 國小 | 物理 | 熱怎麼走：六年級熱對物質的影響 | https://popular-science-party.github.io/learn/elementary/physics/heat-transfer.html |
 | 國小 | 地球科學 | 山上的水：六年級大氣中的水 | https://popular-science-party.github.io/learn/elementary/earth/mountain-water.html |
 | 國小 | 地球科學 | 讀天氣圖：六年級天氣圖、鋒面與颱風 | https://popular-science-party.github.io/learn/elementary/earth/weather-map.html |
+| 國小 | 地球科學 | 颱風實驗室：九個可以動手做的颱風實驗（六年級延伸） | https://popular-science-party.github.io/learn/elementary/earth/typhoon-lab.html |
 | 國中 | 生物 | 國中生物科學圖鑑（Ch 1–5 全冊 18 單元） | https://popular-science-party.github.io/learn/junior/biology/bio-atlas-ch1-5.html |

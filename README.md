@@ -36,7 +36,7 @@ learn/
 | 年級 | 學科 | 網頁 | 網址 |
 |---|---|---|---|
 | 國小 | 化學 | 燃燒與氧氣：防災實驗手冊 | https://popular-science-party.github.io/learn/elementary/chemistry/combustion-lab.html |
-| 國小 | 化學 | 快火與慢鏽：五年級燃燒與生鏽單元課程（10 站） | https://popular-science-party.github.io/learn/elementary/chemistry/combustion-and-rust.html |
+| 國小 | 化學 | 快火與慢鏽：五年級燃燒與生鏽單元課程（12 站，含氧氣與生鏽的研究史） | https://popular-science-party.github.io/learn/elementary/chemistry/combustion-and-rust.html |
 | 國小 | 物理 | 電磁鐵：如何增加電磁鐵的磁力 | https://popular-science-party.github.io/learn/elementary/physics/electromagnet-lab.html |
 | 國小 | 物理 | 奇妙的電磁世界：六年級單元課程流程（14 站） | https://popular-science-party.github.io/learn/elementary/physics/electromagnetic-world.html |
 | 國小 | 物理 | 熱怎麼走：六年級熱對物質的影響 | https://popular-science-party.github.io/learn/elementary/physics/heat-transfer.html |

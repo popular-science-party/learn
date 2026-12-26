@@ -68,6 +68,15 @@ main:focus{outline:0}
 .hb.how a:hover{background:#bfd8e7}
 .ev{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
 .ev li::before{content:"☐ "}.ev li.on{color:#8fe0b4;font-weight:700}.ev li.on::before{content:"☑ "}
+.sci{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border-radius:6px}
+.sci li{padding:.8rem 1.1rem}.sci li+li{border-left:1px solid var(--line)}
+.sci time{display:block;color:var(--oxy);font-weight:900;font-size:1.3rem;line-height:1.3}
+.sci h4{margin:.1rem 0 .3rem;font-size:1.15rem}.sci h4 span{font-weight:400;font-size:.88rem;color:var(--mid)}
+.sci p+p{margin-top:.3rem}
+@media(min-width:760px){#ps1{min-height:44vh}}
+.facts{margin:0;padding:0;list-style:none}.facts li{padding:.6rem 0}.facts li+li{border-top:1px solid var(--line)}.facts b{display:block;font-size:1.1rem}
+.sci.duo{grid-template-columns:repeat(2,1fr)}
+@media(max-width:759px){.sci,.sci.duo{grid-template-columns:1fr}.sci li+li{border-left:0;border-top:1px solid var(--line)}}
 .more{border-top:3px solid var(--accent);padding-top:.8rem}
 .more summary{font-size:1.3rem;font-weight:900;cursor:pointer;min-height:44px}
 .more[open] summary{margin-bottom:.5rem}
@@ -194,7 +203,7 @@ input[type=range]{height:2.6rem}
 .ask2{text-align:left;background:var(--paper);border-radius:6px;padding:.7rem 1.2rem}
 .bar{position:sticky;bottom:0;z-index:4;background:var(--steel);display:flex;gap:.8rem;align-items:center;padding:.5rem 0 .6rem;margin-top:auto!important}
 .steps{display:flex;gap:.4rem;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
-.steps button{min-height:3.1rem;min-width:3.4rem;padding:.3rem .95rem;border:2px solid var(--line);background:var(--paper);border-radius:5px;white-space:nowrap}
+.steps button{flex:none;min-height:3.1rem;min-width:3.4rem;padding:.3rem .95rem;border:2px solid var(--line);background:var(--paper);border-radius:5px;white-space:nowrap}
 .steps [aria-current]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
 .steps .new{border-color:var(--ok);color:var(--ok);font-weight:700}
 .bar>.btn{white-space:nowrap}
@@ -288,7 +297,7 @@ function sorter(el,bins,items){
     const w=$('.why',row);w.hidden=false;w.innerHTML=ok?`<span class="good">正確。</span>${it.w}`:`<span class="bad">再想想。</span>${it.h||'想一想它改變了哪一個條件。'}`});
 }
 /* 把每一站拆成一個畫面一個步驟 */
-const EX={air:['公平比較'],know:['科學家的疑問'],oxy:['三個瓶子','占多少'],fire:['滅火','火災種類','油鍋起火'],save:['選方法'],both:['變重變輕']};
+const EX={air:['公平比較'],hist:['燃素說','三位科學家','後來呢'],oxy:['三個瓶子','占多少'],fire:['滅火','火災種類','油鍋起火'],save:['選方法'],rhist:['兩位研究者','防鏽故事'],both:['變重變輕']};
 let PS=[],PI=0,back=false;
 function pane(i){PI=i;PS.forEach((q,j)=>q[1].classList.toggle('on',i===j));$$('.steps button').forEach((b,j)=>{j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');if(j===i){b.classList.remove('new');b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-60}});
  const e=$('#nx');if(e){const n=e.dataset.n;e.textContent=i<PS.length-1?'下一步':n?'下一站：'+S[n].n:'返回總圖'}const v=$('#pv');if(v)v.disabled=!i&&!v.dataset.p}
@@ -350,15 +359,38 @@ know:{n:'再罩一次',st:1,q:'杯子裡明明還有空氣，為什麼火還是�
 ${predict('一個杯子裝著新鮮空氣，一個杯子剛剛燒過蠟燭。同時罩住兩支新蠟燭，會怎樣？',['兩支燒得一樣久','燒過的杯子裡先熄滅','燒過的杯子裡一直燒'],1,'燒過的杯子裡，新蠟燭幾乎一罩就熄滅。')}
 <div class="gate" hidden><div class="stage">${evid(['同時罩上兩個杯子，比較熄滅的時間'])}<svg id="ks" viewBox="0 0 600 280" role="img" aria-label="新鮮空氣和燒過的空氣的比較"></svg><p class="read" id="kr" aria-live="polite">兩支新蠟燭都點燃了，杯子還沒有罩上。</p><div class="opts"><button class="btn" id="kg">同時罩上</button></div></div>
 ${infer('兩支蠟燭都是新的，杯子也一樣大，杯子裡也都有氣體。可以推論出什麼？',['燃燒用掉了空氣中的某個物質','燒過的杯子裡沒有任何氣體','新的蠟燭壞掉了'],0,'杯子裡還有氣體，蠟燭也是新的。那是少了什麼？','這個物質叫什麼名字？看看科學家怎麼找到它。')}</div>
-${more('科學家的疑問：金屬燒過以後，會變輕嗎？',`<p>三百年前，許多科學家相信：東西能燃燒，是因為裡面藏著「燃素」，燒的時候燃素會跑掉。如果真是這樣，金屬燒過以後應該怎麼變？先選，再加熱看看。</p><div class="seg" id="wp" role="group" aria-label="燒過以後的重量"><button aria-pressed="false" data-v="0">變輕</button><button aria-pressed="false" data-v="1">不變</button><button aria-pressed="false" data-v="2">變重</button></div><div class="stage"><svg id="ws" viewBox="0 0 600 230" role="img" aria-label="加熱前後的天平"></svg><div class="opts"><button class="btn" id="wg" disabled>加熱左邊的金屬</button></div><p class="read" id="wr" aria-live="polite"></p></div><div id="wx" hidden><p>金屬變重了，表示不是有東西跑掉，而是有東西加進來。法國科學家拉瓦節在密閉的容器裡反覆秤重，發現燃燒會用掉大約五分之一的空氣。他把這種氣體命名為<strong>氧氣（O₂）</strong>。</p><p>想看故事版：LIS《燃燒東西軍》<a href="https://www.youtube.com/watch?v=FSBZn6e5GqI" target="_blank" rel="noopener">上集</a>、<a href="https://www.youtube.com/watch?v=Dh-51zPyFRc" target="_blank" rel="noopener">下集</a></p></div>`)}
 ${line('know')}`,
 init(){let t=0,run=null,on=false;const end=[8,1.5];
  const draw=()=>{$('#ks').innerHTML=[160,440].map((x,i)=>{const live=!on||t<end[i],left=on?Math.max(.4,1-t/end[i]):1,y=on?0:-72;return `<path d="M${x-120} 252h240" stroke="#8ba0a9" stroke-width="4"/><rect x="${x-14}" y="188" width="28" height="62" rx="3" fill="#e9eef0"/><path d="M${x} 188v-9" stroke="#8ba0a9" stroke-width="3"/>${live?flame(x,183,.8*left):smoke(x,174)}<path transform="translate(0 ${y})" d="M${x-62} 250V122q0-20 20-20h84q20 0 20 20V250" fill="${i?'#b9c7cd':'#6fc0f0'}" fill-opacity=".2" stroke="#d7edf9" stroke-width="3"/><text x="${x}" y="276" fill="#fff" font-size="18" text-anchor="middle">${i?'剛燒過蠟燭的杯子':'裝新鮮空氣的杯子'}</text>`}).join('')};draw();
  $('#kg').onclick=()=>{if(on&&t>=10){on=false;t=0;draw();$('#kg').textContent='同時罩上';$('#kr').textContent='換上兩支新蠟燭，可以再做一次。';return}
-  on=true;t=0;$('#kg').disabled=true;clearInterval(run);run=every(()=>{t+=.25;draw();$('#kr').textContent=`經過 ${Math.floor(t)} 秒`;if(t>=10){clearInterval(run);$('#kg').disabled=false;$('#kg').textContent='再做一次';$('#kr').textContent='新鮮空氣：約 8 秒熄滅。燒過的空氣：不到 2 秒就熄滅。';if(mark(0))found()}},100)};
- let h=0;const bal=a=>{$('#ws').innerHTML=`<path d="M300 200V60M250 204h100" stroke="#d7edf9" stroke-width="8" stroke-linecap="round"/><g transform="rotate(${a} 300 60)"><path d="M140 60h320" stroke="#d7edf9" stroke-width="7" stroke-linecap="round"/>${[140,460].map((x,i)=>`<g transform="rotate(${-a} ${x} 60)"><path d="M${x} 60 ${x-46} 120h92Z" fill="none" stroke="#8ba0a9" stroke-width="3"/><path d="M${x-54} 120h108q-10 22-54 22t-54-22Z" fill="#8ba0a9"/><path d="M${x-28} 120l8-24h40l8 24Z" fill="${!i&&h?'#e4dccb':'#b4c0c6'}"/></g>`).join('')}</g><text x="140" y="222" fill="#fff" font-size="17" text-anchor="middle">${h?'燒過的金屬':'金屬'}</text><text x="460" y="222" fill="#fff" font-size="17" text-anchor="middle">沒燒過的金屬</text>`};bal(0);
- $('#wp').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#wp button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#wg').disabled=false};
- $('#wg').onclick=()=>{h=1;bal(-9);$('#wr').textContent='左邊沉下去了：燒過的金屬變重！';$('#wx').hidden=false}}},
+  on=true;t=0;$('#kg').disabled=true;clearInterval(run);run=every(()=>{t+=.25;draw();$('#kr').textContent=`經過 ${Math.floor(t)} 秒`;if(t>=10){clearInterval(run);$('#kg').disabled=false;$('#kg').textContent='再做一次';$('#kr').textContent='新鮮空氣：約 8 秒熄滅。燒過的空氣：不到 2 秒就熄滅。';if(mark(0))found()}},100)};}},
+
+hist:{n:'尋找氧氣',st:1,r:2,q:'科學家怎麼找到這個看不見的物質？',tag:'進一步追問',c:'#6fc0f0',html:()=>`${head('hist','燃素說聽起來很有道理。不過，科學家不只看火焰，還會拿出天平來秤。')}
+${more('三百年前的答案：東西裡面藏著「燃素」',`<p class="lead">那時候還沒有人知道氧氣。許多科學家相信，能燃燒的東西裡都藏著「燃素」，燃燒就是燃素跑出來。先用這個想法解釋看看。</p><div class="stage"><svg id="ps1" viewBox="0 0 600 260" role="img" aria-label="燃素說對燃燒的解釋"></svg>${seg('px','用燃素說來解釋',['木頭燒成灰','木炭快燒光','罩住的蠟燭熄滅'],0)}<p id="pt" class="read" aria-live="polite"></p><p class="note">黃色小點代表想像中的「燃素」。</p></div>`)}
+${predict('把金屬放在空氣中加熱，直到表面變成粉末。和加熱前比，會變輕還是變重？',['變輕','不變','變重'],2,'金屬燒過以後變重了。如果燃素跑掉，應該變輕才對，燃素說很難解釋這個結果。')}
+<div class="gate" hidden><div class="stage">${evid(['秤一秤燒過的金屬','密閉加熱，看空氣有沒有變少','再加熱紅色粉末，看會放出什麼'])}<svg id="hs1" viewBox="0 0 600 290" role="img" aria-label="拉瓦節的實驗裝置"></svg><p class="read" id="ht1" aria-live="polite"></p>${seg('hx','拉瓦節的三個實驗',['秤金屬','密閉加熱水銀','再加熱粉末'],0)}<div class="opts"><button class="btn" id="hg"></button></div><p class="note">水銀有毒，加熱更危險。這個歷史實驗只能用模擬來看，不可以自己做。</p></div>
+${infer('金屬變重，密閉容器裡的空氣變少；再加熱粉末，又放出差不多一樣多的氣體。可以推論出什麼？',['金屬和空氣中的某種氣體結合了','金屬裡的燃素跑掉了','火焰有重量，跑進了金屬裡'],0,'這個說法能同時解釋「金屬變重」和「空氣變少」嗎？','拉瓦節後來把這種氣體取名為<strong>氧</strong>。可是，最早收集到它的人是拉瓦節嗎？')}</div>
+${more('是誰發現了氧氣？',`<ol class="sci"><li><time>約 1771 年</time><h4>舍勒 <span>Scheele，瑞典</span></h4><p>加熱幾種藥品，收集到能讓蠟燭燒得更亮的氣體。</p><p>稱它為「火空氣」，書到 1777 年才出版。</p></li><li><time>1774 年</time><h4>普利斯特里 <span>Priestley，英國</span></h4><p>用大透鏡聚集陽光，加熱紅色粉末，也收集到這種氣體，隔年就發表。</p><p>相信燃素說，稱它為「脫燃素空氣」。</p></li><li><time>1775 年起</time><h4>拉瓦節 <span>Lavoisier，法國</span></h4><p>聽過普利斯特里的實驗後，反覆秤重、測量氣體，說明燃燒是物質和這種氣體結合。</p><p>替它取名為「氧」。</p></li></ol><div id="who"></div><p><strong>討論：</strong>如果「發現氧氣」只能頒獎給一個人，你會選誰？理由是什麼？這題沒有標準答案。</p>`)}
+${more('後來呢？',`<ul class="facts"><li><b>同樣的證據，也會有不同的看法</b>普利斯特里親手做出了氧氣，卻到 1804 年過世時都還相信燃素說。</li><li><b>拉瓦節也有猜錯的地方</b>拉瓦節以為酸裡面一定有氧，所以取的名字 oxygen，原意是「產生酸的東西」。後來才發現，鹽酸裡並沒有氧。</li><li><b>重要的實驗夥伴</b>瑪麗安・拉瓦節（Marie-Anne Lavoisier）一起做研究、畫出精細的器材圖，還把英文的科學文章翻譯成法文。</li><li><b>「氧」以前寫作「養」</b>一百多年前的中文書把它叫作「養氣」，意思是滋養生命的氣體，後來才寫成「氧」。</li></ul><p>想看故事版：LIS《燃燒東西軍》<a href="https://www.youtube.com/watch?v=FSBZn6e5GqI" target="_blank" rel="noopener">上集</a>、<a href="https://www.youtube.com/watch?v=Dh-51zPyFRc" target="_blank" rel="noopener">下集</a></p>`)}
+${line('hist',[`燃素說認為：燃燒時，燃素會（${bl('跑出來')}）`,`金屬燒過會（${bl('變重')}），因為和空氣中的（${bl('氧')}）結合了`])}`,
+init(){
+ const dots=a=>a.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffd978"/>`).join(''),T=(x,y,t,c='#fff')=>`<text x="${x}" y="${y}" fill="${c}" font-size="18" text-anchor="middle">${t}</text>`;
+ const PX=[['木頭裡的燃素跑光了，只剩下輕輕的灰。說得通！',`<rect x="80" y="180" width="150" height="34" rx="8" fill="#a8743f"/>${flame(155,184,1.8)}${dots([[100,197],[130,204],[180,196],[212,203],[95,130],[215,120],[118,72],[195,62],[155,40]])}<path d="M400 214q50-34 110 0Z" fill="#b9c7cd"/>${T(155,246,'燃燒中的木頭')}${T(455,246,'剩下的灰')}`],
+ ['木炭幾乎全是燃素，所以燒完剩下的灰很少。說得通！',`<g fill="#3b4a51" stroke="#71868f" stroke-width="2"><path d="m90 214 14-44 50-6 22 30-12 20Z"/><path d="m170 214 10-40 46-4 14 44Z"/></g>${flame(160,176,1.5)}${dots([[112,196],[132,186],[150,200],[190,196],[210,188],[222,204],[90,120],[225,112],[160,66]])}<path d="M425 214q30-14 60 0Z" fill="#b9c7cd"/>${T(160,246,'燃燒中的木炭')}${T(455,246,'剩下的灰')}`],
+ ['杯子裡的空氣裝滿了燃素，再也裝不下，火就熄了。說得通！',`<rect x="286" y="140" width="28" height="74" rx="3" fill="#e9eef0"/><path d="M300 140v-10" stroke="#8ba0a9" stroke-width="3"/>${smoke(300,122)}<path d="M215 214V56q0-24 24-24h122q24 0 24 24V214" fill="#6fc0f0" fill-opacity=".15" stroke="#d7edf9" stroke-width="3"/>${dots([[240,60],[272,52],[330,54],[362,66],[236,98],[262,112],[342,104],[366,122],[238,150],[262,176],[340,156],[364,178],[330,194],[240,198]])}${T(300,246,'裝滿燃素的空氣')}`]];
+ const pf=()=>{const x=PX[val('px')];$('#ps1').innerHTML=x[1];$('#pt').textContent=x[0]};onSeg('px',pf);pf();
+ let p=0,run=null;const done=[0,0,0],hg=$('#hg'),lab=['加熱左邊的金屬','連續加熱十二天','再加熱紅色粉末'],
+ say=['左右兩邊的金屬一樣重。','水銀和 50 份空氣關在一起，外面的空氣進不來。','把剛才的紅色粉末收集起來，再用更高的溫度加熱。'],
+ end=['左邊沉下去了：燒過的金屬變重！','長出紅色粉末，空氣從 50 份變成約 42 份。蠟燭放進剩下的空氣，馬上熄滅。','紅色粉末變回水銀，放出約 8 份氣體。蠟燭在這種氣體裡燒得更亮！'];
+ const bal=()=>{const a=-9*p;return `<g transform="translate(0 30)"><path d="M300 200V60M250 204h100" stroke="#d7edf9" stroke-width="8" stroke-linecap="round"/><g transform="rotate(${a} 300 60)"><path d="M140 60h320" stroke="#d7edf9" stroke-width="7" stroke-linecap="round"/>${[140,460].map((x,i)=>`<g transform="rotate(${-a} ${x} 60)"><path d="M${x} 60 ${x-46} 120h92Z" fill="none" stroke="#8ba0a9" stroke-width="3"/><path d="M${x-54} 120h108q-10 22-54 22t-54-22Z" fill="#8ba0a9"/><path d="M${x-28} 120l8-24h40l8 24Z" fill="${!i&&p?'#e4dccb':'#b4c0c6'}"/></g>`).join('')}</g>${T(140,232,p?'燒過的金屬':'金屬')}${T(460,232,'沒燒過的金屬')}</g>`};
+ const red=(n,x,y)=>Array.from({length:n},(_,i)=>`<circle cx="${x-30+(i*23)%62}" cy="${y-(i%3)*4}" r="3.5" fill="#d8432b"/>`).join('');
+ const seal=()=>{const up=26*p;return `${p>0&&p<1?flame(130,262,1):''}<path d="M88 176q10 26 42 26t42-26Z" fill="#b4c0c6"/>${red(Math.round(16*p),130,177)}<path d="M330 238h200v28H330Z" fill="#b4c0c6"/><rect x="372" y="${238-up}" width="116" height="${up+4}" fill="#b4c0c6"/><path d="M120 106V44H360V247H400V110M140 106V64H342V262H418V110" fill="none" stroke="#d7edf9" stroke-width="3"/><path d="M120 106a50 50 0 1 0 20 0" fill="none" stroke="#d7edf9" stroke-width="3"/><path d="M370 242V84q0-18 18-18h84q18 0 18 18V242" fill="#6fc0f0" fill-opacity=".16" stroke="#d7edf9" stroke-width="4"/><path d="M326 222v46h208v-46" fill="none" stroke="#8ba0a9" stroke-width="4"/>${T(130,286,'水銀')}${T(432,286,'罩子裡的空氣')}${T(452,140,Math.round(50-8*p)+' 份','#ffd978')}${T(210,30,`第 ${Math.round(12*p)} 天`)}`};
+ const back2=()=>{const h=112*p;return `${p>0&&p<1?flame(110,262,1.1):''}<path d="M76 178q8 22 34 22t34-22Z" fill="#b4c0c6" fill-opacity="${p}"/>${red(Math.round(16*(1-p)),110,190)}<path d="M100 122V60H252V247H288V200M120 122V78H234V262H306V200" fill="none" stroke="#d7edf9" stroke-width="3"/><path d="M100 122a41 41 0 1 0 20 0" fill="none" stroke="#d7edf9" stroke-width="3"/><path d="M222 238h172v28H222Z" fill="#3f9bd3"/><rect x="272" y="${84+h}" width="100" height="${158-h}" fill="#3f9bd3"/><path d="M270 242V84h104V242" fill="#6fc0f0" fill-opacity=".16" stroke="#d7edf9" stroke-width="4"/><path d="M218 222v46h180v-46" fill="none" stroke="#8ba0a9" stroke-width="4"/>${T(110,286,p<1?'紅色粉末':'變回水銀')}${T(322,286,'放出的氣體')}${p?T(322,72,Math.round(8*p)+' 份','#ffd978'):''}${p>=1?`<path d="M452 262V120q0-14 14-14h72q14 0 14 14V262Z" fill="#6fc0f0" fill-opacity=".16" stroke="#d7edf9" stroke-width="3"/><rect x="491" y="210" width="22" height="50" rx="3" fill="#e9eef0"/>${flame(502,210,1.5)}${T(502,286,'放入蠟燭')}`:''}`};
+ const draw=()=>$('#hs1').innerHTML=[bal,seal,back2][val('hx')]();
+ const idle=()=>{clearInterval(run);const e=val('hx');p=done[e];draw();const no=e===2&&!done[1];hg.disabled=no;hg.textContent=done[e]?'再做一次':lab[e];$('#ht1').textContent=no?'先做「密閉加熱水銀」，才有紅色粉末可以用。':done[e]?end[e]:say[e]};
+ onSeg('hx',idle);idle();
+ hg.onclick=()=>{const e=val('hx');clearInterval(run);p=0;hg.disabled=true;$('#ht1').textContent='加熱中，注意看哪裡改變了。';run=every(()=>{p=Math.min(1,p+(e?.02:.1));draw();if(p>=1){clearInterval(run);done[e]=1;idle();if(mark(e))found()}},80)};
+ sorter($('#who'),['舍勒','普利斯特里','拉瓦節'],[{t:'最早收集到這種氣體，卻比較晚出版',a:0,w:'約 1771 年就做出來了，書到 1777 年才印好。',h:'比一比三個人的年代。'},{t:'最早把這種氣體的實驗公開發表',a:1,w:'1774 年做出來，隔年就發表。',h:'誰做完實驗後，很快就讓大家知道？'},{t:'說明它在燃燒裡的作用，並取名為氧',a:2,w:'用秤重的證據，提出新的解釋來取代燃素說。',h:'誰沒有用「燃素」來解釋這種氣體？'}])}},
 
 make:{n:'製造氣體',st:1,r:2,q:'看不見的氣體，要怎麼製造出來？',tag:'進一步追問',c:'#6fc0f0',html:()=>`${head('make','雙氧水看起來和水差不多，倒進瓶子裡，只冒出很少的泡泡。如果加進切碎的食材呢？')}
 ${predict('在雙氧水裡加入碎金針菇，會看到什麼？',['冒出很多泡泡','雙氧水變成黑色','沒有變化'],0,'泡泡一下子變多，那些泡泡就是要收集的氣體。')}
@@ -461,7 +493,7 @@ init(){const L=['剛放好','過了一會兒','再久一點','更久','水面不
   run=every(()=>{t+=.25;g();if(t>=3){clearInterval(run);say('泡過醋的那瓶：很快就熄滅。沒泡醋的那瓶：正常燃燒。');btn('再放一次蠟燭',false);if(mark(1))found()}},200)};
  $('#td').oninput()}},
 
-save:{n:'防鏽',st:5,q:'怎樣才能讓鐵不再生鏽？',tag:'歸納收斂',c:'#e08a5c',cls:'rustt',html:()=>`${head('save','塗了油漆的鐵欄杆，淋了好幾年的雨都沒事。有一天被刮傷了，過不久那裡就長出紅褐色的斑。')}
+save:{n:'防鏽',st:5,q:'怎樣才能讓鐵不再生鏽？',tag:'進一步追問',c:'#e08a5c',cls:'rustt',html:()=>`${head('save','塗了油漆的鐵欄杆，淋了好幾年的雨都沒事。有一天被刮傷了，過不久那裡就長出紅褐色的斑。')}
 ${predict('刮傷油漆後再淋雨一個月，鏽會從哪裡開始長？',['刮傷的地方','整片一起長','不會長'],0,'鏽從刮傷的地方開始，還會往油漆底下擴散。')}
 <div class="gate" hidden><div class="stage">${evid(['油漆完整時淋雨','刮傷後淋雨'])}<svg id="ps" viewBox="0 0 600 190" role="img" aria-label="鐵板和表面的油漆"></svg><div class="opts"><button class="btn" id="sc">刮一下油漆</button><button class="btn" id="ra">淋雨一個月</button><button class="btn" id="fx">磨掉鏽再補漆</button></div><p id="pr" class="read" aria-live="polite"></p></div>
 ${infer('油漆完整就不生鏽，破了才生鏽。油漆原本替鐵擋住了什麼？',['讓鐵生鏽的那兩樣東西','太陽的光','鐵本身的重量'],0,'回想前兩階：鐵生鏽需要哪些東西？','是哪兩樣？填進板書。')}</div>
@@ -474,10 +506,25 @@ init(){sorter($('#cl'),['塗油漆','上油','包塑膠','擦乾收好','換成�
  $('#ra').onclick=()=>{rs=sc.length?1:0;f();m(rs?'破洞的地方長出紅褐色的鏽，還往油漆底下擴散。':'一個月後，鐵板沒有變化。');if(mark(rs))found()};
  $('#fx').onclick=()=>{sc=[];rs=0;f();m('鏽清乾淨、油漆補好了。')};f();m('現在油漆層是完整的。')}},
 
+rhist:{n:'鏽的研究史',st:5,r:6,q:'人們花了多久，才弄懂生鏽？',tag:'歸納收斂',c:'#e08a5c',cls:'rustt',html:()=>`${head('rhist','一百多年前，英國的布里爾利（Brearley）研究槍管用的鋼，在鋼裡加入一種叫「鉻」的金屬，發現它滴了醋也不容易生鏽。')}
+${more('兩位研究者，一步一步弄懂生鏽','<ol class="sci duo"><li><time>1777 年</time><h4>舍勒 <span>Scheele，瑞典</span></h4><p>就是收集到「火空氣」的那位。把沾濕的鐵屑關在瓶子裡幾個星期，鐵屑生鏽，瓶裡的空氣也變少了。</p><p><strong>發現：生鏽會用掉一部分空氣。</strong></p></li><li><time>1903 年</time><h4>惠特尼 <span>Whitney，美國</span></h4><p>提出生鏽時，鐵的表面有非常微小的電流在流動。</p><p><strong>想法：生鏽和微小的電流有關。</strong></p></li></ol><p>下面的現象，用誰的研究最能解釋？</p><div id="rw"></div>')}
+${predict('在鋼裡加入鉻，要加多少才不容易生鏽？',['加一點點就夠','要加到夠多才有用','加再多也沒有用'],1,'加一點點鉻還是會生鏽，大約要超過一成才有明顯的效果。')}
+<div class="gate" hidden><div class="stage">${evid(['不加鉻的鋼，滴醋放三天','鉻 13% 的鋼，滴醋放三天','刮傷鉻 13% 的鋼，再滴醋放三天'])}<svg id="bs" viewBox="0 0 600 230" role="img" aria-label="滴了醋的鋼片"></svg><p class="read" id="bt" aria-live="polite"></p>${seg('cr','鋼裡加入的鉻',['不加','5%','13%'],0)}<div class="opts"><button class="btn" id="bg">滴醋，放三天</button><button class="btn" id="bk">刮傷表面</button></div><p class="note">生鏽的多寡是示意。不鏽鋼也不是永遠不鏽，在很鹹或很髒的地方還是可能生鏽。</p></div>
+${infer('油漆刮傷後，鐵就生鏽了；鉻 13% 的鋼刮傷後，卻還是亮亮的。可以推論出什麼？',['它的表面會自己長出新的保護膜','鉻把醋變成了清水','這種鋼裡面沒有鐵'],0,'刮掉的地方，原本的表面已經不見了，為什麼還能擋住水和氧氣？','鉻會和空氣中的氧氣作用，長出一層看不見的薄膜。薄膜刮破了，會再長出來。')}</div>
+${more('防鏽的路上，發生過這些事',`<ul class="facts"><li><b>1742 年起：替鐵穿上鋅</b>法國的馬盧安（Malouin）記錄了把鐵浸進熔化的鋅裡的方法。將近一百年後，索雷爾（Sorel）取得專利，鍍鋅的鐵才慢慢普及。</li><li><b>1824 年：成功了，卻也失敗了</b>英國的戴維（Davy）在軍艦的銅皮上裝了小塊的鋅或鐵，銅真的不再被海水侵蝕。可是船底反而長滿海中生物，船開不快，這個方法就沒有繼續用在軍艦上。它的原理今天仍用來保護輪船和管線。</li><li><b>1913 年：為了槍管，做出不鏽鋼</b>布里爾利想找耐磨的槍管材料，做出含鉻約 13% 的鋼，後來最先用來做餐刀。同一段時間，其他國家也有人在研究類似的鋼。</li><li><b>一千六百年的鐵柱</b>印度德里有一根古老的鐵柱，在戶外站了大約一千六百年，只有薄薄一層鏽。研究發現，鐵裡的磷幫忙形成了保護層。古代工匠當時應該還不知道原因。</li></ul>`)}
+${line('rhist',[`把濕鐵屑關在瓶子裡，生鏽後空氣會（${bl('變少')}）`,`不鏽鋼加入了（${bl('鉻')}），表面會長出（${bl('保護膜')}）`])}`,
+init(){
+ sorter($('#rw'),['舍勒','惠特尼'],[{t:'泡過醋的鋼絲絨生鏽後，瓶子裡的水面上升',a:0,w:'瓶裡的空氣被用掉一部分，水就升上來補位。',h:'水面上升，表示瓶裡的什麼變少了？'},{t:'餅乾袋裡的脫氧劑裝著鐵粉，能讓袋子裡的氧氣變少',a:0,w:'鐵粉生鏽時用掉氧氣，餅乾就比較不容易變質。',h:'鐵粉在密封的袋子裡生鏽，袋裡的什麼會變少？'},{t:'滴鹽水的鋼絲絨，鏽得比滴清水的快',a:1,w:'鹽水比清水容易導電，微小的電流更容易流動。',h:'鹽水和清水，哪一個比較容易導電？'}]);
+ const am=[.95,.5,0];let sc=false,wet=false,t=0,run=null;
+ const draw=()=>{const c=val('cr'),r=am[c]*t;$('#bs').innerHTML=`<path d="M90 170 150 70h360l-60 100Z" fill="${['#8f9da4','#9aa8af','#b9c7cd'][c]}"/><path d="M90 170h360v18H90ZM450 170l60-100v18l-60 100Z" fill="#6b7a82"/>${sc?'<path d="M200 150 270 86M290 154 360 90M380 150 430 100" stroke="#f8fafa" stroke-width="4" stroke-linecap="round"/>':''}${r?[[190,120,40],[290,140,46],[330,95,34],[410,118,44],[240,92,30]].map(([x,y,k])=>`<ellipse cx="${x}" cy="${y}" rx="${k*r}" ry="${k*r*.42}" fill="#ba5422"/>`).join(''):''}${wet?[[190,116],[290,136],[330,92],[410,114],[240,90]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="7" fill="#ffd978" fill-opacity="${.75*(1-t*.7)}"/>`).join(''):''}<text x="300" y="216" fill="#fff" font-size="18" text-anchor="middle">${['沒有加鉻的鋼','鉻 5% 的鋼','鉻 13% 的鋼'][c]}${sc?'（表面刮傷）':''}</text><text x="300" y="42" fill="#ffd978" font-size="18" text-anchor="middle">${wet?`第 ${Math.round(t*3)} 天`:''}</text>`};
+ const idle=()=>{clearInterval(run);sc=wet=false;t=0;draw();$('#bg').disabled=$('#bk').disabled=false;$('#bt').textContent='乾淨的鋼片，還沒有滴醋。'};onSeg('cr',idle);idle();
+ $('#bk').onclick=()=>{sc=true;wet=false;t=0;draw();$('#bt').textContent='表面刮傷了，再滴醋看看。'};
+ $('#bg').onclick=()=>{const c=val('cr');clearInterval(run);wet=true;t=0;$('#bg').disabled=$('#bk').disabled=true;$('#bt').textContent='放置中，注意看表面。';run=every(()=>{t=Math.min(1,t+.04);draw();if(t>=1){clearInterval(run);$('#bg').disabled=$('#bk').disabled=false;$('#bt').textContent=['長滿紅褐色的鏽。','還是生鏽了，只是少一些。',sc?'刮傷的地方還是亮亮的，沒有生鏽！':'還是亮亮的，沒有生鏽！'][c];let a=false;if(c===0)a=mark(0);if(c===2)a=mark(sc?2:1);if(a)found()}},80)}}},
+
 both:{n:'火與鏽比一比',st:6,q:'火和鏽，真的沒有關係嗎？',tag:'換個情境',c:'#6fc0f0',html:()=>`${head('both','火燒得又快又亮，鏽長得又慢又安靜。把前面找到的證據放在一起，看看它們有沒有相同的地方。')}
 <div class="step"><p>目前的線索：<span class="chip" id="vc"></span></p><p id="vm" class="read" aria-live="polite">點選線索該放的區域。</p><div class="venn" id="vn"><button class="a" data-z="0"><strong>只有燃燒</strong></button><button class="m" data-z="1"><strong>兩個都有</strong></button><button class="b" data-z="2"><strong>只有鐵生鏽</strong></button></div></div>
 ${line('both')}
-${more('鐵生鏽後，會變重還是變輕？','<p>先回想「再罩一次」那一站，科學家秤金屬時的發現，再打開答案。</p><details><summary class="btn" style="display:inline-block;font-size:1rem">看解釋</summary><p style="margin-top:.8rem">會變重。鐵和空氣中的氧結合成了鐵鏽，多出來的就是氧的重量。如果鏽屑掉下來，剩下的鐵塊才會變輕。</p></details>')}`,
+${more('鐵生鏽後，會變重還是變輕？','<p>先回想「尋找氧氣」那一站，科學家秤金屬時的發現，再打開答案。</p><details><summary class="btn" style="display:inline-block;font-size:1rem">看解釋</summary><p style="margin-top:.8rem">會變重。鐵和空氣中的氧結合成了鐵鏽，多出來的就是氧的重量。如果鏽屑掉下來，剩下的鐵塊才會變輕。</p></details>')}`,
 init(){const c=[['會消耗氧氣',1,'罩住的蠟燭會熄滅，泡醋鋼絲絨的瓶裡水面會上升，都是證據。'],['看得到火光',0,'生鏽不會發光。'],['水會讓它更容易發生',2,'水反而常用來滅火。'],['需要達到燃點',0,'鋼絲絨放在教室裡就會生鏽。'],['會放出熱',1,'生鏽也會放熱，只是太慢，平常感覺不到。'],['產生紅褐色、易碎的物質',2,'那就是鐵鏽。'],['隔絕空氣就能阻止',1,'蓋鍋蓋滅火、塗油漆防鏽，道理相通。']];let i=0;
  const f=()=>$('#vc').textContent=i<c.length?c[i][0]:'全部完成';
  $('#vn').onclick=e=>{const b=e.target.closest('button');if(!b||i>=c.length)return;if(+b.dataset.z===c[i][1]){b.insertAdjacentHTML('beforeend',`<span>${c[i][0]}</span>`);$('#vm').innerHTML=`<span class="good">放對了。</span>${c[i][2]}`;i++;f();if(i===c.length)finish('both')}else $('#vm').innerHTML='<span class="bad">不是這一區。</span>回想前面的實驗再選一次。'};f()}},
@@ -495,7 +542,7 @@ init(){const Q=[
  $('#qs').innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="ex" aria-live="polite" hidden></p></div>`).join('');
  $('#qs').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const el=b.closest('.q'),q=Q[el.dataset.i],r=+b.dataset.j===q[2];done++;ok+=r;$$('button',el).forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('y')});if(!r)b.classList.add('n');const p=$('.ex',el);p.hidden=false;p.innerHTML=`<span class="${r?'good':'bad'}">${r?'答對了。':'答錯了。'}</span>${q[3]}`;sc();if(done===Q.length)finish('quiz')};sc()}}
 };
-const ORDER=['home','air','know','make','oxy','fire','tube','rust','save','both','quiz'];
+const ORDER=['home','air','know','hist','make','oxy','fire','tube','rust','save','rhist','both','quiz'];
 /* 課程地圖：沿用「燃燒與氧氣：防災實驗手冊」的板書推導寫法
    s 板書句子、p 頁碼、h [問題, 做法, [站點, 位置]]、n 到下一階的推論 */
 const B=a=>`<button class="blank" data-a="${a}" aria-label="點開答案">？</button>`;
@@ -504,7 +551,8 @@ const MAP=[
  ['實驗：蠟燭罩杯','罩住後，火焰會如何變化？',['air','']],
  ['換成大杯子呢？','怎樣比較才公平？',['air','v1']]]},
 {s:`燃燒需要空氣中的（${B('某個物質：O₂ 氧氣')}）`,p:'課本 112–113、128–129 頁｜習作 52 頁',n:'歸納收斂',h:[
- ['如何知道？','再罩一次／燃素之爭',['know','']],
+ ['如何知道？','燒過的杯子再罩一次',['know','']],
+ ['誰找到了它？','從燃素說到氧氣',['hist','']],
  ['如何製造？','金針菇＋雙氧水',['make','']],
  ['如何檢測？','線香放入前後比較',['oxy','']],
  ['哪一瓶才是它？','三個沒有標籤的瓶子',['oxy','mb']]]},
@@ -521,7 +569,8 @@ const MAP=[
  ['換成醋或鹽水呢？','只改變一個條件',['rust','']]]},
 {s:`防鏽就是隔絕（${B('水和氧氣')}）`,p:'課本 126–127 頁｜習作 57 頁',n:'歸納收斂',h:[
  ['油漆刮傷了會怎樣？','刮一下，再淋雨',['save','']],
- ['如何防鏽？','欄杆、鏈條、剪刀各用什麼方法？',['save','cl']]]},
+ ['如何防鏽？','欄杆、鏈條、剪刀各用什麼方法？',['save','cl']],
+ ['人們怎麼弄懂生鏽？','從濕鐵屑到不鏽鋼',['rhist','']]]},
 {s:`燃燒和生鏽都是物質和（${B('氧氣')}）的作用，一個（${B('快')}）、一個（${B('慢')}）`,p:'課本 130–131 頁｜習作 58–59 頁',h:[
  ['火與鏽，哪裡一樣？','把線索分類',['both','']],
  ['換個情境，還會判斷嗎？','八題生活情境',['quiz','']]]}];

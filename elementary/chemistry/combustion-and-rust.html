@@ -60,6 +60,8 @@ section.st>*+*{margin-top:2.2rem}
 .then::after{content:"";order:0;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0;margin-top:.15rem}
 main:focus{outline:0}
 @media(max-width:820px){.stg{grid-template-columns:1fr}.how{padding:.4rem 1rem}}
+.nopop [popover]:not(.show){display:none}
+.nopop [popover].show{display:block;position:fixed;inset:10vh auto auto 50%;transform:translateX(-50%);z-index:50;width:min(34rem,90vw);max-height:80vh;overflow:auto;background:#fff}
 #safe{max-width:min(34rem,90vw);border:3px solid var(--ink);border-radius:6px;padding:1.4rem;color:var(--ink);background:var(--paper)}#safe ul{padding-left:1.2rem}
 .inf:not([hidden])+.wait{display:none}.know{display:inline-block;background:#24483f;color:#f3f7f1;font-weight:700;padding:.35rem .9rem;border-radius:4px;margin-bottom:.9rem}
 .hb{list-style:none;margin:1.2rem 0 0;padding:.2rem 1rem;background:#cfe1ec;border-radius:6px}
@@ -246,6 +248,11 @@ input[type=range]{margin:0;display:block}
 <footer class="wrap">模擬中的時間、鏽量是為了方便比較而設計的示意數值。真正用火與使用藥品時，一定要有老師或大人在旁。</footer>
 
 <script>
+/* iOS 16 以下沒有 popover，用 class 開關 */
+if(!('popover' in HTMLElement.prototype)){
+ document.documentElement.classList.add('nopop');
+ document.querySelectorAll('[popovertarget]').forEach(b=>b.addEventListener('click',()=>{const p=document.getElementById(b.getAttribute('popovertarget'));p.classList.toggle('show',b.getAttribute('popovertargetaction')==='hide'?false:!p.classList.contains('show'))}));
+}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const main=$('#main');let timers=[];
 const every=(f,ms)=>{const t=setInterval(f,ms);timers.push(t);return t};

@@ -84,6 +84,8 @@ th,td{border-bottom:1.5px solid color-mix(in srgb,currentColor 45%,transparent);
 #drop{transition:transform 1.1s cubic-bezier(.4,.1,.3,1)}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.wrap .side{display:contents}.wrap .pre{order:1}.wrap .main{order:2}.wrap .keys{order:3;margin-top:0}
 .poster{height:auto;min-height:100svh}.deck{grid-template-columns:1fr;gap:.2rem;margin-top:54svh}.view{min-height:6.4em;padding-top:.5rem}section{padding-top:3.5rem}.ridge{height:4.5rem}section{padding-bottom:6.5rem}}
+/* 手機橫放：圖在左、文字在右 */
+@media (orientation:landscape) and (max-height:500px){.poster{display:block;height:100svh;min-height:0}.poster>svg{width:58%}.poster h1{font-size:3.4rem}.poster .sub{max-width:56%;font-size:.95rem;line-height:1.4}.deck{position:absolute;inset:0 0 0 58%;margin:0;grid-template-columns:minmax(0,1fr);align-content:center;gap:.2rem;padding:.6rem 1.1rem}.view{min-height:6.4em;padding:0}.view b{font-size:1.6rem}.wrap{grid-template-columns:minmax(0,1fr);gap:1.2rem}.main{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:0 1rem;align-items:start}.main>*{grid-column:2}.main>.fig{grid-column:1;grid-row:1/span 4}.main>table{grid-column:1/-1}.ctl{margin-top:0;gap:.45rem}.say{min-height:0}.side{display:contents}.pre{order:1}.keys{order:3;margin-top:0}.main{order:2}section{padding-top:2.5rem;padding-bottom:5.5rem}.ridge{height:4rem}}
 </style>
 </head>
 <body>
@@ -165,6 +167,8 @@ th,td{border-bottom:1.5px solid color-mix(in srgb,currentColor 45%,transparent);
 </section>
 </main>
 <script>
+/* iOS 16.3 以下沒有 roundRect，補一個 */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r=0){r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 const PAGE='water';
 const PRE={
 fog:{q:'只有熱水和冰袋，沒有放線香，瓶口會怎樣？',o:['霧一樣濃','只有淡淡一點','什麼都沒有'],a:1,w:'水蒸氣有遇冷，但少了煙的小顆粒可以附著，很難聚成明顯的霧。'},

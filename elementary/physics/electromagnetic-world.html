@@ -80,11 +80,13 @@ svg .w{fill:#fff}svg .g{fill:#1f7a3f}
 .pre{border:3px dashed var(--ink);background:#fff;padding:12px 14px;margin-bottom:18px}.pre p{font-weight:700;margin:0}.pre small{font-size:max(14px,.86em)}
 [hidden]{display:none!important}
 .stage+h3,.say+h3,.sort+h3{margin-top:24px}
-td input{width:100%;min-height:44px;font:inherit;font-weight:700;text-align:center;border:0;background:#f6f3ea;padding:2px}
+td input{width:100%;min-height:44px;font:inherit;font-size:max(16px,1em);font-weight:700;text-align:center;border:0;background:#f6f3ea;padding:2px}
 #tb{margin:18px 0}#tb table{table-layout:fixed}
 .mp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0 28px}
 .mp>div{border:3px solid var(--ink);border-top:12px solid var(--c);background:#fff;padding:12px 14px}.mp p{margin:0 0 10px;line-height:2.1}
 .mp select{font:inherit;font-weight:700;min-height:44px;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:2px 6px}.mp small{display:block;line-height:1.5}
+.nopop [popover]:not(.show){display:none}
+.nopop [popover].show{display:block;position:fixed;inset:10vh auto auto 50%;transform:translateX(-50%);z-index:50;width:min(34rem,90vw);max-height:80vh;overflow:auto;background:#fff}
 [popover]{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--red);padding:18px 22px;max-width:min(600px,90vw);color:var(--ink)}[popover] ul{padding-left:1.2em}
 table{width:100%;border-collapse:collapse;font-size:max(14px,.86em)}th,td{border:2px solid var(--ink);padding:5px 3px;text-align:center}
 .sort{display:grid;gap:8px}.sort>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;border:3px solid var(--ink);padding:6px 10px;background:#fff}
@@ -109,6 +111,11 @@ footer{color:var(--soft);font-size:max(14px,.8em)}a{color:var(--blue)}
 <div popover id="safety"><h3>安全提醒</h3><ul><li>看到變化就斷電。長時間通電，電池和電線會發燙。</li><li>不要用電線直接連接電池的正極和負極。</li><li>串聯的電池用同一種、一樣新的，不要用家裡插座的電。</li><li>用砂紙磨漆包線時，小心手指。</li></ul><button popovertarget="safety" popovertargetaction="hide">知道了</button></div>
 <footer class="band"><div class="wrap">動畫裡的偏轉角度和迴紋針數量是示意，實際結果依電池、電線和器材而不同。做實驗時不要長時間通電，也不要用電線直接連接電池兩極。作答只存在這台裝置的瀏覽器。</div></footer>
 <script>
+/* iOS 16 以下沒有 popover，用 class 開關 */
+if(!('popover' in HTMLElement.prototype)){
+ document.documentElement.classList.add('nopop');
+ document.querySelectorAll('[popovertarget]').forEach(b=>b.addEventListener('click',()=>{const p=document.getElementById(b.getAttribute('popovertarget'));p.classList.toggle('show',b.getAttribute('popovertargetaction')==='hide'?false:!p.classList.contains('show'))}));
+}
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const Z=[['活動1　指北針與地磁','z1','#1f4ea3','課本 102 頁起'],['活動2　神奇的電磁鐵','z2','#d42e24','課本 104 頁起'],['活動3　電磁作用與生活的關係','z3','#f5c01b','課本 116 頁起'],['延伸和總整理','z4','#161616','課本 118 頁起']];

@@ -247,6 +247,9 @@
       #indexView { padding: 14px 14px 28px; }
       .search-input { width: 100%; min-height: 44px; }
     }
+    /* 小於 16px，iPhone 點了會放大畫面 */
+    .lesson-select, .search-input { font-size: max(16px, 0.95rem) !important; }
+    .btn[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -438,6 +441,10 @@
       brandTitle.style.display = "none";
 
       markVisited(item.file);
+      if (!("DecompressionStream" in window)) {
+        lessonFrame.srcdoc = '<meta charset="utf-8"><p style="font:700 18px/1.8 sans-serif;padding:24px">這支手機的系統版本較舊，打不開單元內容。請更新系統（iPhone 需要 iOS 16.4 以上），或改用電腦、平板開啟。</p>';
+        return;
+      }
       const htmlStr = await gunzipBase64(PAYLOADS[item.file]);
       lessonFrame.srcdoc = htmlStr;
     }
@@ -462,6 +469,7 @@
     lessonFrame.addEventListener("load", () => {
       if (!lessonFrame.srcdoc) return;
       syncProjectorToFrame();
+      if (!canFull) lessonFrame.contentDocument?.querySelectorAll("button").forEach(b => { if (/全螢幕/.test(b.textContent + (b.title || ""))) b.style.display = "none"; });
       try { lessonFrame.contentWindow.focus(); } catch {}
     });
 
@@ -477,6 +485,9 @@
       syncProjectorToFrame();
     });
 
+    // iPhone 只有影片能全螢幕，按鈕沒作用就不顯示
+    const canFull = !!document.fullscreenEnabled;
+    btnFull.hidden = !canFull;
     btnFull.addEventListener("click", () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();

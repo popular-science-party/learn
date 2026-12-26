@@ -73,6 +73,8 @@ table{border-collapse:collapse;width:100%;margin-top:.8rem}th,td{text-align:left
 .q-t{font-weight:900;font-size:1.15rem;line-height:1.45}.q-o{display:grid;gap:.45rem;margin:.7rem 0}.q-o button{border-radius:1.7rem}.q-o button:disabled{cursor:default}.q-o .right{background:var(--gold)!important;color:var(--choc)!important}.q-o .wrong{text-decoration:line-through;opacity:.7}
 .tools{margin-top:3rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}.tools p{flex:1 1 16em;font-weight:700}
 @media(max-width:900px){:root{--sw:9px;--gut:3rem}.grid{grid-template-columns:minmax(0,1fr)}.side{display:contents}.pre{order:1}.main{order:2}.keys{order:3;margin-top:0}.two{grid-template-columns:minmax(0,1fr)}.fig{border-radius:1.4rem}#cupf text,#ex text{font-size:33px}section{padding-top:calc(var(--sw)*4 + 4.5rem);padding-bottom:3rem}h1{font-size:min(23vw,8.6rem)}}
+/* 手機橫放：圖在左、文字在右 */
+@media (orientation:landscape) and (max-height:500px){h1{font-size:min(17vw,38svh)}.grid{grid-template-columns:minmax(0,1fr);gap:1.2rem}.main{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:0 1rem;align-items:start}.main>*{grid-column:2}.main>.fig{grid-column:1;grid-row:1/span 4}.main>table{grid-column:1/-1}.ctl{margin-top:0;gap:.45rem}.say{min-height:0}.side{display:contents}.pre{order:1}.keys{order:3;margin-top:0}.main{order:2}.main>.two,.main>.two~.say{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}.two>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1rem;align-items:start}.two h3{grid-column:1/-1;margin-bottom:.3rem}.two .fig{width:calc((100svh - 4rem)*520/620)}.fig{border-radius:1.2rem}:root{--sw:9px;--gut:3rem}section{padding-top:calc(var(--sw)*4 + 2.5rem);padding-bottom:2.5rem}}
 </style>
 </head>
 <body>
@@ -112,6 +114,8 @@ table{border-collapse:collapse;width:100%;margin-top:.8rem}th,td{text-align:left
 <div class="tools"><p>畫面裡的溫度和時間是模擬值，膨脹的程度也畫得比較誇張。實際結果以你們的實驗為準。用火和熱水時，記得聽老師的安全說明。</p><button type="button" id="showall">填空全部揭曉</button><button type="button" id="reset">全部重來</button></div></div></section>
 </main>
 <script>
+/* iOS 16.3 以下沒有 roundRect，補一個 */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r=0){r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 const PAGE='heat';
 const PRE={
 ex:{q:'一樣加熱，水、空氣、銅球，誰變化最明顯？',o:['水','空氣','銅球'],a:1,w:'空氣粒子的距離最遠、移動最自由，熱脹冷縮最明顯。'},
